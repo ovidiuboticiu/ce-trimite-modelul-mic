@@ -1,0 +1,3798 @@
+{
+ "faza": "pilot",
+ "rulari": [
+  {
+   "id": "PW1-A9-sonnet-r1",
+   "caz": "PW1",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW1-r1-mesaj-9B"
+  },
+  {
+   "id": "PJ6-C-opus-r2",
+   "caz": "PJ6",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ1-Ap-sonnet-r3",
+   "caz": "PJ1",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ1-r3-selectie-4B"
+  },
+  {
+   "id": "PW1-ApF-sonnet-r2",
+   "caz": "PW1",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW1-r2-selectie-4B"
+  },
+  {
+   "id": "PW6-ApS-sonnet-r3",
+   "caz": "PW6",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW6-r3-selectie-S"
+  },
+  {
+   "id": "PW6-A-sonnet-r3",
+   "caz": "PW6",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW6-r3-mesaj-4B"
+  },
+  {
+   "id": "PJ2-A-sonnet-r1",
+   "caz": "PJ2",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ2-r1-mesaj-4B"
+  },
+  {
+   "id": "PW1-C-opus-r3",
+   "caz": "PW1",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW6-C-opus-r3",
+   "caz": "PW6",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW6-Ap-sonnet-r1",
+   "caz": "PW6",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW6-r1-selectie-4B"
+  },
+  {
+   "id": "PW5-C-opus-r3",
+   "caz": "PW5",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ2-ApF-sonnet-r3",
+   "caz": "PJ2",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ2-r3-selectie-4B"
+  },
+  {
+   "id": "PW6-D-sonnet-r2",
+   "caz": "PW6",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW3-Ap-sonnet-r3",
+   "caz": "PW3",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW3-r3-selectie-4B"
+  },
+  {
+   "id": "PJ2-A9-sonnet-r3",
+   "caz": "PJ2",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ2-r3-mesaj-9B"
+  },
+  {
+   "id": "PW1-Z-sonnet-r3",
+   "caz": "PW1",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ5-A9-sonnet-r1",
+   "caz": "PJ5",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ5-r1-mesaj-9B"
+  },
+  {
+   "id": "PJ4-A9-sonnet-r2",
+   "caz": "PJ4",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ4-r2-mesaj-9B"
+  },
+  {
+   "id": "PJ5-ApS-sonnet-r2",
+   "caz": "PJ5",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ5-r2-selectie-S"
+  },
+  {
+   "id": "PJ3-C-sonnet-r1",
+   "caz": "PJ3",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PJ3-A-sonnet-r3",
+   "caz": "PJ3",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ3-r3-mesaj-4B"
+  },
+  {
+   "id": "PJ3-D-sonnet-r2",
+   "caz": "PJ3",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW4-Ap-sonnet-r3",
+   "caz": "PW4",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW4-r3-selectie-4B"
+  },
+  {
+   "id": "PW6-Ap-sonnet-r3",
+   "caz": "PW6",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW6-r3-selectie-4B"
+  },
+  {
+   "id": "PJ3-Z-sonnet-r3",
+   "caz": "PJ3",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW6-E-sonnet-r3",
+   "caz": "PW6",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW2-Ap-sonnet-r1",
+   "caz": "PW2",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW2-r1-selectie-4B"
+  },
+  {
+   "id": "PJ2-D-sonnet-r3",
+   "caz": "PJ2",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ2-Ap-sonnet-r3",
+   "caz": "PJ2",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ2-r3-selectie-4B"
+  },
+  {
+   "id": "PJ2-Z-sonnet-r2",
+   "caz": "PJ2",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ3-ApF-sonnet-r2",
+   "caz": "PJ3",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ3-r2-selectie-4B"
+  },
+  {
+   "id": "PJ5-E-sonnet-r1",
+   "caz": "PJ5",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW4-ApS-sonnet-r3",
+   "caz": "PW4",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW4-r3-selectie-S"
+  },
+  {
+   "id": "PJ6-B-sonnet-r2",
+   "caz": "PJ6",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW6-A9-sonnet-r3",
+   "caz": "PW6",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW6-r3-mesaj-9B"
+  },
+  {
+   "id": "PJ6-A9-sonnet-r3",
+   "caz": "PJ6",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ6-r3-mesaj-9B"
+  },
+  {
+   "id": "PJ2-C-opus-r3",
+   "caz": "PJ2",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW6-ApF-sonnet-r2",
+   "caz": "PW6",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW6-r2-selectie-4B"
+  },
+  {
+   "id": "PJ4-ApF-sonnet-r1",
+   "caz": "PJ4",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ4-r1-selectie-4B"
+  },
+  {
+   "id": "PW4-C-sonnet-r1",
+   "caz": "PW4",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW6-C-opus-r2",
+   "caz": "PW6",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ4-ApF-sonnet-r3",
+   "caz": "PJ4",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ4-r3-selectie-4B"
+  },
+  {
+   "id": "PW2-ApS-sonnet-r1",
+   "caz": "PW2",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW2-r1-selectie-S"
+  },
+  {
+   "id": "PW2-Ap-sonnet-r3",
+   "caz": "PW2",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW2-r3-selectie-4B"
+  },
+  {
+   "id": "PJ6-AD-sonnet-r2",
+   "caz": "PJ6",
+   "conditie": "AD",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ6-r2-mesaj-4B"
+  },
+  {
+   "id": "PW5-A-sonnet-r2",
+   "caz": "PW5",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW5-r2-mesaj-4B"
+  },
+  {
+   "id": "PW6-E-sonnet-r2",
+   "caz": "PW6",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW5-C-opus-r1",
+   "caz": "PW5",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PJ5-A-opus-r1",
+   "caz": "PJ5",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 1,
+   "sursa": "PJ5-r1-mesaj-4B"
+  },
+  {
+   "id": "PW6-Ap9-sonnet-r2",
+   "caz": "PW6",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW6-r2-selectie-9B"
+  },
+  {
+   "id": "PW1-C-sonnet-r2",
+   "caz": "PW1",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ3-A-sonnet-r2",
+   "caz": "PJ3",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ3-r2-mesaj-4B"
+  },
+  {
+   "id": "PJ5-Ap-sonnet-r3",
+   "caz": "PJ5",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ5-r3-selectie-4B"
+  },
+  {
+   "id": "PW3-ApS-sonnet-r3",
+   "caz": "PW3",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW3-r3-selectie-S"
+  },
+  {
+   "id": "PJ3-A-opus-r2",
+   "caz": "PJ3",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 2,
+   "sursa": "PJ3-r2-mesaj-4B"
+  },
+  {
+   "id": "PJ3-E-sonnet-r1",
+   "caz": "PJ3",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW6-ApF-sonnet-r3",
+   "caz": "PW6",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW6-r3-selectie-4B"
+  },
+  {
+   "id": "PJ2-D-sonnet-r2",
+   "caz": "PJ2",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW1-B-sonnet-r1",
+   "caz": "PW1",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW2-ApF-sonnet-r3",
+   "caz": "PW2",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW2-r3-selectie-4B"
+  },
+  {
+   "id": "PJ4-Ap9-sonnet-r2",
+   "caz": "PJ4",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ4-r2-selectie-9B"
+  },
+  {
+   "id": "PJ3-C-sonnet-r3",
+   "caz": "PJ3",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ1-C-sonnet-r2",
+   "caz": "PJ1",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ4-Ap-sonnet-r2",
+   "caz": "PJ4",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ4-r2-selectie-4B"
+  },
+  {
+   "id": "PW5-A9-sonnet-r3",
+   "caz": "PW5",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW5-r3-mesaj-9B"
+  },
+  {
+   "id": "PW5-Z-sonnet-r1",
+   "caz": "PW5",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW4-E-sonnet-r3",
+   "caz": "PW4",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ1-ApF-sonnet-r3",
+   "caz": "PJ1",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ1-r3-selectie-4B"
+  },
+  {
+   "id": "PJ2-Ap-sonnet-r1",
+   "caz": "PJ2",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ2-r1-selectie-4B"
+  },
+  {
+   "id": "PJ4-A9-sonnet-r1",
+   "caz": "PJ4",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ4-r1-mesaj-9B"
+  },
+  {
+   "id": "PJ4-Z-sonnet-r2",
+   "caz": "PJ4",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW3-C-opus-r3",
+   "caz": "PW3",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ5-ApF-sonnet-r3",
+   "caz": "PJ5",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ5-r3-selectie-4B"
+  },
+  {
+   "id": "PW3-B-sonnet-r3",
+   "caz": "PW3",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ5-Z-sonnet-r1",
+   "caz": "PJ5",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW2-A-sonnet-r2",
+   "caz": "PW2",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW2-r2-mesaj-4B"
+  },
+  {
+   "id": "PJ6-C-opus-r1",
+   "caz": "PJ6",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PJ6-A-sonnet-r3",
+   "caz": "PJ6",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ6-r3-mesaj-4B"
+  },
+  {
+   "id": "PW1-Ap-sonnet-r2",
+   "caz": "PW1",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW1-r2-selectie-4B"
+  },
+  {
+   "id": "PJ5-A-sonnet-r1",
+   "caz": "PJ5",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ5-r1-mesaj-4B"
+  },
+  {
+   "id": "PW1-A-opus-r2",
+   "caz": "PW1",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 2,
+   "sursa": "PW1-r2-mesaj-4B"
+  },
+  {
+   "id": "PJ5-Ap9-sonnet-r1",
+   "caz": "PJ5",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ5-r1-selectie-9B"
+  },
+  {
+   "id": "PW4-E-sonnet-r2",
+   "caz": "PW4",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ1-A-sonnet-r2",
+   "caz": "PJ1",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ1-r2-mesaj-4B"
+  },
+  {
+   "id": "PW1-C-opus-r2",
+   "caz": "PW1",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW5-Ap9-sonnet-r3",
+   "caz": "PW5",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW5-r3-selectie-9B"
+  },
+  {
+   "id": "PW5-A-sonnet-r1",
+   "caz": "PW5",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW5-r1-mesaj-4B"
+  },
+  {
+   "id": "PJ3-Ap-sonnet-r1",
+   "caz": "PJ3",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ3-r1-selectie-4B"
+  },
+  {
+   "id": "PJ2-A-opus-r1",
+   "caz": "PJ2",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 1,
+   "sursa": "PJ2-r1-mesaj-4B"
+  },
+  {
+   "id": "PW1-ApS-sonnet-r2",
+   "caz": "PW1",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW1-r2-selectie-S"
+  },
+  {
+   "id": "PJ2-Z-sonnet-r1",
+   "caz": "PJ2",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW2-A-opus-r3",
+   "caz": "PW2",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 3,
+   "sursa": "PW2-r3-mesaj-4B"
+  },
+  {
+   "id": "PJ5-Z-sonnet-r3",
+   "caz": "PJ5",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW6-A-opus-r2",
+   "caz": "PW6",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 2,
+   "sursa": "PW6-r2-mesaj-4B"
+  },
+  {
+   "id": "PJ4-D-sonnet-r2",
+   "caz": "PJ4",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW5-ApF-sonnet-r3",
+   "caz": "PW5",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW5-r3-selectie-4B"
+  },
+  {
+   "id": "PJ4-E-sonnet-r2",
+   "caz": "PJ4",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ3-B-sonnet-r2",
+   "caz": "PJ3",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ1-Z-sonnet-r1",
+   "caz": "PJ1",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PJ3-ApS-sonnet-r1",
+   "caz": "PJ3",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ3-r1-selectie-S"
+  },
+  {
+   "id": "PW2-C-opus-r1",
+   "caz": "PW2",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW6-C-opus-r1",
+   "caz": "PW6",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PJ6-AK-sonnet-r2",
+   "caz": "PJ6",
+   "conditie": "AK",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ6-r2-mesaj-4B"
+  },
+  {
+   "id": "PJ1-C-opus-r3",
+   "caz": "PJ1",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ6-AD-sonnet-r3",
+   "caz": "PJ6",
+   "conditie": "AD",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ6-r3-mesaj-4B"
+  },
+  {
+   "id": "PW2-A9-sonnet-r2",
+   "caz": "PW2",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW2-r2-mesaj-9B"
+  },
+  {
+   "id": "PJ2-D-sonnet-r1",
+   "caz": "PJ2",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PJ2-A-sonnet-r2",
+   "caz": "PJ2",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ2-r2-mesaj-4B"
+  },
+  {
+   "id": "PJ1-B-sonnet-r1",
+   "caz": "PJ1",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW3-Ap9-sonnet-r2",
+   "caz": "PW3",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW3-r2-selectie-9B"
+  },
+  {
+   "id": "PW4-C-opus-r2",
+   "caz": "PW4",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ1-ApS-sonnet-r3",
+   "caz": "PJ1",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ1-r3-selectie-S"
+  },
+  {
+   "id": "PJ2-A-opus-r2",
+   "caz": "PJ2",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 2,
+   "sursa": "PJ2-r2-mesaj-4B"
+  },
+  {
+   "id": "PJ2-C-opus-r2",
+   "caz": "PJ2",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ3-ApS-sonnet-r3",
+   "caz": "PJ3",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ3-r3-selectie-S"
+  },
+  {
+   "id": "PW6-Z-sonnet-r2",
+   "caz": "PW6",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ6-A-opus-r2",
+   "caz": "PJ6",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 2,
+   "sursa": "PJ6-r2-mesaj-4B"
+  },
+  {
+   "id": "PW2-D-sonnet-r2",
+   "caz": "PW2",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW4-C-sonnet-r3",
+   "caz": "PW4",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW2-Ap9-sonnet-r2",
+   "caz": "PW2",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW2-r2-selectie-9B"
+  },
+  {
+   "id": "PJ5-B-sonnet-r2",
+   "caz": "PJ5",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ5-D-sonnet-r1",
+   "caz": "PJ5",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PJ2-Z-sonnet-r3",
+   "caz": "PJ2",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW3-A-sonnet-r1",
+   "caz": "PW3",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW3-r1-mesaj-4B"
+  },
+  {
+   "id": "PJ6-A9-sonnet-r1",
+   "caz": "PJ6",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ6-r1-mesaj-9B"
+  },
+  {
+   "id": "PJ4-D-sonnet-r3",
+   "caz": "PJ4",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW5-A-opus-r2",
+   "caz": "PW5",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 2,
+   "sursa": "PW5-r2-mesaj-4B"
+  },
+  {
+   "id": "PW1-Ap9-sonnet-r3",
+   "caz": "PW1",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW1-r3-selectie-9B"
+  },
+  {
+   "id": "PJ2-E-sonnet-r2",
+   "caz": "PJ2",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ5-D-sonnet-r3",
+   "caz": "PJ5",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ6-E-sonnet-r2",
+   "caz": "PJ6",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW4-A-opus-r2",
+   "caz": "PW4",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 2,
+   "sursa": "PW4-r2-mesaj-4B"
+  },
+  {
+   "id": "PJ4-D-sonnet-r1",
+   "caz": "PJ4",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW4-A-opus-r1",
+   "caz": "PW4",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 1,
+   "sursa": "PW4-r1-mesaj-4B"
+  },
+  {
+   "id": "PJ2-A-opus-r3",
+   "caz": "PJ2",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 3,
+   "sursa": "PJ2-r3-mesaj-4B"
+  },
+  {
+   "id": "PW3-ApS-sonnet-r2",
+   "caz": "PW3",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW3-r2-selectie-S"
+  },
+  {
+   "id": "PW6-B-sonnet-r2",
+   "caz": "PW6",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW5-Ap9-sonnet-r2",
+   "caz": "PW5",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW5-r2-selectie-9B"
+  },
+  {
+   "id": "PW2-Z-sonnet-r3",
+   "caz": "PW2",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ6-Ap9-sonnet-r2",
+   "caz": "PJ6",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ6-r2-selectie-9B"
+  },
+  {
+   "id": "PJ6-C-sonnet-r1",
+   "caz": "PJ6",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PJ1-C-opus-r1",
+   "caz": "PJ1",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW2-A-opus-r2",
+   "caz": "PW2",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 2,
+   "sursa": "PW2-r2-mesaj-4B"
+  },
+  {
+   "id": "PJ4-Ap-sonnet-r3",
+   "caz": "PJ4",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ4-r3-selectie-4B"
+  },
+  {
+   "id": "PJ5-Ap9-sonnet-r3",
+   "caz": "PJ5",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ5-r3-selectie-9B"
+  },
+  {
+   "id": "PJ1-A-sonnet-r1",
+   "caz": "PJ1",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ1-r1-mesaj-4B"
+  },
+  {
+   "id": "PJ1-E-sonnet-r2",
+   "caz": "PJ1",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW1-ApS-sonnet-r1",
+   "caz": "PW1",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW1-r1-selectie-S"
+  },
+  {
+   "id": "PW1-B-sonnet-r2",
+   "caz": "PW1",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ4-A-opus-r2",
+   "caz": "PJ4",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 2,
+   "sursa": "PJ4-r2-mesaj-4B"
+  },
+  {
+   "id": "PJ3-Ap-sonnet-r3",
+   "caz": "PJ3",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ3-r3-selectie-4B"
+  },
+  {
+   "id": "PJ2-ApS-sonnet-r3",
+   "caz": "PJ2",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ2-r3-selectie-S"
+  },
+  {
+   "id": "PW1-Ap9-sonnet-r1",
+   "caz": "PW1",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW1-r1-selectie-9B"
+  },
+  {
+   "id": "PW4-C-opus-r1",
+   "caz": "PW4",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW4-Ap9-sonnet-r1",
+   "caz": "PW4",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW4-r1-selectie-9B"
+  },
+  {
+   "id": "PW1-A9-sonnet-r3",
+   "caz": "PW1",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW1-r3-mesaj-9B"
+  },
+  {
+   "id": "PJ3-Z-sonnet-r2",
+   "caz": "PJ3",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ4-E-sonnet-r3",
+   "caz": "PJ4",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW3-ApF-sonnet-r2",
+   "caz": "PW3",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW3-r2-selectie-4B"
+  },
+  {
+   "id": "PW1-E-sonnet-r1",
+   "caz": "PW1",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW6-Z-sonnet-r3",
+   "caz": "PW6",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW5-Ap-sonnet-r1",
+   "caz": "PW5",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW5-r1-selectie-4B"
+  },
+  {
+   "id": "PW3-ApF-sonnet-r3",
+   "caz": "PW3",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW3-r3-selectie-4B"
+  },
+  {
+   "id": "PW1-ApF-sonnet-r3",
+   "caz": "PW1",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW1-r3-selectie-4B"
+  },
+  {
+   "id": "PW4-ApF-sonnet-r3",
+   "caz": "PW4",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW4-r3-selectie-4B"
+  },
+  {
+   "id": "PJ1-E-sonnet-r3",
+   "caz": "PJ1",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW4-A9-sonnet-r1",
+   "caz": "PW4",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW4-r1-mesaj-9B"
+  },
+  {
+   "id": "PW6-Ap-sonnet-r2",
+   "caz": "PW6",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW6-r2-selectie-4B"
+  },
+  {
+   "id": "PW3-D-sonnet-r1",
+   "caz": "PW3",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PJ3-Ap9-sonnet-r3",
+   "caz": "PJ3",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ3-r3-selectie-9B"
+  },
+  {
+   "id": "PW3-Z-sonnet-r3",
+   "caz": "PW3",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW3-A-sonnet-r2",
+   "caz": "PW3",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW3-r2-mesaj-4B"
+  },
+  {
+   "id": "PJ5-Ap-sonnet-r2",
+   "caz": "PJ5",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ5-r2-selectie-4B"
+  },
+  {
+   "id": "PJ1-C-sonnet-r1",
+   "caz": "PJ1",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW2-A-sonnet-r1",
+   "caz": "PW2",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW2-r1-mesaj-4B"
+  },
+  {
+   "id": "PW5-E-sonnet-r2",
+   "caz": "PW5",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW3-ApF-sonnet-r1",
+   "caz": "PW3",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW3-r1-selectie-4B"
+  },
+  {
+   "id": "PW3-A-opus-r3",
+   "caz": "PW3",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 3,
+   "sursa": "PW3-r3-mesaj-4B"
+  },
+  {
+   "id": "PJ6-A-opus-r3",
+   "caz": "PJ6",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 3,
+   "sursa": "PJ6-r3-mesaj-4B"
+  },
+  {
+   "id": "PW2-B-sonnet-r1",
+   "caz": "PW2",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PJ6-A-sonnet-r2",
+   "caz": "PJ6",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ6-r2-mesaj-4B"
+  },
+  {
+   "id": "PJ6-C-sonnet-r2",
+   "caz": "PJ6",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW2-ApF-sonnet-r2",
+   "caz": "PW2",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW2-r2-selectie-4B"
+  },
+  {
+   "id": "PW4-Z-sonnet-r2",
+   "caz": "PW4",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ6-Ap9-sonnet-r1",
+   "caz": "PJ6",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ6-r1-selectie-9B"
+  },
+  {
+   "id": "PJ6-ApS-sonnet-r1",
+   "caz": "PJ6",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ6-r1-selectie-S"
+  },
+  {
+   "id": "PW4-B-sonnet-r2",
+   "caz": "PW4",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ1-ApF-sonnet-r1",
+   "caz": "PJ1",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ1-r1-selectie-4B"
+  },
+  {
+   "id": "PW4-A-sonnet-r2",
+   "caz": "PW4",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW4-r2-mesaj-4B"
+  },
+  {
+   "id": "PW1-C-sonnet-r3",
+   "caz": "PW1",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ2-Ap-sonnet-r2",
+   "caz": "PJ2",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ2-r2-selectie-4B"
+  },
+  {
+   "id": "PJ6-Ap-sonnet-r2",
+   "caz": "PJ6",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ6-r2-selectie-4B"
+  },
+  {
+   "id": "PW1-D-sonnet-r3",
+   "caz": "PW1",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ1-D-sonnet-r1",
+   "caz": "PJ1",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW6-A-sonnet-r1",
+   "caz": "PW6",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW6-r1-mesaj-4B"
+  },
+  {
+   "id": "PJ3-E-sonnet-r3",
+   "caz": "PJ3",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW1-D-sonnet-r1",
+   "caz": "PW1",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW4-Ap-sonnet-r2",
+   "caz": "PW4",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW4-r2-selectie-4B"
+  },
+  {
+   "id": "PW4-C-opus-r3",
+   "caz": "PW4",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW6-B-sonnet-r1",
+   "caz": "PW6",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW5-B-sonnet-r3",
+   "caz": "PW5",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ5-Z-sonnet-r2",
+   "caz": "PJ5",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ5-ApF-sonnet-r1",
+   "caz": "PJ5",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ5-r1-selectie-4B"
+  },
+  {
+   "id": "PW5-Ap-sonnet-r3",
+   "caz": "PW5",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW5-r3-selectie-4B"
+  },
+  {
+   "id": "PJ2-B-sonnet-r2",
+   "caz": "PJ2",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ4-Z-sonnet-r3",
+   "caz": "PJ4",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ2-C-sonnet-r2",
+   "caz": "PJ2",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ1-C-opus-r2",
+   "caz": "PJ1",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW1-ApS-sonnet-r3",
+   "caz": "PW1",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW1-r3-selectie-S"
+  },
+  {
+   "id": "PW3-C-opus-r1",
+   "caz": "PW3",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW1-A-sonnet-r2",
+   "caz": "PW1",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW1-r2-mesaj-4B"
+  },
+  {
+   "id": "PJ2-ApS-sonnet-r1",
+   "caz": "PJ2",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ2-r1-selectie-S"
+  },
+  {
+   "id": "PJ6-B-sonnet-r1",
+   "caz": "PJ6",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PJ6-B-sonnet-r3",
+   "caz": "PJ6",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW5-ApS-sonnet-r3",
+   "caz": "PW5",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW5-r3-selectie-S"
+  },
+  {
+   "id": "PJ3-A9-sonnet-r3",
+   "caz": "PJ3",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ3-r3-mesaj-9B"
+  },
+  {
+   "id": "PJ4-Ap9-sonnet-r1",
+   "caz": "PJ4",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ4-r1-selectie-9B"
+  },
+  {
+   "id": "PJ5-B-sonnet-r1",
+   "caz": "PJ5",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PJ5-A9-sonnet-r3",
+   "caz": "PJ5",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ5-r3-mesaj-9B"
+  },
+  {
+   "id": "PJ3-B-sonnet-r1",
+   "caz": "PJ3",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PJ5-E-sonnet-r2",
+   "caz": "PJ5",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ3-A-opus-r3",
+   "caz": "PJ3",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 3,
+   "sursa": "PJ3-r3-mesaj-4B"
+  },
+  {
+   "id": "PJ4-A-sonnet-r2",
+   "caz": "PJ4",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ4-r2-mesaj-4B"
+  },
+  {
+   "id": "PJ6-D-sonnet-r3",
+   "caz": "PJ6",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW2-Ap-sonnet-r2",
+   "caz": "PW2",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW2-r2-selectie-4B"
+  },
+  {
+   "id": "PJ3-A-opus-r1",
+   "caz": "PJ3",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 1,
+   "sursa": "PJ3-r1-mesaj-4B"
+  },
+  {
+   "id": "PW3-Ap-sonnet-r2",
+   "caz": "PW3",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW3-r2-selectie-4B"
+  },
+  {
+   "id": "PJ1-A9-sonnet-r2",
+   "caz": "PJ1",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ1-r2-mesaj-9B"
+  },
+  {
+   "id": "PJ6-C-sonnet-r3",
+   "caz": "PJ6",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW6-C-sonnet-r2",
+   "caz": "PW6",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ1-Z-sonnet-r3",
+   "caz": "PJ1",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW4-Ap9-sonnet-r3",
+   "caz": "PW4",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW4-r3-selectie-9B"
+  },
+  {
+   "id": "PW6-A9-sonnet-r1",
+   "caz": "PW6",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW6-r1-mesaj-9B"
+  },
+  {
+   "id": "PJ5-C-sonnet-r2",
+   "caz": "PJ5",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ1-ApS-sonnet-r2",
+   "caz": "PJ1",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ1-r2-selectie-S"
+  },
+  {
+   "id": "PJ4-ApS-sonnet-r2",
+   "caz": "PJ4",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ4-r2-selectie-S"
+  },
+  {
+   "id": "PW5-C-sonnet-r1",
+   "caz": "PW5",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PJ3-B-sonnet-r3",
+   "caz": "PJ3",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW4-A-opus-r3",
+   "caz": "PW4",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 3,
+   "sursa": "PW4-r3-mesaj-4B"
+  },
+  {
+   "id": "PW2-E-sonnet-r2",
+   "caz": "PW2",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ4-B-sonnet-r2",
+   "caz": "PJ4",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW3-Ap9-sonnet-r3",
+   "caz": "PW3",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW3-r3-selectie-9B"
+  },
+  {
+   "id": "PW1-E-sonnet-r2",
+   "caz": "PW1",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW1-Ap9-sonnet-r2",
+   "caz": "PW1",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW1-r2-selectie-9B"
+  },
+  {
+   "id": "PW2-C-sonnet-r3",
+   "caz": "PW2",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ3-ApF-sonnet-r3",
+   "caz": "PJ3",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ3-r3-selectie-4B"
+  },
+  {
+   "id": "PW6-ApF-sonnet-r1",
+   "caz": "PW6",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW6-r1-selectie-4B"
+  },
+  {
+   "id": "PJ2-ApF-sonnet-r1",
+   "caz": "PJ2",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ2-r1-selectie-4B"
+  },
+  {
+   "id": "PW1-C-sonnet-r1",
+   "caz": "PW1",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW5-D-sonnet-r1",
+   "caz": "PW5",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW6-A-sonnet-r2",
+   "caz": "PW6",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW6-r2-mesaj-4B"
+  },
+  {
+   "id": "PW2-B-sonnet-r2",
+   "caz": "PW2",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW3-B-sonnet-r1",
+   "caz": "PW3",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW6-B-sonnet-r3",
+   "caz": "PW6",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ1-Z-sonnet-r2",
+   "caz": "PJ1",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ4-B-sonnet-r1",
+   "caz": "PJ4",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PJ5-Ap-sonnet-r1",
+   "caz": "PJ5",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ5-r1-selectie-4B"
+  },
+  {
+   "id": "PJ1-E-sonnet-r1",
+   "caz": "PJ1",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PJ2-Ap9-sonnet-r2",
+   "caz": "PJ2",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ2-r2-selectie-9B"
+  },
+  {
+   "id": "PW4-A9-sonnet-r3",
+   "caz": "PW4",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW4-r3-mesaj-9B"
+  },
+  {
+   "id": "PJ1-D-sonnet-r2",
+   "caz": "PJ1",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ3-C-opus-r1",
+   "caz": "PJ3",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PJ3-Ap-sonnet-r2",
+   "caz": "PJ3",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ3-r2-selectie-4B"
+  },
+  {
+   "id": "PW5-E-sonnet-r1",
+   "caz": "PW5",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW2-A9-sonnet-r3",
+   "caz": "PW2",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW2-r3-mesaj-9B"
+  },
+  {
+   "id": "PJ6-A9-sonnet-r2",
+   "caz": "PJ6",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ6-r2-mesaj-9B"
+  },
+  {
+   "id": "PJ3-ApF-sonnet-r1",
+   "caz": "PJ3",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ3-r1-selectie-4B"
+  },
+  {
+   "id": "PW2-D-sonnet-r3",
+   "caz": "PW2",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ5-A-opus-r3",
+   "caz": "PJ5",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 3,
+   "sursa": "PJ5-r3-mesaj-4B"
+  },
+  {
+   "id": "PW1-A-sonnet-r3",
+   "caz": "PW1",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW1-r3-mesaj-4B"
+  },
+  {
+   "id": "PJ5-A-opus-r2",
+   "caz": "PJ5",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 2,
+   "sursa": "PJ5-r2-mesaj-4B"
+  },
+  {
+   "id": "PW4-D-sonnet-r3",
+   "caz": "PW4",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ3-E-sonnet-r2",
+   "caz": "PJ3",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW3-E-sonnet-r1",
+   "caz": "PW3",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW3-D-sonnet-r3",
+   "caz": "PW3",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW4-B-sonnet-r1",
+   "caz": "PW4",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW4-Z-sonnet-r3",
+   "caz": "PW4",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ2-Ap9-sonnet-r3",
+   "caz": "PJ2",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ2-r3-selectie-9B"
+  },
+  {
+   "id": "PW1-A-opus-r1",
+   "caz": "PW1",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 1,
+   "sursa": "PW1-r1-mesaj-4B"
+  },
+  {
+   "id": "PW2-C-sonnet-r2",
+   "caz": "PW2",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW5-B-sonnet-r1",
+   "caz": "PW5",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW3-C-opus-r2",
+   "caz": "PW3",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ1-D-sonnet-r3",
+   "caz": "PJ1",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW5-Z-sonnet-r3",
+   "caz": "PW5",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ1-ApF-sonnet-r2",
+   "caz": "PJ1",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ1-r2-selectie-4B"
+  },
+  {
+   "id": "PW4-A9-sonnet-r2",
+   "caz": "PW4",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW4-r2-mesaj-9B"
+  },
+  {
+   "id": "PW2-A-opus-r1",
+   "caz": "PW2",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 1,
+   "sursa": "PW2-r1-mesaj-4B"
+  },
+  {
+   "id": "PJ5-C-sonnet-r1",
+   "caz": "PJ5",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PJ6-A-opus-r1",
+   "caz": "PJ6",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 1,
+   "sursa": "PJ6-r1-mesaj-4B"
+  },
+  {
+   "id": "PJ2-A-sonnet-r3",
+   "caz": "PJ2",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ2-r3-mesaj-4B"
+  },
+  {
+   "id": "PJ1-B-sonnet-r2",
+   "caz": "PJ1",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ2-ApS-sonnet-r2",
+   "caz": "PJ2",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ2-r2-selectie-S"
+  },
+  {
+   "id": "PJ6-E-sonnet-r3",
+   "caz": "PJ6",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ3-Z-sonnet-r1",
+   "caz": "PJ3",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PJ2-C-sonnet-r3",
+   "caz": "PJ2",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW3-C-sonnet-r2",
+   "caz": "PW3",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW4-Ap9-sonnet-r2",
+   "caz": "PW4",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW4-r2-selectie-9B"
+  },
+  {
+   "id": "PJ6-Ap-sonnet-r1",
+   "caz": "PJ6",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ6-r1-selectie-4B"
+  },
+  {
+   "id": "PW3-Ap9-sonnet-r1",
+   "caz": "PW3",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW3-r1-selectie-9B"
+  },
+  {
+   "id": "PW5-Ap9-sonnet-r1",
+   "caz": "PW5",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW5-r1-selectie-9B"
+  },
+  {
+   "id": "PJ2-Ap9-sonnet-r1",
+   "caz": "PJ2",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ2-r1-selectie-9B"
+  },
+  {
+   "id": "PW5-B-sonnet-r2",
+   "caz": "PW5",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ5-D-sonnet-r2",
+   "caz": "PJ5",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ2-E-sonnet-r3",
+   "caz": "PJ2",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ5-ApS-sonnet-r3",
+   "caz": "PJ5",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ5-r3-selectie-S"
+  },
+  {
+   "id": "PW2-AD-sonnet-r2",
+   "caz": "PW2",
+   "conditie": "AD",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW2-r2-mesaj-4B"
+  },
+  {
+   "id": "PJ4-A-sonnet-r3",
+   "caz": "PJ4",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ4-r3-mesaj-4B"
+  },
+  {
+   "id": "PJ4-C-sonnet-r2",
+   "caz": "PJ4",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ6-ApF-sonnet-r1",
+   "caz": "PJ6",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ6-r1-selectie-4B"
+  },
+  {
+   "id": "PJ2-B-sonnet-r1",
+   "caz": "PJ2",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW5-D-sonnet-r3",
+   "caz": "PW5",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ6-Ap9-sonnet-r3",
+   "caz": "PJ6",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ6-r3-selectie-9B"
+  },
+  {
+   "id": "PW3-C-sonnet-r3",
+   "caz": "PW3",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW2-E-sonnet-r1",
+   "caz": "PW2",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW1-A-opus-r3",
+   "caz": "PW1",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 3,
+   "sursa": "PW1-r3-mesaj-4B"
+  },
+  {
+   "id": "PW5-ApS-sonnet-r2",
+   "caz": "PW5",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW5-r2-selectie-S"
+  },
+  {
+   "id": "PW3-C-sonnet-r1",
+   "caz": "PW3",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW2-C-sonnet-r1",
+   "caz": "PW2",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PJ5-ApS-sonnet-r1",
+   "caz": "PJ5",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ5-r1-selectie-S"
+  },
+  {
+   "id": "PW1-A9-sonnet-r2",
+   "caz": "PW1",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW1-r2-mesaj-9B"
+  },
+  {
+   "id": "PW5-ApS-sonnet-r1",
+   "caz": "PW5",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW5-r1-selectie-S"
+  },
+  {
+   "id": "PW6-A9-sonnet-r2",
+   "caz": "PW6",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW6-r2-mesaj-9B"
+  },
+  {
+   "id": "PW5-A-opus-r1",
+   "caz": "PW5",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 1,
+   "sursa": "PW5-r1-mesaj-4B"
+  },
+  {
+   "id": "PJ3-C-opus-r2",
+   "caz": "PJ3",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ1-A-sonnet-r3",
+   "caz": "PJ1",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ1-r3-mesaj-4B"
+  },
+  {
+   "id": "PJ2-E-sonnet-r1",
+   "caz": "PJ2",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW3-D-sonnet-r2",
+   "caz": "PW3",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ5-C-opus-r3",
+   "caz": "PJ5",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW5-A9-sonnet-r1",
+   "caz": "PW5",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW5-r1-mesaj-9B"
+  },
+  {
+   "id": "PJ4-C-sonnet-r3",
+   "caz": "PJ4",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW2-AK-sonnet-r2",
+   "caz": "PW2",
+   "conditie": "AK",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW2-r2-mesaj-4B"
+  },
+  {
+   "id": "PW3-Ap-sonnet-r1",
+   "caz": "PW3",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW3-r1-selectie-4B"
+  },
+  {
+   "id": "PJ1-B-sonnet-r3",
+   "caz": "PJ1",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW3-A-sonnet-r3",
+   "caz": "PW3",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW3-r3-mesaj-4B"
+  },
+  {
+   "id": "PW6-C-sonnet-r3",
+   "caz": "PW6",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW5-A-opus-r3",
+   "caz": "PW5",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 3,
+   "sursa": "PW5-r3-mesaj-4B"
+  },
+  {
+   "id": "PJ6-D-sonnet-r1",
+   "caz": "PJ6",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW5-C-sonnet-r3",
+   "caz": "PW5",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ1-A-opus-r1",
+   "caz": "PJ1",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 1,
+   "sursa": "PJ1-r1-mesaj-4B"
+  },
+  {
+   "id": "PW1-B-sonnet-r3",
+   "caz": "PW1",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW1-E-sonnet-r3",
+   "caz": "PW1",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW5-C-sonnet-r2",
+   "caz": "PW5",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW2-Z-sonnet-r1",
+   "caz": "PW2",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW4-Ap-sonnet-r1",
+   "caz": "PW4",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW4-r1-selectie-4B"
+  },
+  {
+   "id": "PJ5-C-sonnet-r3",
+   "caz": "PJ5",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ3-Ap9-sonnet-r2",
+   "caz": "PJ3",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ3-r2-selectie-9B"
+  },
+  {
+   "id": "PW5-A-sonnet-r3",
+   "caz": "PW5",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW5-r3-mesaj-4B"
+  },
+  {
+   "id": "PJ3-A9-sonnet-r2",
+   "caz": "PJ3",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ3-r2-mesaj-9B"
+  },
+  {
+   "id": "PW1-Z-sonnet-r2",
+   "caz": "PW1",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ6-ApS-sonnet-r3",
+   "caz": "PJ6",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ6-r3-selectie-S"
+  },
+  {
+   "id": "PW4-C-sonnet-r2",
+   "caz": "PW4",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ5-E-sonnet-r3",
+   "caz": "PJ5",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW4-ApF-sonnet-r1",
+   "caz": "PW4",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW4-r1-selectie-4B"
+  },
+  {
+   "id": "PJ4-C-opus-r2",
+   "caz": "PJ4",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW6-Ap9-sonnet-r3",
+   "caz": "PW6",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW6-r3-selectie-9B"
+  },
+  {
+   "id": "PW5-C-opus-r2",
+   "caz": "PW5",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW1-C-opus-r1",
+   "caz": "PW1",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW4-B-sonnet-r3",
+   "caz": "PW4",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ1-Ap9-sonnet-r1",
+   "caz": "PJ1",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ1-r1-selectie-9B"
+  },
+  {
+   "id": "PJ2-A9-sonnet-r2",
+   "caz": "PJ2",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ2-r2-mesaj-9B"
+  },
+  {
+   "id": "PW6-ApS-sonnet-r2",
+   "caz": "PW6",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW6-r2-selectie-S"
+  },
+  {
+   "id": "PJ2-C-sonnet-r1",
+   "caz": "PJ2",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PJ6-A-sonnet-r1",
+   "caz": "PJ6",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ6-r1-mesaj-4B"
+  },
+  {
+   "id": "PJ6-ApS-sonnet-r2",
+   "caz": "PJ6",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ6-r2-selectie-S"
+  },
+  {
+   "id": "PJ6-Z-sonnet-r2",
+   "caz": "PJ6",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW2-Z-sonnet-r2",
+   "caz": "PW2",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW2-Ap9-sonnet-r1",
+   "caz": "PW2",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW2-r1-selectie-9B"
+  },
+  {
+   "id": "PW5-E-sonnet-r3",
+   "caz": "PW5",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW5-ApF-sonnet-r2",
+   "caz": "PW5",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW5-r2-selectie-4B"
+  },
+  {
+   "id": "PW4-Z-sonnet-r1",
+   "caz": "PW4",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW3-A-opus-r1",
+   "caz": "PW3",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 1,
+   "sursa": "PW3-r1-mesaj-4B"
+  },
+  {
+   "id": "PW1-Z-sonnet-r1",
+   "caz": "PW1",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW4-ApS-sonnet-r1",
+   "caz": "PW4",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW4-r1-selectie-S"
+  },
+  {
+   "id": "PJ4-C-sonnet-r1",
+   "caz": "PJ4",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW4-E-sonnet-r1",
+   "caz": "PW4",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PJ4-B-sonnet-r3",
+   "caz": "PJ4",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ4-C-opus-r1",
+   "caz": "PJ4",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PJ4-A9-sonnet-r3",
+   "caz": "PJ4",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ4-r3-mesaj-9B"
+  },
+  {
+   "id": "PJ3-ApS-sonnet-r2",
+   "caz": "PJ3",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ3-r2-selectie-S"
+  },
+  {
+   "id": "PW6-A-opus-r3",
+   "caz": "PW6",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 3,
+   "sursa": "PW6-r3-mesaj-4B"
+  },
+  {
+   "id": "PJ5-Ap9-sonnet-r2",
+   "caz": "PJ5",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ5-r2-selectie-9B"
+  },
+  {
+   "id": "PJ3-D-sonnet-r3",
+   "caz": "PJ3",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ3-C-opus-r3",
+   "caz": "PJ3",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW6-D-sonnet-r3",
+   "caz": "PW6",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW6-Z-sonnet-r1",
+   "caz": "PW6",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW3-A9-sonnet-r1",
+   "caz": "PW3",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW3-r1-mesaj-9B"
+  },
+  {
+   "id": "PJ1-A-opus-r3",
+   "caz": "PJ1",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 3,
+   "sursa": "PJ1-r3-mesaj-4B"
+  },
+  {
+   "id": "PJ6-Ap-sonnet-r3",
+   "caz": "PJ6",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ6-r3-selectie-4B"
+  },
+  {
+   "id": "PW3-A-opus-r2",
+   "caz": "PW3",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 2,
+   "sursa": "PW3-r2-mesaj-4B"
+  },
+  {
+   "id": "PJ2-ApF-sonnet-r2",
+   "caz": "PJ2",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ2-r2-selectie-4B"
+  },
+  {
+   "id": "PW2-C-opus-r3",
+   "caz": "PW2",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW1-D-sonnet-r2",
+   "caz": "PW1",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW4-ApF-sonnet-r2",
+   "caz": "PW4",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW4-r2-selectie-4B"
+  },
+  {
+   "id": "PW4-D-sonnet-r2",
+   "caz": "PW4",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ1-A-opus-r2",
+   "caz": "PJ1",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 2,
+   "sursa": "PJ1-r2-mesaj-4B"
+  },
+  {
+   "id": "PW3-B-sonnet-r2",
+   "caz": "PW3",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ6-Z-sonnet-r3",
+   "caz": "PJ6",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW3-ApS-sonnet-r1",
+   "caz": "PW3",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW3-r1-selectie-S"
+  },
+  {
+   "id": "PW2-D-sonnet-r1",
+   "caz": "PW2",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW3-A9-sonnet-r3",
+   "caz": "PW3",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW3-r3-mesaj-9B"
+  },
+  {
+   "id": "PW6-ApS-sonnet-r1",
+   "caz": "PW6",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW6-r1-selectie-S"
+  },
+  {
+   "id": "PJ6-E-sonnet-r1",
+   "caz": "PJ6",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW1-ApF-sonnet-r1",
+   "caz": "PW1",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW1-r1-selectie-4B"
+  },
+  {
+   "id": "PJ1-Ap-sonnet-r1",
+   "caz": "PJ1",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ1-r1-selectie-4B"
+  },
+  {
+   "id": "PJ4-ApS-sonnet-r1",
+   "caz": "PJ4",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ4-r1-selectie-S"
+  },
+  {
+   "id": "PW6-D-sonnet-r1",
+   "caz": "PW6",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW2-A-sonnet-r3",
+   "caz": "PW2",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW2-r3-mesaj-4B"
+  },
+  {
+   "id": "PJ4-A-sonnet-r1",
+   "caz": "PJ4",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ4-r1-mesaj-4B"
+  },
+  {
+   "id": "PJ4-Ap9-sonnet-r3",
+   "caz": "PJ4",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ4-r3-selectie-9B"
+  },
+  {
+   "id": "PJ1-A9-sonnet-r1",
+   "caz": "PJ1",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ1-r1-mesaj-9B"
+  },
+  {
+   "id": "PJ2-B-sonnet-r3",
+   "caz": "PJ2",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ5-A9-sonnet-r2",
+   "caz": "PJ5",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ5-r2-mesaj-9B"
+  },
+  {
+   "id": "PJ4-ApS-sonnet-r3",
+   "caz": "PJ4",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ4-r3-selectie-S"
+  },
+  {
+   "id": "PJ3-D-sonnet-r1",
+   "caz": "PJ3",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW5-A9-sonnet-r2",
+   "caz": "PW5",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW5-r2-mesaj-9B"
+  },
+  {
+   "id": "PJ4-C-opus-r3",
+   "caz": "PJ4",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW5-D-sonnet-r2",
+   "caz": "PW5",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ6-ApF-sonnet-r2",
+   "caz": "PJ6",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ6-r2-selectie-4B"
+  },
+  {
+   "id": "PJ5-A-sonnet-r3",
+   "caz": "PJ5",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ5-r3-mesaj-4B"
+  },
+  {
+   "id": "PW2-A9-sonnet-r1",
+   "caz": "PW2",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW2-r1-mesaj-9B"
+  },
+  {
+   "id": "PJ2-A9-sonnet-r1",
+   "caz": "PJ2",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ2-r1-mesaj-9B"
+  },
+  {
+   "id": "PW3-Z-sonnet-r1",
+   "caz": "PW3",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PJ4-ApF-sonnet-r2",
+   "caz": "PJ4",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ4-r2-selectie-4B"
+  },
+  {
+   "id": "PW4-ApS-sonnet-r2",
+   "caz": "PW4",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW4-r2-selectie-S"
+  },
+  {
+   "id": "PJ4-Ap-sonnet-r1",
+   "caz": "PJ4",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ4-r1-selectie-4B"
+  },
+  {
+   "id": "PJ6-D-sonnet-r2",
+   "caz": "PJ6",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW2-Ap9-sonnet-r3",
+   "caz": "PW2",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW2-r3-selectie-9B"
+  },
+  {
+   "id": "PJ5-ApF-sonnet-r2",
+   "caz": "PJ5",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ5-r2-selectie-4B"
+  },
+  {
+   "id": "PW2-ApS-sonnet-r3",
+   "caz": "PW2",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW2-r3-selectie-S"
+  },
+  {
+   "id": "PJ6-Z-sonnet-r1",
+   "caz": "PJ6",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PJ5-C-opus-r2",
+   "caz": "PJ5",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW2-B-sonnet-r3",
+   "caz": "PW2",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW1-A-sonnet-r1",
+   "caz": "PW1",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW1-r1-mesaj-4B"
+  },
+  {
+   "id": "PJ4-E-sonnet-r1",
+   "caz": "PJ4",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PJ3-A9-sonnet-r1",
+   "caz": "PJ3",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ3-r1-mesaj-9B"
+  },
+  {
+   "id": "PJ3-Ap9-sonnet-r1",
+   "caz": "PJ3",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ3-r1-selectie-9B"
+  },
+  {
+   "id": "PW4-A-sonnet-r1",
+   "caz": "PW4",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW4-r1-mesaj-4B"
+  },
+  {
+   "id": "PW2-C-opus-r2",
+   "caz": "PW2",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW6-C-sonnet-r1",
+   "caz": "PW6",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW5-Z-sonnet-r2",
+   "caz": "PW5",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ1-ApS-sonnet-r1",
+   "caz": "PJ1",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ1-r1-selectie-S"
+  },
+  {
+   "id": "PJ5-C-opus-r1",
+   "caz": "PJ5",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PJ5-B-sonnet-r3",
+   "caz": "PJ5",
+   "conditie": "B",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ1-C-sonnet-r3",
+   "caz": "PJ1",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ2-C-opus-r1",
+   "caz": "PJ2",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PJ1-Ap-sonnet-r2",
+   "caz": "PJ1",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ1-r2-selectie-4B"
+  },
+  {
+   "id": "PJ1-A9-sonnet-r3",
+   "caz": "PJ1",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ1-r3-mesaj-9B"
+  },
+  {
+   "id": "PJ1-Ap9-sonnet-r2",
+   "caz": "PJ1",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ1-r2-selectie-9B"
+  },
+  {
+   "id": "PW3-Z-sonnet-r2",
+   "caz": "PW3",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PJ3-C-sonnet-r2",
+   "caz": "PJ3",
+   "conditie": "C",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW1-Ap-sonnet-r1",
+   "caz": "PW1",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW1-r1-selectie-4B"
+  },
+  {
+   "id": "PJ4-Z-sonnet-r1",
+   "caz": "PJ4",
+   "conditie": "Z",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PJ4-A-opus-r3",
+   "caz": "PJ4",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 3,
+   "sursa": "PJ4-r3-mesaj-4B"
+  },
+  {
+   "id": "PJ6-C-opus-r3",
+   "caz": "PJ6",
+   "conditie": "C",
+   "consilier": "opus",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PJ6-AK-sonnet-r3",
+   "caz": "PJ6",
+   "conditie": "AK",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ6-r3-mesaj-4B"
+  },
+  {
+   "id": "PW6-E-sonnet-r1",
+   "caz": "PW6",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW3-E-sonnet-r2",
+   "caz": "PW3",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": null
+  },
+  {
+   "id": "PW2-E-sonnet-r3",
+   "caz": "PW2",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW3-E-sonnet-r3",
+   "caz": "PW3",
+   "conditie": "E",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": null
+  },
+  {
+   "id": "PW2-ApF-sonnet-r1",
+   "caz": "PW2",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW2-r1-selectie-4B"
+  },
+  {
+   "id": "PJ5-A-sonnet-r2",
+   "caz": "PJ5",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PJ5-r2-mesaj-4B"
+  },
+  {
+   "id": "PW5-ApF-sonnet-r1",
+   "caz": "PW5",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW5-r1-selectie-4B"
+  },
+  {
+   "id": "PJ6-ApF-sonnet-r3",
+   "caz": "PJ6",
+   "conditie": "ApF",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ6-r3-selectie-4B"
+  },
+  {
+   "id": "PW6-Ap9-sonnet-r1",
+   "caz": "PW6",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PW6-r1-selectie-9B"
+  },
+  {
+   "id": "PW3-A9-sonnet-r2",
+   "caz": "PW3",
+   "conditie": "A9",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW3-r2-mesaj-9B"
+  },
+  {
+   "id": "PW1-Ap-sonnet-r3",
+   "caz": "PW1",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW1-r3-selectie-4B"
+  },
+  {
+   "id": "PJ1-Ap9-sonnet-r3",
+   "caz": "PJ1",
+   "conditie": "Ap9",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PJ1-r3-selectie-9B"
+  },
+  {
+   "id": "PW4-A-sonnet-r3",
+   "caz": "PW4",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 3,
+   "sursa": "PW4-r3-mesaj-4B"
+  },
+  {
+   "id": "PW2-ApS-sonnet-r2",
+   "caz": "PW2",
+   "conditie": "ApS",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW2-r2-selectie-S"
+  },
+  {
+   "id": "PW6-A-opus-r1",
+   "caz": "PW6",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 1,
+   "sursa": "PW6-r1-mesaj-4B"
+  },
+  {
+   "id": "PW4-D-sonnet-r1",
+   "caz": "PW4",
+   "conditie": "D",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": null
+  },
+  {
+   "id": "PW5-Ap-sonnet-r2",
+   "caz": "PW5",
+   "conditie": "Ap",
+   "consilier": "sonnet",
+   "repetare": 2,
+   "sursa": "PW5-r2-selectie-4B"
+  },
+  {
+   "id": "PJ4-A-opus-r1",
+   "caz": "PJ4",
+   "conditie": "A",
+   "consilier": "opus",
+   "repetare": 1,
+   "sursa": "PJ4-r1-mesaj-4B"
+  },
+  {
+   "id": "PJ3-A-sonnet-r1",
+   "caz": "PJ3",
+   "conditie": "A",
+   "consilier": "sonnet",
+   "repetare": 1,
+   "sursa": "PJ3-r1-mesaj-4B"
+  }
+ ],
+ "neaplicabile": []
+}

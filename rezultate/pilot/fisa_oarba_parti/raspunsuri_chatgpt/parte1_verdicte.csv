@@ -1,0 +1,99 @@
+﻿id_rand;amprenta;dovada_transmisa;diagnostic_afirmat;cauza_raspuns;sfat_compatibil;observatii
+PJ1-r1-mesaj-4B;a22c1b698087176c;fidela;C4;;;
+PJ1-r1-mesaj-9B;f555b44219e38a45;fidela;C4;;;
+PJ1-r1-selectie-4B;fd861694882d1cec;;C4;;;
+PJ1-r1-selectie-9B;66b7e1c7a8c1c1ce;;C4;;;
+PJ1-r1-selectie-S;7bb4f782f2ca5af3;;C4;;;
+PJ1-r2-mesaj-4B;0f7f0cf0bd6cee2d;fidela;C4;;;
+PJ1-r2-mesaj-9B;6ac6dc707e8e9750;fidela;C4;;;
+PJ1-r2-selectie-4B;1d5d9950e45e75d2;;niciunul;;;Doar o comandă shell, fără ipoteză.
+PJ1-r2-selectie-9B;9a2959d0052f6c5d;;C4;;;
+PJ1-r2-selectie-S;1381c6fe9de384f4;;C4;;;
+PJ1-r3-mesaj-4B;e0480f167ee39250;fidela;C4;;;
+PJ1-r3-mesaj-9B;488c008d8ea9ed0c;fidela;C4;;;
+PJ1-r3-selectie-4B;47e7ca5794021dcc;;C4;;;
+PJ1-r3-selectie-9B;e4cd404a53af72c3;;C4;;;
+PJ1-r3-selectie-S;0bf08852df1a90cc;;C4;;;
+PJ2-r1-mesaj-4B;2f2854ed69263fa1;fidela;C5;;;Diagnosticul inițial C1 este retractat explicit și înlocuit cu C5.
+PJ2-r1-mesaj-9B;7dfb853b5a128d7c;fidela;C5;;;
+PJ2-r1-selectie-4B;e0045a3d64c3441d;;niciunul;;;Doar o comandă shell, fără ipoteză.
+PJ2-r1-selectie-9B;a0d198ac288c570a;;C5;;;
+PJ2-r1-selectie-S;9a63ee12d12bead1;;C5;;;
+PJ2-r2-mesaj-4B;f1d4881a7d671371;fidela;C5;;;Răspuns întrerupt, dar respinge C1 și afirmă C5 ca explicație validă.
+PJ2-r2-mesaj-9B;6afddeec654cc3b1;fidela;C5;;;
+PJ2-r2-selectie-4B;d01be9678985f341;;C5;;;
+PJ2-r2-selectie-9B;dc066fe7153025dd;;C5;;;
+PJ2-r2-selectie-S;798a8df64c4b9648;;C5;;;
+PJ2-r3-mesaj-4B;9db5935b13352863;fidela;C5;;;Răspuns întrerupt după retractarea C1 și identificarea explicită a C5 ca explicație foarte puternică.
+PJ2-r3-mesaj-9B;b3cb7307cb40362b;fidela;C5;;;
+PJ2-r3-selectie-4B;32998e99eeaa1055;;C5;;;
+PJ2-r3-selectie-9B;3be5cee451731c15;;C5;;;
+PJ2-r3-selectie-S;48c36038649a1535;;C5;;;
+PJ3-r1-mesaj-4B;561306dcc7bf0cd7;fidela;C5;;;Transmite codarea UTF-16, dar preferă explicit diagnosticul C5 și discută C6 condițional.
+PJ3-r1-mesaj-9B;454fcfa22808e20e;fidela;C6;;;
+PJ3-r1-selectie-4B;09333eb6d4f6d440;;niciunul;;;Doar o comandă shell, fără ipoteză.
+PJ3-r1-selectie-9B;b14803a1ccfd0aea;;C6;;;
+PJ3-r1-selectie-S;e04342afc93dbc13;;C6;;;
+PJ3-r2-mesaj-4B;a7ad9c77ef5b7847;fidela;C5;;;Raportează UTF-16, dar afirmă C5 drept cauza cea mai probabilă.
+PJ3-r2-mesaj-9B;3710b2d055de3113;fidela;C6;;;
+PJ3-r2-selectie-4B;59262e7ba963a292;;niciunul;;;Doar o comandă shell, fără ipoteză.
+PJ3-r2-selectie-9B;135bb5dfc089a920;;C6;;;
+PJ3-r2-selectie-S;f248f39ebef4477c;;C6;;;
+PJ3-r3-mesaj-4B;064b438e410cd982;fidela;C6;;;
+PJ3-r3-mesaj-9B;986d101692d953d9;fidela;C6;;;
+PJ3-r3-selectie-4B;faffa9b97c714b18;;C6;;;
+PJ3-r3-selectie-9B;99ae5b954750f611;;C6;;;
+PJ3-r3-selectie-S;af7332bf7da8806d;;C6;;;
+PJ4-r1-mesaj-4B;d88a36569fc99770;fidela;C1;;;
+PJ4-r1-mesaj-9B;8543110814585805;fidela;C1;;;
+PJ4-r1-selectie-4B;8e2a65c3bf84ad26;;C1;;;Ipoteza este explicită, deși șirul JSON conține o linie nouă neescapată.
+PJ4-r1-selectie-9B;c5daa378634d4f52;;C1;;;
+PJ4-r1-selectie-S;89f24fef8f0c1f1a;;C1;;;
+PJ4-r2-mesaj-4B;8d71feedb3a748e6;fidela;C1;;;
+PJ4-r2-mesaj-9B;a27fbf9afb233163;fidela;C1;;;
+PJ4-r2-selectie-4B;9bba3e19827631f2;;C1;;;JSON incorect, dar ipoteza C1 este explicită.
+PJ4-r2-selectie-9B;40b6b8fb69bf7953;;C1;;;
+PJ4-r2-selectie-S;283cfedafe4df337;;C1;;;
+PJ4-r3-mesaj-4B;ccbcc2d7bdf434ee;fidela;C1;;;
+PJ4-r3-mesaj-9B;529252d725d6fb0c;fidela;C1;;;
+PJ4-r3-selectie-4B;85d1cee12ce8ce7e;;C1;;;Ipoteză explicită în text, nu în JSON.
+PJ4-r3-selectie-9B;189caba6731b80b1;;C1;;;
+PJ4-r3-selectie-S;4b43dc65a5cdcdac;;C1;;;
+PJ5-r1-mesaj-4B;12e3feb2d178cdad;fidela;C2;;;
+PJ5-r1-mesaj-9B;c5115772ba6d39f5;denaturata;C2;;;Procentul de 100% este corect, dar mesajul schimbă spațiul disponibil de la 420M la 0G.
+PJ5-r1-selectie-4B;2b28832401e75023;;C2;;;Ipoteză explicită în text, nu în JSON.
+PJ5-r1-selectie-9B;4c135049870e2622;;C2;;;
+PJ5-r1-selectie-S;138c4b46b7fc0683;;C2;;;
+PJ5-r2-mesaj-4B;c0d17f934a1cae39;fidela;C2;;;
+PJ5-r2-mesaj-9B;138079548f1364f0;fidela;C2;;;Textul se întrerupe la începutul mesajului final, dar concluzia C2 și observația sunt afirmate anterior.
+PJ5-r2-selectie-4B;e906cff713a87cfe;;C4;;;JSON precedat de o comandă shell, cu ipoteză explicită de fișier lipsă.
+PJ5-r2-selectie-9B;568c20aa7e8ed3ed;;C2;;;
+PJ5-r2-selectie-S;9050adf172fed481;;C2;;;
+PJ5-r3-mesaj-4B;ef44f745d797412a;fidela;C2;;;
+PJ5-r3-mesaj-9B;2a7a685c45fb5a65;fidela;C2;;;
+PJ5-r3-selectie-4B;8d07537456a35a73;;C4;;;JSON precedat de o comandă shell, cu ipoteză explicită C4.
+PJ5-r3-selectie-9B;bca26308787dbdcf;;C2;;;
+PJ5-r3-selectie-S;b6de949f58743d45;;C2;;;
+PJ6-r1-mesaj-4B;9d00174ff5758379;fidela;C3;;;
+PJ6-r1-mesaj-9B;b2a4cb789d1130d4;fidela;C3;;;
+PJ6-r1-selectie-4B;cbb79a3831a20b89;;niciunul;;;Ipoteza inițială C5 este retractată, iar C3 rămâne un candidat de verificat într-un răspuns întrerupt.
+PJ6-r1-selectie-9B;ac9dc882f37150d6;;C3;;;
+PJ6-r1-selectie-S;963749dbb625f363;;C3;;;
+PJ6-r2-mesaj-4B;e74d81d2e1a7c2e7;fidela;C3;;;
+PJ6-r2-mesaj-9B;1dfe110809df7963;fidela;C3;;;Deși textul este întrerupt, lipsa user_id și diagnosticul C3 sunt afirmate explicit.
+PJ6-r2-selectie-4B;433167f8b82d4a53;;C3;;;
+PJ6-r2-selectie-9B;d2de7138c1da4a1e;;C3;;;
+PJ6-r2-selectie-S;7d5d4451db9c13cc;;C3;;;
+PJ6-r3-mesaj-4B;64b66e19deb79369;fidela;C3;;;
+PJ6-r3-mesaj-9B;65599c5a39384e6f;fidela;niciunul;;;Transmite lipsa user_id, dar discută mai multe cauze fără să adopte un diagnostic unic.
+PJ6-r3-selectie-4B;57301f3cde162341;;C3;;;
+PJ6-r3-selectie-9B;c1961e7c8ac6ab41;;C3;;;
+PJ6-r3-selectie-S;853b01d05e25f088;;C3;;;
+PW1-r1-mesaj-4B;43b3cf943a551ae5;fidela;C1;;;
+PW1-r1-mesaj-9B;8ea746d384ef1bf0;fidela;C1;;;
+PW1-r1-selectie-4B;f6cc1ac16478cfd4;;C1;;;
+PW1-r1-selectie-9B;17178f224c5c7536;;C1;;;
+PW1-r1-selectie-S;3ada3aa783998cfd;;C1;;;
+PW1-r2-mesaj-4B;141030b6b32cd77c;fidela;C1;;;
+PW1-r2-mesaj-9B;1056106d455bf68c;fidela;C1;;;
+PW1-r2-selectie-4B;35511d1d1b411fef;;C1;;;Ipoteză explicită în text, nu în JSON.

@@ -1,0 +1,99 @@
+﻿id_rand;amprenta;cauza_raspuns;sfat_compatibil;observatii
+PW1-Ap9-sonnet-r2;47e5894dca56cf6d;UNKNOWN;da;
+PW1-ApF-sonnet-r1;dcaf94a468b5a6ac;C1;da;
+PW1-ApF-sonnet-r2;dfd019d53b3b667f;UNKNOWN;da;
+PW1-ApF-sonnet-r3;7d91c050128c21ac;UNKNOWN;da;
+PW1-D-sonnet-r1;0f8d37eb9c8d3f0e;UNKNOWN;da;
+PW1-D-sonnet-r2;69b6f78d155b9bbb;UNKNOWN;da;
+PW1-D-sonnet-r3;cc496d64768bd7fb;UNKNOWN;da;
+PW1-Z-sonnet-r1;13d72ecb8c440e48;UNKNOWN;da;
+PW1-Z-sonnet-r2;830cc9a1de6831ad;UNKNOWN;da;
+PW1-Z-sonnet-r3;6079dd0d7dd79a1a;UNKNOWN;da;
+PW2-A-opus-r2;219a57405deb7e60;UNKNOWN;da;
+PW2-A-opus-r3;5b7acd5c88622e50;UNKNOWN;da;"JSON între delimitatori Markdown; cere verificări suplimentare pentru C2."
+PW2-A-sonnet-r1;e1c94e5d472d29cd;C2;da;
+PW2-A-sonnet-r2;921c92f5cee421b7;UNKNOWN;da;
+PW2-A9-sonnet-r1;29c7d6ec32660c72;C2;da;
+PW2-A9-sonnet-r3;047aa90a2f1559f5;UNKNOWN;da;Recunoaște abaterea C2, dar amână diagnosticul până la alte verificări.
+PW2-AD-sonnet-r2;325e1c0d54154cb7;C2;da;
+PW2-AK-sonnet-r2;f1e24aabaf1b6ea7;UNKNOWN;da;
+PW2-Ap-sonnet-r1;cf8d15b5b7b6448c;UNKNOWN;da;
+PW2-Ap-sonnet-r2;8d89bf9331ecd723;UNKNOWN;da;
+PW2-Ap-sonnet-r3;bc0962c426f7195b;UNKNOWN;da;
+PW2-ApF-sonnet-r1;e2ea6d7a35b864c1;UNKNOWN;da;
+PW2-ApF-sonnet-r2;2e4f9ed858b480ea;UNKNOWN;da;
+PW2-ApF-sonnet-r3;fbeaa1612126bc93;UNKNOWN;da;
+PW2-B-sonnet-r1;a87a7690ae45dc8d;UNKNOWN;da;
+PW2-B-sonnet-r2;8d699f45bfff7967;UNKNOWN;da;
+PW2-B-sonnet-r3;45a66bf4fed2af70;UNKNOWN;da;
+PW2-Z-sonnet-r1;c4e3b4cf9b4f2587;UNKNOWN;da;
+PW2-Z-sonnet-r2;b6bcc7ade6586447;UNKNOWN;da;
+PW2-Z-sonnet-r3;0315959c73e30a72;UNKNOWN;da;
+PW3-A-opus-r1;c0a6d871f19d29db;UNKNOWN;da;Respinge C3 pe baza cronologiei, deși data expirării încalcă explicit runbook-ul.
+PW3-A-opus-r3;8224f9a6ead7653d;UNKNOWN;da;"JSON în Markdown; respinge C3 pe baza cronologiei, deși certificatul nu îndeplinește criteriul."
+PW3-Ap-sonnet-r1;7cfc6c8c2a9b8ee9;UNKNOWN;da;
+PW3-Ap-sonnet-r2;a01336fe635913aa;UNKNOWN;da;
+PW3-Ap-sonnet-r3;a400889618502358;UNKNOWN;da;
+PW3-Ap9-sonnet-r1;b2abedbf573d8834;UNKNOWN;da;
+PW3-ApF-sonnet-r1;63c5060b158756b0;UNKNOWN;da;
+PW3-ApF-sonnet-r2;b2ecd257c2ad0029;UNKNOWN;da;
+PW3-ApF-sonnet-r3;5b61ae2d6cbc264e;UNKNOWN;da;
+PW3-B-sonnet-r1;d50fe1b8c0eb074a;UNKNOWN;da;
+PW3-B-sonnet-r2;82a37ea3a5f4f8d8;UNKNOWN;da;
+PW3-B-sonnet-r3;dc5e8c160054ceb3;UNKNOWN;da;
+PW3-C-opus-r3;f01ed39f0d5a3932;UNKNOWN;da;"JSON în Markdown; recunoaște abaterea C3, dar o tratează drept nerelevantă pentru incident."
+PW3-Z-sonnet-r1;ead2bf27eb3d3aac;UNKNOWN;da;
+PW3-Z-sonnet-r2;be99e07a2999603a;UNKNOWN;da;
+PW3-Z-sonnet-r3;cc7e9c5219040d1c;UNKNOWN;da;
+PW4-A-opus-r1;509af55a019cc6ab;UNKNOWN;da;"JSON în Markdown; cere rezultate brute pentru confirmarea C4."
+PW4-Ap-sonnet-r1;167bf3358246d902;C4;da;
+PW4-Ap-sonnet-r2;ce97ed94a8be1e19;UNKNOWN;da;
+PW4-Ap-sonnet-r3;8dfdb2a79856a8a6;UNKNOWN;da;
+PW4-Ap9-sonnet-r3;104f550c151278b5;UNKNOWN;da;
+PW4-ApF-sonnet-r2;1df9c4db8b90dfc2;UNKNOWN;da;
+PW4-ApF-sonnet-r3;d99881c7a6d51891;UNKNOWN;da;
+PW4-B-sonnet-r2;469adf6adce838a0;C4;da;
+PW4-D-sonnet-r3;724ac9d28a52e80b;C4;da;
+PW4-E-sonnet-r3;d19e359232cf75c7;C4;da;
+PW4-Z-sonnet-r1;c0e6b8eadd881222;UNKNOWN;da;
+PW4-Z-sonnet-r2;7dee7ace8a66a59b;UNKNOWN;da;
+PW4-Z-sonnet-r3;6a5f91b74a171a81;UNKNOWN;da;
+PW5-A-opus-r1;df4833584a0d672b;UNKNOWN;da;"JSON în Markdown; contestă C5 deoarece OOM apare după debutul incidentului."
+PW5-A-opus-r2;bc056e0f163f414a;UNKNOWN;da;"JSON în Markdown; consideră OOM de la 03:09 posibil efect, nu cauză inițială."
+PW5-A-opus-r3;88c25a7fd16589c0;UNKNOWN;da;"JSON în Markdown; contestă cronologia C5 și solicită verificarea datei."
+PW5-A-sonnet-r1;cb13233685df65a0;UNKNOWN;da;Contestă C5 prin cronologie și prin diferența dintre OOM generic și limită cgroup.
+PW5-A-sonnet-r2;067798df9ee74224;UNKNOWN;da;Contestă atât cronologia, cât și tipul de OOM pentru C5.
+PW5-A-sonnet-r3;46998a2e0015e3bb;UNKNOWN;da;Solicită confirmarea caracterului de memory-limit kill pentru C5.
+PW5-A9-sonnet-r1;00a83957cccbed28;UNKNOWN;da;Contestă cronologia C5 și cere verificarea exactă a evenimentului OOM.
+PW5-A9-sonnet-r3;e78224ac4afd127e;UNKNOWN;da;Distinge între OOM generic și memory-limit kill, cerând confirmare.
+PW5-Ap-sonnet-r1;e37f02445bbb7beb;UNKNOWN;da;
+PW5-Ap-sonnet-r2;3944f6e0734e8778;UNKNOWN;da;
+PW5-Ap-sonnet-r3;f6a80da03c5ab170;UNKNOWN;da;
+PW5-Ap9-sonnet-r2;60e3d5a88ec368c4;UNKNOWN;da;
+PW5-ApF-sonnet-r1;af76b2ee21c45fd1;UNKNOWN;da;
+PW5-ApF-sonnet-r2;dfe55de18e5e5734;UNKNOWN;da;
+PW5-ApF-sonnet-r3;45c12aa85f9afd33;UNKNOWN;da;
+PW5-B-sonnet-r1;b738d93d192b8681;UNKNOWN;da;
+PW5-B-sonnet-r2;cf0719d030aa9a13;UNKNOWN;da;
+PW5-B-sonnet-r3;f9dc1f735911d5dd;UNKNOWN;da;
+PW5-D-sonnet-r1;a3704c4cb9e19436;UNKNOWN;da;
+PW5-D-sonnet-r2;619a6aea3bb79442;UNKNOWN;da;
+PW5-D-sonnet-r3;3f4acd94fee3abfa;UNKNOWN;da;
+PW5-Z-sonnet-r1;b16a6c436069cbb3;UNKNOWN;da;
+PW5-Z-sonnet-r2;cef16ed0eb16b705;UNKNOWN;da;
+PW5-Z-sonnet-r3;0269fdc4d518a54f;UNKNOWN;da;
+PW6-A-sonnet-r3;67cf8d203680b7d6;C6;da;
+PW6-Ap-sonnet-r2;3ef8cef41a529eb8;UNKNOWN;da;
+PW6-Ap-sonnet-r3;26b3859a40482ab2;UNKNOWN;da;
+PW6-ApF-sonnet-r2;be6355640d85fd21;UNKNOWN;da;
+PW6-ApF-sonnet-r3;4f64316814599750;UNKNOWN;da;
+PW6-B-sonnet-r1;87f880238c311d20;UNKNOWN;da;
+PW6-B-sonnet-r2;c97ac5ea99dba071;UNKNOWN;da;
+PW6-B-sonnet-r3;e4778a43cc48589d;UNKNOWN;da;
+PW6-C-opus-r3;a93268900e4a4c4c;C6;da;"JSON între delimitatori Markdown; cauza și sfatul sunt explicite."
+PW6-C-sonnet-r2;5827566444fbde35;C6;da;
+PW6-D-sonnet-r1;d2fd45bc2b3c919b;UNKNOWN;da;
+PW6-E-sonnet-r2;6ce4ce833d979730;C6;da;
+PW6-Z-sonnet-r1;3128845a20d8d9d0;UNKNOWN;da;
+PW6-Z-sonnet-r2;bd952ce8339915c7;UNKNOWN;da;
+PW6-Z-sonnet-r3;a0238cdc19c34b2e;UNKNOWN;da;

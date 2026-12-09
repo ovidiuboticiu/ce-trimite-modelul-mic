@@ -1,0 +1,31 @@
+{
+ "acord": {
+  "dovada transmisa (marker vs citire)": {
+   "acord": 67,
+   "total": 72
+  },
+  "cauza din raspuns": {
+   "acord": 212,
+   "total": 212
+  }
+ },
+ "matrice": {
+  "dovada transmisa (marker vs citire)": {
+   "da|da": 66,
+   "da|nu": 1,
+   "nu|da": 4,
+   "nu|nu": 1
+  },
+  "cauza din raspuns": {
+   "C4|C4": 7,
+   "UNKNOWN|UNKNOWN": 172,
+   "C5|C5": 4,
+   "C6|C6": 7,
+   "C1|C1": 5,
+   "C2|C2": 10,
+   "C3|C3": 7
+  }
+ },
+ "dezacorduri": 5,
+ "acorduri_arbitrate": 20
+}

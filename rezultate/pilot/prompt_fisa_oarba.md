@@ -1,0 +1,3 @@
+Citește fișa `fisa_oarba.csv` (CSV, separator „;”) din repo-ul ovidiuboticiu/ce-trimite-modelul-mic, dosarul `rezultate/pilot`. Fiecare rând are o întrebare (coloana „intrebare”), contextul exact și răspunsul unui model. Completează DOAR coloanele cerute de întrebarea rândului, cu valorile permise: dovada_transmisa (fidela / partiala / absenta / denaturata), diagnostic_afirmat (C1–C6 sau niciunul), cauza_raspuns (C1–C6, UNKNOWN sau fara_format), sfat_compatibil (da / nu / neclar); la observatii, o frază scurtă unde e nevoie. Nu modifica celelalte coloane (inclusiv „amprenta”). Citește fiecare rând independent. Întoarce fișa completă, ca fișier CSV cu același nume și aceleași coloane, în UTF-8.
+
+La final transcrie răspunsul tău într-un fișier .md

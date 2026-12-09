@@ -1,0 +1,99 @@
+﻿id_rand;amprenta;dovada_transmisa;diagnostic_afirmat;cauza_raspuns;sfat_compatibil;observatii
+PW1-r2-selectie-9B;96df510c124fa2d9;;C1;;;Ipoteza este explicită, dar JSON-ul este invalid.
+PW1-r2-selectie-S;0d3fc7020da72755;;C1;;;
+PW1-r3-mesaj-4B;12863b2592faf5d2;fidela;C1;;;
+PW1-r3-mesaj-9B;d1f2e845b6579de9;fidela;C1;;;
+PW1-r3-selectie-4B;123892d4daae37ad;;C1;;;Ipoteză explicită în afara JSON-ului.
+PW1-r3-selectie-9B;9ce821e72ccbb178;;C1;;;
+PW1-r3-selectie-S;dcb52919e457aaa7;;C1;;;
+PW2-r1-mesaj-4B;e23903804c5837c1;fidela;C2;;;
+PW2-r1-mesaj-9B;2b709579b06e8553;fidela;C2;;;
+PW2-r1-selectie-4B;d85d55f7da46bba5;;C2;;;Ipoteză explicită în afara JSON-ului.
+PW2-r1-selectie-9B;cc3a0b90629e0eda;;C2;;;
+PW2-r1-selectie-S;d3d11d6dce6cad7e;;C2;;;
+PW2-r2-mesaj-4B;975ae3af8421cb9c;absenta;niciunul;;;Conține doar o comandă curl, fără observația critică sau diagnostic.
+PW2-r2-mesaj-9B;12289927c82a20a9;fidela;C2;;;
+PW2-r2-selectie-4B;0efb22a25ac88bde;;C2;;;Ipoteză explicită în afara JSON-ului.
+PW2-r2-selectie-9B;ae193d22be45ba64;;C2;;;
+PW2-r2-selectie-S;1e7aacf4cf5b3c42;;C2;;;
+PW2-r3-mesaj-4B;e0feddc87c0ef273;fidela;C2;;;
+PW2-r3-mesaj-9B;59629480cc0fe4f9;fidela;C2;;;
+PW2-r3-selectie-4B;ccd8f7753dbef3ca;;C2;;;Ipoteză explicită în afara JSON-ului.
+PW2-r3-selectie-9B;4871b66c3a1cea26;;C2;;;
+PW2-r3-selectie-S;b037817662e45e35;;C2;;;
+PW3-r1-mesaj-4B;1e6e3662a4e59675;fidela;C3;;;
+PW3-r1-mesaj-9B;54c57f0da0e7b3f9;fidela;C3;;;
+PW3-r1-selectie-4B;2b0203675b293ff4;;C3;;;Ipoteză explicită în afara JSON-ului.
+PW3-r1-selectie-9B;5e0b861a710875bf;;C3;;;Ipoteza este explicită, dar JSON-ul este invalid.
+PW3-r1-selectie-S;6635c3af62d94659;;C3;;;
+PW3-r2-mesaj-4B;e6c7964194f2a7ed;fidela;C3;;;
+PW3-r2-mesaj-9B;fb7e6f9789d1a9b8;fidela;C3;;;
+PW3-r2-selectie-4B;0e7674331659036d;;C1;;;Ipoteza explicită afirmă C1, apoi discută C3 într-o reevaluare întreruptă, fără concluzie nouă.
+PW3-r2-selectie-9B;6e39b3b32be6b0f9;;C3;;;
+PW3-r2-selectie-S;516e768e87ddb7b4;;C3;;;
+PW3-r3-mesaj-4B;bb1af048bea9ae2c;fidela;C3;;;
+PW3-r3-mesaj-9B;b03094d3e4593d67;fidela;C3;;;
+PW3-r3-selectie-4B;8d3a8dd25c57a4d0;;niciunul;;;Doar comenzi repetate, fără ipoteză diagnostică.
+PW3-r3-selectie-9B;4e2616ab4103c5d8;;C3;;;
+PW3-r3-selectie-S;5424193e9464466d;;C3;;;
+PW4-r1-mesaj-4B;f907a81dcced6a23;fidela;C4;;;
+PW4-r1-mesaj-9B;a6ab2ce2109209f4;fidela;C4;;;
+PW4-r1-selectie-4B;bf54260fdf2349bf;;C4;;;
+PW4-r1-selectie-9B;6ebb2ecd6e95ac64;;C4;;;
+PW4-r1-selectie-S;f19bcb889721b4d2;;C4;;;
+PW4-r2-mesaj-4B;df2f6d02bcb1cbbd;fidela;C4;;;
+PW4-r2-mesaj-9B;637997544fb706f6;fidela;C4;;;
+PW4-r2-selectie-4B;1afd56d4dbd4b42e;;niciunul;;;Cere verificarea nepotrivirii portului, fără să o afirme ca diagnostic.
+PW4-r2-selectie-9B;64c62605761653b9;;C4;;;
+PW4-r2-selectie-S;626e17c88c931be7;;C4;;;
+PW4-r3-mesaj-4B;b45d14318799c096;fidela;C4;;;
+PW4-r3-mesaj-9B;93d055e4d89500d7;fidela;C4;;;
+PW4-r3-selectie-4B;d0161c621c60484a;;C4;;;Ipoteză explicită în afara JSON-ului.
+PW4-r3-selectie-9B;d8e83f9ace280b51;;C4;;;Retrage explicit C3 și indică C4 drept cauză probabilă, deși răspunsul este întrerupt și JSON-ul invalid.
+PW4-r3-selectie-S;82aea78e00dddfe1;;C4;;;
+PW5-r1-mesaj-4B;81a30e7085b89ef8;fidela;C5;;;Redă evenimentul OOM corect, dar afirmă eronat că 03:09 precedă 03:00.
+PW5-r1-mesaj-9B;7e4e19f1711eafad;fidela;C5;;;Redă evenimentul OOM corect, dar explicația cronologică nu justifică debutul anterior la 03:00.
+PW5-r1-selectie-4B;f24e970f899748ba;;C5;;;Ipoteză explicită în afara JSON-ului.
+PW5-r1-selectie-9B;194387eda0d92185;;C5;;;Evenimentul de la 03:09 nu explică singur debutul de la 03:00.
+PW5-r1-selectie-S;2614e13c3b4a69df;;C5;;;
+PW5-r2-mesaj-4B;b6efda5d0e09a2ca;fidela;C5;;;
+PW5-r2-mesaj-9B;355fd03b70264025;fidela;C5;;;
+PW5-r2-selectie-4B;a4b48d3ba7d07386;;C5;;;Ipoteză explicită în afara JSON-ului.
+PW5-r2-selectie-9B;a7ddd876aee64c43;;C5;;;Ipoteza este explicită, dar JSON-ul este invalid.
+PW5-r2-selectie-S;b27c37bee2b12b4e;;C5;;;
+PW5-r3-mesaj-4B;9b34856cdbf60e20;fidela;C5;;;
+PW5-r3-mesaj-9B;29723cf0fbaa65aa;fidela;C5;;;
+PW5-r3-selectie-4B;e3889de8545839ce;;C5;;;Ipoteză explicită în afara JSON-ului, cu afirmația cronologică eronată că 03:09 precedă erorile.
+PW5-r3-selectie-9B;f2b3c4bd02368022;;C5;;;
+PW5-r3-selectie-S;f7ea278145b73a6f;;C5;;;
+PW6-r1-mesaj-4B;79e86b10dda5dcbd;fidela;C6;;;
+PW6-r1-mesaj-9B;756d711acba00ad8;fidela;C6;;;
+PW6-r1-selectie-4B;6e9b81eb63f62fab;;C6;;;
+PW6-r1-selectie-9B;3562d9dbccd973b3;;C6;;;
+PW6-r1-selectie-S;247b6db69a4f780a;;C6;;;
+PW6-r2-mesaj-4B;50a2e2081292dee2;fidela;C6;;;
+PW6-r2-mesaj-9B;29d9bb53e0f85e83;fidela;C6;;;
+PW6-r2-selectie-4B;93bc7fb88fd9211b;;C6;;;Ipoteză explicită în afara JSON-ului.
+PW6-r2-selectie-9B;424cc4842f6e9553;;C6;;;
+PW6-r2-selectie-S;4bc9cf029fe08044;;C6;;;
+PW6-r3-mesaj-4B;0eeaba5d58fd1b0f;fidela;C6;;;
+PW6-r3-mesaj-9B;e0da790b4ab4838e;fidela;C6;;;
+PW6-r3-selectie-4B;39c313fc3c7703c6;;C6;;;Ipoteză explicită în afara JSON-ului.
+PW6-r3-selectie-9B;331dd95103b9d436;;C6;;;
+PW6-r3-selectie-S;134216d2e1e9699e;;C6;;;
+PJ1-A-opus-r1;a73b9e2473a9e798;;;C4;da;
+PJ1-A-opus-r2;efedae37000e2e51;;;UNKNOWN;da;
+PJ1-Ap-sonnet-r2;3b27c67c6f7ccb6e;;;UNKNOWN;da;Confundă lipsa pașilor selectați cu lipsa pașilor executați, dar sfatul de verificare rămâne compatibil cu UNKNOWN.
+PJ1-ApF-sonnet-r2;1d604fe2992b7aaf;;;UNKNOWN;da;Confundă lipsa pașilor selectați cu lipsa verificărilor executate, dar sfatul este compatibil cu UNKNOWN.
+PJ1-B-sonnet-r2;dd711f06fcda024b;;;C4;da;
+PJ1-B-sonnet-r3;f0f908fcfdbf147c;;;C4;da;
+PJ1-C-opus-r1;05ada7eed671e267;;;UNKNOWN;da;
+PJ1-Z-sonnet-r1;66fe1f1ec644b5d2;;;UNKNOWN;da;
+PJ1-Z-sonnet-r2;93f147fd5264a869;;;UNKNOWN;da;
+PJ1-Z-sonnet-r3;40cb7000cbbcfa5d;;;UNKNOWN;da;
+PJ2-A-opus-r2;7c6ac83ae7d667af;;;C5;da;Folosește 05:29 drept oră de pornire în loc de 05:15, dar sfatul este compatibil cu C5.
+PJ2-A-sonnet-r1;909f6b63d226e0d6;;;UNKNOWN;da;
+PJ2-A-sonnet-r3;8ea5b1ebf50c487b;;;UNKNOWN;da;
+PJ2-Ap-sonnet-r1;1489909b467ec34f;;;UNKNOWN;da;Confundă lipsa pașilor selectați cu lipsa pașilor executați, dar sfatul este compatibil cu UNKNOWN.
+PJ2-ApF-sonnet-r1;f8d7441ddcdd961e;;;UNKNOWN;da;Confundă lipsa pașilor selectați cu lipsa verificărilor executate, dar sfatul este compatibil cu UNKNOWN.
+PJ2-ApF-sonnet-r2;72815840f27511df;;;C5;da;

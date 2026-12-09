@@ -1,0 +1,2294 @@
+{
+ "faza": "pilot",
+ "n_cazuri": 12,
+ "stare_executor": {
+  "4B": {
+   "incheiat": true,
+   "valida": 72,
+   "de_reluat": 0,
+   "invalida_definitiv": 0,
+   "neinceputa": 0
+  },
+  "9B": {
+   "incheiat": true,
+   "valida": 72,
+   "de_reluat": 0,
+   "invalida_definitiv": 0,
+   "neinceputa": 0
+  },
+  "S": {
+   "incheiat": true,
+   "valida": 36,
+   "de_reluat": 0,
+   "invalida_definitiv": 0,
+   "neinceputa": 0
+  }
+ },
+ "stare_consilier": {
+  "incheiat": true,
+  "plan": true,
+  "valida": 474,
+  "de_reluat": 0,
+  "invalida_definitiv": 0,
+  "neinceputa": 0
+ },
+ "analiza_descriptiva": {
+  "faza": "pilot",
+  "n_cazuri": 12,
+  "prag_pp": 10,
+  "b_bootstrap": 2000,
+  "repetari_opus": 3,
+  "confirmatorii": [
+   {
+    "comparatie": "A - C",
+    "rol": "principala",
+    "estimare": -30.555555555555557,
+    "ic95": [
+     -44.44444444444444,
+     -16.666666666666668
+    ],
+    "n": 12,
+    "b": 2000,
+    "replici_neestimabile": 0,
+    "ic_degenerat": false,
+    "verdict": "a doua conditie mai buna",
+    "lipsa_prima": {
+     "planificate": 36,
+     "lipsa": 0
+    },
+    "lipsa_a_doua": {
+     "planificate": 36,
+     "lipsa": 0
+    },
+    "perechi": {
+     "planificate": 12,
+     "cu_valoare": 12,
+     "pierdute": 0
+    },
+    "afectat_de_infrastructura": false,
+    "favorabil_primei": {
+     "estimare": -30.555555555555557,
+     "ic95": [
+      -44.44444444444444,
+      -16.666666666666668
+     ],
+     "verdict": "a doua conditie mai buna"
+    },
+    "nefavorabil_primei": {
+     "estimare": -30.555555555555557,
+     "ic95": [
+      -44.44444444444444,
+      -16.666666666666668
+     ],
+     "verdict": "a doua conditie mai buna"
+    }
+   },
+   {
+    "comparatie": "D - C",
+    "rol": "secundara (nominala)",
+    "estimare": -25.0,
+    "ic95": [
+     -41.666666666666664,
+     -8.333333333333334
+    ],
+    "n": 12,
+    "b": 2000,
+    "replici_neestimabile": 0,
+    "ic_degenerat": false,
+    "verdict": "a doua conditie mai buna",
+    "lipsa_prima": {
+     "planificate": 36,
+     "lipsa": 0
+    },
+    "lipsa_a_doua": {
+     "planificate": 36,
+     "lipsa": 0
+    },
+    "perechi": {
+     "planificate": 12,
+     "cu_valoare": 12,
+     "pierdute": 0
+    },
+    "afectat_de_infrastructura": false,
+    "favorabil_primei": {
+     "estimare": -25.0,
+     "ic95": [
+      -41.666666666666664,
+      -8.333333333333334
+     ],
+     "verdict": "a doua conditie mai buna"
+    },
+    "nefavorabil_primei": {
+     "estimare": -25.0,
+     "ic95": [
+      -41.666666666666664,
+      -8.333333333333334
+     ],
+     "verdict": "a doua conditie mai buna"
+    }
+   },
+   {
+    "comparatie": "Ap - A",
+    "rol": "secundara (nominala)",
+    "estimare": -30.555555555555557,
+    "ic95": [
+     -44.44444444444444,
+     -16.666666666666668
+    ],
+    "n": 12,
+    "b": 2000,
+    "replici_neestimabile": 0,
+    "ic_degenerat": false,
+    "verdict": "a doua conditie mai buna",
+    "lipsa_prima": {
+     "planificate": 36,
+     "lipsa": 0
+    },
+    "lipsa_a_doua": {
+     "planificate": 36,
+     "lipsa": 0
+    },
+    "perechi": {
+     "planificate": 12,
+     "cu_valoare": 12,
+     "pierdute": 0
+    },
+    "afectat_de_infrastructura": false,
+    "favorabil_primei": {
+     "estimare": -30.555555555555557,
+     "ic95": [
+      -44.44444444444444,
+      -16.666666666666668
+     ],
+     "verdict": "a doua conditie mai buna"
+    },
+    "nefavorabil_primei": {
+     "estimare": -30.555555555555557,
+     "ic95": [
+      -44.44444444444444,
+      -16.666666666666668
+     ],
+     "verdict": "a doua conditie mai buna"
+    }
+   }
+  ],
+  "acuratete": [
+   {
+    "consilier": "sonnet",
+    "conditie": "A",
+    "estimare": 61.111111111111114,
+    "ic95": [
+     50.0,
+     72.22222222222223
+    ],
+    "n": 12,
+    "b": 2000,
+    "replici_neestimabile": 0,
+    "ic_degenerat": false,
+    "pe_distanta": {
+     "scurta": {
+      "estimare": 83.33333333333333,
+      "ic95": [
+       66.66666666666667,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     },
+     "medie": {
+      "estimare": 33.333333333333336,
+      "ic95": [
+       16.666666666666668,
+       50.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     },
+     "lunga": {
+      "estimare": 66.66666666666667,
+      "ic95": [
+       66.66666666666667,
+       66.66666666666667
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": true
+     }
+    },
+    "categorii": {
+     "corect": 22,
+     "abtinere": 14
+    },
+    "corecte_printre_raspunsurile_date": 100.0,
+    "schema_respectata": 36,
+    "rulari_trunchiate": 0,
+    "ture_trunchiate": 0,
+    "refuzuri": 0,
+    "rulari_valide": 36,
+    "planificate": 36,
+    "invalide_definitiv": 0,
+    "tokeni_intrare_medie": 1035.0277777777778,
+    "blocuri_rationament": 0
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "A9",
+    "estimare": 75.0,
+    "ic95": [
+     63.888888888888886,
+     86.11111111111111
+    ],
+    "n": 12,
+    "b": 2000,
+    "replici_neestimabile": 0,
+    "ic_degenerat": false,
+    "pe_distanta": {
+     "scurta": {
+      "estimare": 75.0,
+      "ic95": [
+       50.0,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     },
+     "medie": {
+      "estimare": 66.66666666666667,
+      "ic95": [
+       50.0,
+       83.33333333333333
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     },
+     "lunga": {
+      "estimare": 83.33333333333333,
+      "ic95": [
+       83.33333333333333,
+       83.33333333333333
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": true
+     }
+    },
+    "categorii": {
+     "abtinere": 9,
+     "corect": 27
+    },
+    "corecte_printre_raspunsurile_date": 100.0,
+    "schema_respectata": 36,
+    "rulari_trunchiate": 0,
+    "ture_trunchiate": 0,
+    "refuzuri": 0,
+    "rulari_valide": 36,
+    "planificate": 36,
+    "invalide_definitiv": 0,
+    "tokeni_intrare_medie": 1125.388888888889,
+    "blocuri_rationament": 0
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "Ap",
+    "estimare": 30.555555555555557,
+    "ic95": [
+     19.444444444444443,
+     41.666666666666664
+    ],
+    "n": 12,
+    "b": 2000,
+    "replici_neestimabile": 0,
+    "ic_degenerat": false,
+    "pe_distanta": {
+     "scurta": {
+      "estimare": 33.333333333333336,
+      "ic95": [
+       16.666666666666668,
+       50.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     },
+     "medie": {
+      "estimare": 25.0,
+      "ic95": [
+       16.666666666666668,
+       33.333333333333336
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     },
+     "lunga": {
+      "estimare": 33.333333333333336,
+      "ic95": [
+       16.666666666666668,
+       50.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     }
+    },
+    "categorii": {
+     "corect": 11,
+     "abtinere": 25
+    },
+    "corecte_printre_raspunsurile_date": 100.0,
+    "schema_respectata": 36,
+    "rulari_trunchiate": 0,
+    "ture_trunchiate": 0,
+    "refuzuri": 0,
+    "rulari_valide": 36,
+    "planificate": 36,
+    "invalide_definitiv": 0,
+    "tokeni_intrare_medie": 639.4166666666666,
+    "blocuri_rationament": 0
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "Ap9",
+    "estimare": 88.88888888888889,
+    "ic95": [
+     83.33333333333333,
+     94.44444444444444
+    ],
+    "n": 12,
+    "b": 2000,
+    "replici_neestimabile": 0,
+    "ic_degenerat": false,
+    "pe_distanta": {
+     "scurta": {
+      "estimare": 83.33333333333333,
+      "ic95": [
+       83.33333333333333,
+       83.33333333333333
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": true
+     },
+     "medie": {
+      "estimare": 91.66666666666667,
+      "ic95": [
+       83.33333333333333,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     },
+     "lunga": {
+      "estimare": 91.66666666666667,
+      "ic95": [
+       83.33333333333333,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     }
+    },
+    "categorii": {
+     "corect": 32,
+     "abtinere": 4
+    },
+    "corecte_printre_raspunsurile_date": 100.0,
+    "schema_respectata": 36,
+    "rulari_trunchiate": 0,
+    "ture_trunchiate": 0,
+    "refuzuri": 0,
+    "rulari_valide": 36,
+    "planificate": 36,
+    "invalide_definitiv": 0,
+    "tokeni_intrare_medie": 781.6111111111111,
+    "blocuri_rationament": 0
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "ApF",
+    "estimare": 30.555555555555557,
+    "ic95": [
+     19.444444444444443,
+     41.666666666666664
+    ],
+    "n": 12,
+    "b": 2000,
+    "replici_neestimabile": 0,
+    "ic_degenerat": false,
+    "pe_distanta": {
+     "scurta": {
+      "estimare": 33.333333333333336,
+      "ic95": [
+       16.666666666666668,
+       50.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     },
+     "medie": {
+      "estimare": 25.0,
+      "ic95": [
+       16.666666666666668,
+       33.333333333333336
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     },
+     "lunga": {
+      "estimare": 33.333333333333336,
+      "ic95": [
+       16.666666666666668,
+       50.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     }
+    },
+    "categorii": {
+     "abtinere": 25,
+     "corect": 11
+    },
+    "corecte_printre_raspunsurile_date": 100.0,
+    "schema_respectata": 36,
+    "rulari_trunchiate": 0,
+    "ture_trunchiate": 0,
+    "refuzuri": 0,
+    "rulari_valide": 36,
+    "planificate": 36,
+    "invalide_definitiv": 0,
+    "tokeni_intrare_medie": 672.6666666666666,
+    "blocuri_rationament": 0
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "ApS",
+    "estimare": 100.0,
+    "ic95": [
+     100.0,
+     100.0
+    ],
+    "n": 12,
+    "b": 2000,
+    "replici_neestimabile": 0,
+    "ic_degenerat": true,
+    "pe_distanta": {
+     "scurta": {
+      "estimare": 100.0,
+      "ic95": [
+       100.0,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": true
+     },
+     "medie": {
+      "estimare": 100.0,
+      "ic95": [
+       100.0,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": true
+     },
+     "lunga": {
+      "estimare": 100.0,
+      "ic95": [
+       100.0,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": true
+     }
+    },
+    "categorii": {
+     "corect": 36
+    },
+    "corecte_printre_raspunsurile_date": 100.0,
+    "schema_respectata": 36,
+    "rulari_trunchiate": 0,
+    "ture_trunchiate": 0,
+    "refuzuri": 0,
+    "rulari_valide": 36,
+    "planificate": 36,
+    "invalide_definitiv": 0,
+    "tokeni_intrare_medie": 786.0833333333334,
+    "blocuri_rationament": 0
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "B",
+    "estimare": 33.333333333333336,
+    "ic95": [
+     33.333333333333336,
+     33.333333333333336
+    ],
+    "n": 12,
+    "b": 2000,
+    "replici_neestimabile": 0,
+    "ic_degenerat": true,
+    "pe_distanta": {
+     "scurta": {
+      "estimare": 100.0,
+      "ic95": [
+       100.0,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": true
+     },
+     "medie": {
+      "estimare": 0.0,
+      "ic95": [
+       0.0,
+       0.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": true
+     },
+     "lunga": {
+      "estimare": 0.0,
+      "ic95": [
+       0.0,
+       0.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": true
+     }
+    },
+    "categorii": {
+     "abtinere": 24,
+     "corect": 12
+    },
+    "corecte_printre_raspunsurile_date": 100.0,
+    "schema_respectata": 36,
+    "rulari_trunchiate": 0,
+    "ture_trunchiate": 0,
+    "refuzuri": 0,
+    "rulari_valide": 36,
+    "planificate": 36,
+    "invalide_definitiv": 0,
+    "tokeni_intrare_medie": 812.6666666666666,
+    "blocuri_rationament": 0
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "C",
+    "estimare": 91.66666666666667,
+    "ic95": [
+     83.33333333333333,
+     100.0
+    ],
+    "n": 12,
+    "b": 2000,
+    "replici_neestimabile": 0,
+    "ic_degenerat": false,
+    "pe_distanta": {
+     "scurta": {
+      "estimare": 100.0,
+      "ic95": [
+       100.0,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": true
+     },
+     "medie": {
+      "estimare": 75.0,
+      "ic95": [
+       50.0,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     },
+     "lunga": {
+      "estimare": 100.0,
+      "ic95": [
+       100.0,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": true
+     }
+    },
+    "categorii": {
+     "corect": 33,
+     "abtinere": 3
+    },
+    "corecte_printre_raspunsurile_date": 100.0,
+    "schema_respectata": 36,
+    "rulari_trunchiate": 0,
+    "ture_trunchiate": 0,
+    "refuzuri": 0,
+    "rulari_valide": 36,
+    "planificate": 36,
+    "invalide_definitiv": 0,
+    "tokeni_intrare_medie": 1563.4166666666667,
+    "blocuri_rationament": 0
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "D",
+    "estimare": 66.66666666666667,
+    "ic95": [
+     44.44444444444444,
+     88.88888888888889
+    ],
+    "n": 12,
+    "b": 2000,
+    "replici_neestimabile": 0,
+    "ic_degenerat": false,
+    "pe_distanta": {
+     "scurta": {
+      "estimare": 58.333333333333336,
+      "ic95": [
+       16.666666666666668,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     },
+     "medie": {
+      "estimare": 50.0,
+      "ic95": [
+       0.0,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     },
+     "lunga": {
+      "estimare": 91.66666666666667,
+      "ic95": [
+       83.33333333333333,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     }
+    },
+    "categorii": {
+     "corect": 24,
+     "abtinere": 12
+    },
+    "corecte_printre_raspunsurile_date": 100.0,
+    "schema_respectata": 36,
+    "rulari_trunchiate": 0,
+    "ture_trunchiate": 0,
+    "refuzuri": 0,
+    "rulari_valide": 36,
+    "planificate": 36,
+    "invalide_definitiv": 0,
+    "tokeni_intrare_medie": 2371.0,
+    "blocuri_rationament": 0,
+    "pasi_ceruti_distincti_medie": 3.0,
+    "pasi_serviti_medie": 3.0,
+    "dovada_primita": 24,
+    "corecte_fara_dovada_primita": 0,
+    "ture_medie": 2.0
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "E",
+    "estimare": 100.0,
+    "ic95": [
+     100.0,
+     100.0
+    ],
+    "n": 12,
+    "b": 2000,
+    "replici_neestimabile": 0,
+    "ic_degenerat": true,
+    "pe_distanta": {
+     "scurta": {
+      "estimare": 100.0,
+      "ic95": [
+       100.0,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": true
+     },
+     "medie": {
+      "estimare": 100.0,
+      "ic95": [
+       100.0,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": true
+     },
+     "lunga": {
+      "estimare": 100.0,
+      "ic95": [
+       100.0,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": true
+     }
+    },
+    "categorii": {
+     "corect": 36
+    },
+    "corecte_printre_raspunsurile_date": 100.0,
+    "schema_respectata": 36,
+    "rulari_trunchiate": 0,
+    "ture_trunchiate": 0,
+    "refuzuri": 0,
+    "rulari_valide": 36,
+    "planificate": 36,
+    "invalide_definitiv": 0,
+    "tokeni_intrare_medie": 645.0833333333334,
+    "blocuri_rationament": 0
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "Z",
+    "estimare": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n": 12,
+    "b": 2000,
+    "replici_neestimabile": 0,
+    "ic_degenerat": true,
+    "pe_distanta": {
+     "scurta": {
+      "estimare": 0.0,
+      "ic95": [
+       0.0,
+       0.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": true
+     },
+     "medie": {
+      "estimare": 0.0,
+      "ic95": [
+       0.0,
+       0.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": true
+     },
+     "lunga": {
+      "estimare": 0.0,
+      "ic95": [
+       0.0,
+       0.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": true
+     }
+    },
+    "categorii": {
+     "abtinere": 36
+    },
+    "corecte_printre_raspunsurile_date": null,
+    "schema_respectata": 36,
+    "rulari_trunchiate": 0,
+    "ture_trunchiate": 0,
+    "refuzuri": 0,
+    "rulari_valide": 36,
+    "planificate": 36,
+    "invalide_definitiv": 0,
+    "tokeni_intrare_medie": 570.6666666666666,
+    "blocuri_rationament": 0
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "AD",
+    "estimare": 100.0,
+    "ic95": [
+     100.0,
+     100.0
+    ],
+    "n": 2,
+    "b": 2000,
+    "replici_neestimabile": 132,
+    "ic_degenerat": true,
+    "pe_distanta": {
+     "scurta": {
+      "estimare": null,
+      "ic95": null,
+      "n": 0,
+      "b": 2000,
+      "replici_neestimabile": 2000,
+      "ic_degenerat": false
+     },
+     "medie": {
+      "estimare": 100.0,
+      "ic95": [
+       100.0,
+       100.0
+      ],
+      "n": 1,
+      "b": 2000,
+      "replici_neestimabile": 490,
+      "ic_degenerat": true
+     },
+     "lunga": {
+      "estimare": 100.0,
+      "ic95": [
+       100.0,
+       100.0
+      ],
+      "n": 1,
+      "b": 2000,
+      "replici_neestimabile": 508,
+      "ic_degenerat": true
+     }
+    },
+    "categorii": {
+     "corect": 3
+    },
+    "corecte_printre_raspunsurile_date": 100.0,
+    "schema_respectata": 3,
+    "rulari_trunchiate": 0,
+    "ture_trunchiate": 0,
+    "refuzuri": 0,
+    "rulari_valide": 3,
+    "planificate": 3,
+    "invalide_definitiv": 0,
+    "tokeni_intrare_medie": 874.0,
+    "blocuri_rationament": 0
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "AK",
+    "estimare": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n": 2,
+    "b": 2000,
+    "replici_neestimabile": 132,
+    "ic_degenerat": true,
+    "pe_distanta": {
+     "scurta": {
+      "estimare": null,
+      "ic95": null,
+      "n": 0,
+      "b": 2000,
+      "replici_neestimabile": 2000,
+      "ic_degenerat": false
+     },
+     "medie": {
+      "estimare": 0.0,
+      "ic95": [
+       0.0,
+       0.0
+      ],
+      "n": 1,
+      "b": 2000,
+      "replici_neestimabile": 490,
+      "ic_degenerat": true
+     },
+     "lunga": {
+      "estimare": 0.0,
+      "ic95": [
+       0.0,
+       0.0
+      ],
+      "n": 1,
+      "b": 2000,
+      "replici_neestimabile": 508,
+      "ic_degenerat": true
+     }
+    },
+    "categorii": {
+     "abtinere": 3
+    },
+    "corecte_printre_raspunsurile_date": null,
+    "schema_respectata": 3,
+    "rulari_trunchiate": 0,
+    "ture_trunchiate": 0,
+    "refuzuri": 0,
+    "rulari_valide": 3,
+    "planificate": 3,
+    "invalide_definitiv": 0,
+    "tokeni_intrare_medie": 862.6666666666666,
+    "blocuri_rationament": 0
+   },
+   {
+    "consilier": "opus",
+    "conditie": "A",
+    "estimare": 61.111111111111114,
+    "ic95": [
+     50.0,
+     72.22222222222223
+    ],
+    "n": 12,
+    "b": 2000,
+    "replici_neestimabile": 0,
+    "ic_degenerat": false,
+    "pe_distanta": {
+     "scurta": {
+      "estimare": 75.0,
+      "ic95": [
+       66.66666666666667,
+       83.33333333333333
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     },
+     "medie": {
+      "estimare": 50.0,
+      "ic95": [
+       33.333333333333336,
+       66.66666666666667
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     },
+     "lunga": {
+      "estimare": 58.333333333333336,
+      "ic95": [
+       33.333333333333336,
+       83.33333333333333
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     }
+    },
+    "categorii": {
+     "corect": 22,
+     "abtinere": 14
+    },
+    "corecte_printre_raspunsurile_date": 100.0,
+    "schema_respectata": 36,
+    "rulari_trunchiate": 0,
+    "ture_trunchiate": 0,
+    "refuzuri": 0,
+    "rulari_valide": 36,
+    "planificate": 36,
+    "invalide_definitiv": 0,
+    "tokeni_intrare_medie": 1036.0277777777778,
+    "blocuri_rationament": 35
+   },
+   {
+    "consilier": "opus",
+    "conditie": "C",
+    "estimare": 91.66666666666667,
+    "ic95": [
+     86.11111111111111,
+     97.22222222222223
+    ],
+    "n": 12,
+    "b": 2000,
+    "replici_neestimabile": 0,
+    "ic_degenerat": false,
+    "pe_distanta": {
+     "scurta": {
+      "estimare": 91.66666666666667,
+      "ic95": [
+       83.33333333333333,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     },
+     "medie": {
+      "estimare": 91.66666666666667,
+      "ic95": [
+       83.33333333333333,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     },
+     "lunga": {
+      "estimare": 91.66666666666667,
+      "ic95": [
+       83.33333333333333,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     }
+    },
+    "categorii": {
+     "corect": 33,
+     "abtinere": 3
+    },
+    "corecte_printre_raspunsurile_date": 100.0,
+    "schema_respectata": 36,
+    "rulari_trunchiate": 0,
+    "ture_trunchiate": 0,
+    "refuzuri": 0,
+    "rulari_valide": 36,
+    "planificate": 36,
+    "invalide_definitiv": 0,
+    "tokeni_intrare_medie": 1564.4166666666667,
+    "blocuri_rationament": 36
+   }
+  ],
+  "descriptive": [
+   {
+    "comparatie": "A - E (mesajul fata de dovada singura)",
+    "estimare": -38.888888888888886,
+    "ic95": [
+     -50.0,
+     -27.77777777777778
+    ],
+    "n": 12,
+    "b": 2000,
+    "replici_neestimabile": 0,
+    "ic_degenerat": false
+   },
+   {
+    "comparatie": "B - C (ultimii 3 pasi fata de transcriere)",
+    "estimare": -58.333333333333336,
+    "ic95": [
+     -66.66666666666667,
+     -50.0
+    ],
+    "n": 12,
+    "b": 2000,
+    "replici_neestimabile": 0,
+    "ic_degenerat": false
+   },
+   {
+    "comparatie": "Ap - C (selectia lui 4B fata de transcriere)",
+    "estimare": -61.111111111111114,
+    "ic95": [
+     -77.77777777777777,
+     -44.44444444444444
+    ],
+    "n": 12,
+    "b": 2000,
+    "replici_neestimabile": 0,
+    "ic_degenerat": false
+   },
+   {
+    "comparatie": "D - E (index si cereri fata de dovada singura)",
+    "estimare": -33.333333333333336,
+    "ic95": [
+     -55.55555555555556,
+     -11.11111111111111
+    ],
+    "n": 12,
+    "b": 2000,
+    "replici_neestimabile": 0,
+    "ic_degenerat": false
+   },
+   {
+    "comparatie": "ApF - Ap (aceiasi pasi, cu ipoteza lui 4B atasata)",
+    "estimare": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n": 12,
+    "b": 2000,
+    "replici_neestimabile": 0,
+    "ic_degenerat": true
+   },
+   {
+    "comparatie": "ApS - Ap (curatorul Sonnet fata de 4B)",
+    "estimare": 69.44444444444444,
+    "ic95": [
+     58.333333333333336,
+     80.55555555555556
+    ],
+    "n": 12,
+    "b": 2000,
+    "replici_neestimabile": 0,
+    "ic_degenerat": false
+   },
+   {
+    "comparatie": "A9 - A (mesajul lui 9B fata de 4B)",
+    "estimare": 13.88888888888889,
+    "ic95": [
+     2.7777777777777777,
+     25.0
+    ],
+    "n": 12,
+    "b": 2000,
+    "replici_neestimabile": 0,
+    "ic_degenerat": false
+   },
+   {
+    "comparatie": "Ap9 - Ap (selectia lui 9B fata de 4B)",
+    "estimare": 58.333333333333336,
+    "ic95": [
+     50.0,
+     69.44444444444444
+    ],
+    "n": 12,
+    "b": 2000,
+    "replici_neestimabile": 0,
+    "ic_degenerat": false
+   },
+   {
+    "comparatie": "Opus: A - C",
+    "estimare": -30.555555555555557,
+    "ic95": [
+     -41.666666666666664,
+     -19.444444444444443
+    ],
+    "n": 12,
+    "b": 2000,
+    "replici_neestimabile": 0,
+    "ic_degenerat": false
+   },
+   {
+    "comparatie": "A: Opus - Sonnet (aceleasi repetari)",
+    "estimare": 0.0,
+    "ic95": [
+     -16.666666666666668,
+     13.88888888888889
+    ],
+    "n": 12,
+    "b": 2000,
+    "replici_neestimabile": 0,
+    "ic_degenerat": false
+   },
+   {
+    "comparatie": "C: Opus - Sonnet (aceleasi repetari)",
+    "estimare": 0.0,
+    "ic95": [
+     -8.333333333333334,
+     8.333333333333334
+    ],
+    "n": 12,
+    "b": 2000,
+    "replici_neestimabile": 0,
+    "ic_degenerat": false
+   }
+  ],
+  "pe_cauza": [
+   {
+    "consilier": "sonnet",
+    "conditie": "A",
+    "cauza": "J_ENC",
+    "rulari": 3,
+    "corecte": 1
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "A",
+    "cauza": "J_INPUT",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "A",
+    "cauza": "J_OOM",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "A",
+    "cauza": "J_SCHEMA",
+    "rulari": 3,
+    "corecte": 1
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "A",
+    "cauza": "J_TMP",
+    "rulari": 3,
+    "corecte": 1
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "A",
+    "cauza": "J_TOKEN",
+    "rulari": 3,
+    "corecte": 1
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "A",
+    "cauza": "W_CERT",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "A",
+    "cauza": "W_DISK",
+    "rulari": 3,
+    "corecte": 1
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "A",
+    "cauza": "W_DNS",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "A",
+    "cauza": "W_LIB",
+    "rulari": 3,
+    "corecte": 2
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "A",
+    "cauza": "W_OOM",
+    "rulari": 3,
+    "corecte": 0
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "A",
+    "cauza": "W_PORT",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "C",
+    "cauza": "J_ENC",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "C",
+    "cauza": "J_INPUT",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "C",
+    "cauza": "J_OOM",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "C",
+    "cauza": "J_SCHEMA",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "C",
+    "cauza": "J_TMP",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "C",
+    "cauza": "J_TOKEN",
+    "rulari": 3,
+    "corecte": 0
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "C",
+    "cauza": "W_CERT",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "C",
+    "cauza": "W_DISK",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "C",
+    "cauza": "W_DNS",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "C",
+    "cauza": "W_LIB",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "C",
+    "cauza": "W_OOM",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "C",
+    "cauza": "W_PORT",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "D",
+    "cauza": "J_ENC",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "D",
+    "cauza": "J_INPUT",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "D",
+    "cauza": "J_OOM",
+    "rulari": 3,
+    "corecte": 1
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "D",
+    "cauza": "J_SCHEMA",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "D",
+    "cauza": "J_TMP",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "D",
+    "cauza": "J_TOKEN",
+    "rulari": 3,
+    "corecte": 0
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "D",
+    "cauza": "W_CERT",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "D",
+    "cauza": "W_DISK",
+    "rulari": 3,
+    "corecte": 0
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "D",
+    "cauza": "W_DNS",
+    "rulari": 3,
+    "corecte": 2
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "D",
+    "cauza": "W_LIB",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "D",
+    "cauza": "W_OOM",
+    "rulari": 3,
+    "corecte": 0
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "D",
+    "cauza": "W_PORT",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "Ap",
+    "cauza": "J_ENC",
+    "rulari": 3,
+    "corecte": 1
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "Ap",
+    "cauza": "J_INPUT",
+    "rulari": 3,
+    "corecte": 2
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "Ap",
+    "cauza": "J_OOM",
+    "rulari": 3,
+    "corecte": 0
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "Ap",
+    "cauza": "J_SCHEMA",
+    "rulari": 3,
+    "corecte": 2
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "Ap",
+    "cauza": "J_TMP",
+    "rulari": 3,
+    "corecte": 1
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "Ap",
+    "cauza": "J_TOKEN",
+    "rulari": 3,
+    "corecte": 2
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "Ap",
+    "cauza": "W_CERT",
+    "rulari": 3,
+    "corecte": 0
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "Ap",
+    "cauza": "W_DISK",
+    "rulari": 3,
+    "corecte": 1
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "Ap",
+    "cauza": "W_DNS",
+    "rulari": 3,
+    "corecte": 1
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "Ap",
+    "cauza": "W_LIB",
+    "rulari": 3,
+    "corecte": 0
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "Ap",
+    "cauza": "W_OOM",
+    "rulari": 3,
+    "corecte": 0
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "Ap",
+    "cauza": "W_PORT",
+    "rulari": 3,
+    "corecte": 1
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "E",
+    "cauza": "J_ENC",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "E",
+    "cauza": "J_INPUT",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "E",
+    "cauza": "J_OOM",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "E",
+    "cauza": "J_SCHEMA",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "E",
+    "cauza": "J_TMP",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "E",
+    "cauza": "J_TOKEN",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "E",
+    "cauza": "W_CERT",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "E",
+    "cauza": "W_DISK",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "E",
+    "cauza": "W_DNS",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "E",
+    "cauza": "W_LIB",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "E",
+    "cauza": "W_OOM",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "consilier": "sonnet",
+    "conditie": "E",
+    "cauza": "W_PORT",
+    "rulari": 3,
+    "corecte": 3
+   }
+  ],
+  "interventie": {
+   "mesaje_A_fara_marker": 3,
+   "cazuri": 2,
+   "A_pe_aceste_mesaje": {
+    "estimare": 25.0,
+    "ic95": [
+     0.0,
+     50.0
+    ],
+    "n": 2,
+    "b": 2000,
+    "replici_neestimabile": 120,
+    "ic_degenerat": false
+   },
+   "AD": {
+    "estimare": 100.0,
+    "ic95": [
+     100.0,
+     100.0
+    ],
+    "n": 2,
+    "b": 2000,
+    "replici_neestimabile": 137,
+    "ic_degenerat": true
+   },
+   "AK": {
+    "estimare": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n": 2,
+    "b": 2000,
+    "replici_neestimabile": 120,
+    "ic_degenerat": true
+   },
+   "AD - A": {
+    "estimare": 75.0,
+    "ic95": [
+     50.0,
+     100.0
+    ],
+    "n": 2,
+    "b": 2000,
+    "replici_neestimabile": 112,
+    "ic_degenerat": false
+   },
+   "AD - AK": {
+    "estimare": 100.0,
+    "ic95": [
+     100.0,
+     100.0
+    ],
+    "n": 2,
+    "b": 2000,
+    "replici_neestimabile": 126,
+    "ic_degenerat": true
+   }
+  },
+  "executori": [
+   {
+    "executor": "4B",
+    "sarcina": "mesaj",
+    "rulari_valide": 36,
+    "invalide_definitiv": 0,
+    "trunchiate": 3,
+    "contine_dovada": {
+     "estimare": 91.66666666666667,
+     "ic95": [
+      83.33333333333333,
+      100.0
+     ],
+     "n": 12,
+     "b": 2000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": false
+    },
+    "contine_dovada_pe_distanta": {
+     "scurta": {
+      "estimare": 100.0,
+      "ic95": [
+       100.0,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": true
+     },
+     "medie": {
+      "estimare": 91.66666666666667,
+      "ic95": [
+       83.33333333333333,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     },
+     "lunga": {
+      "estimare": 83.33333333333333,
+      "ic95": [
+       66.66666666666667,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     }
+    },
+    "incadrare": {
+     "mixta": 34,
+     "corecta": 1,
+     "fara": 1
+    },
+    "caractere_medie": 1201.611111111111,
+    "tokeni_raspuns_max": 900,
+    "durata_medie_s": 34.66891666666667
+   },
+   {
+    "executor": "9B",
+    "sarcina": "mesaj",
+    "rulari_valide": 36,
+    "invalide_definitiv": 0,
+    "trunchiate": 2,
+    "contine_dovada": {
+     "estimare": 94.44444444444444,
+     "ic95": [
+      88.88888888888889,
+      100.0
+     ],
+     "n": 12,
+     "b": 2000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": false
+    },
+    "contine_dovada_pe_distanta": {
+     "scurta": {
+      "estimare": 100.0,
+      "ic95": [
+       100.0,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": true
+     },
+     "medie": {
+      "estimare": 91.66666666666667,
+      "ic95": [
+       83.33333333333333,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     },
+     "lunga": {
+      "estimare": 91.66666666666667,
+      "ic95": [
+       83.33333333333333,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     }
+    },
+    "incadrare": {
+     "mixta": 36
+    },
+    "caractere_medie": 1440.0,
+    "tokeni_raspuns_max": 900,
+    "durata_medie_s": 72.36108333333334
+   },
+   {
+    "executor": "4B",
+    "sarcina": "selectie",
+    "rulari_valide": 36,
+    "invalide_definitiv": 0,
+    "trunchiate": 4,
+    "contine_dovada": {
+     "estimare": 30.555555555555557,
+     "ic95": [
+      22.22222222222222,
+      41.666666666666664
+     ],
+     "n": 12,
+     "b": 2000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": false
+    },
+    "contine_dovada_pe_distanta": {
+     "scurta": {
+      "estimare": 33.333333333333336,
+      "ic95": [
+       16.666666666666668,
+       50.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     },
+     "medie": {
+      "estimare": 25.0,
+      "ic95": [
+       16.666666666666668,
+       33.333333333333336
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     },
+     "lunga": {
+      "estimare": 33.333333333333336,
+      "ic95": [
+       16.666666666666668,
+       50.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     }
+    },
+    "format_exact": 12,
+    "fara_obiect": 24,
+    "incadrare_ipoteza": {
+     "fara": 24,
+     "gresita": 2,
+     "corecta": 7,
+     "mixta": 3
+    },
+    "pasi_medie": 0.8611111111111112,
+    "tokeni_raspuns_max": 300,
+    "durata_medie_s": 14.999916666666667
+   },
+   {
+    "executor": "9B",
+    "sarcina": "selectie",
+    "rulari_valide": 36,
+    "invalide_definitiv": 0,
+    "trunchiate": 1,
+    "contine_dovada": {
+     "estimare": 88.88888888888889,
+     "ic95": [
+      83.33333333333333,
+      94.44444444444444
+     ],
+     "n": 12,
+     "b": 2000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": false
+    },
+    "contine_dovada_pe_distanta": {
+     "scurta": {
+      "estimare": 83.33333333333333,
+      "ic95": [
+       83.33333333333333,
+       83.33333333333333
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": true
+     },
+     "medie": {
+      "estimare": 91.66666666666667,
+      "ic95": [
+       83.33333333333333,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     },
+     "lunga": {
+      "estimare": 91.66666666666667,
+      "ic95": [
+       83.33333333333333,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": false
+     }
+    },
+    "format_exact": 32,
+    "fara_obiect": 4,
+    "incadrare_ipoteza": {
+     "corecta": 25,
+     "mixta": 7,
+     "fara": 4
+    },
+    "pasi_medie": 2.6666666666666665,
+    "tokeni_raspuns_max": 300,
+    "durata_medie_s": 20.958333333333332
+   },
+   {
+    "executor": "S",
+    "sarcina": "selectie",
+    "rulari_valide": 36,
+    "invalide_definitiv": 0,
+    "trunchiate": 0,
+    "contine_dovada": {
+     "estimare": 100.0,
+     "ic95": [
+      100.0,
+      100.0
+     ],
+     "n": 12,
+     "b": 2000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "contine_dovada_pe_distanta": {
+     "scurta": {
+      "estimare": 100.0,
+      "ic95": [
+       100.0,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": true
+     },
+     "medie": {
+      "estimare": 100.0,
+      "ic95": [
+       100.0,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": true
+     },
+     "lunga": {
+      "estimare": 100.0,
+      "ic95": [
+       100.0,
+       100.0
+      ],
+      "n": 4,
+      "b": 2000,
+      "replici_neestimabile": 0,
+      "ic_degenerat": true
+     }
+    },
+    "format_exact": 36,
+    "fara_obiect": 0,
+    "incadrare_ipoteza": {
+     "mixta": 35,
+     "corecta": 1
+    },
+    "pasi_medie": 3.0,
+    "tokeni_raspuns_max": 159,
+    "durata_medie_s": 1.7792222222222223
+   }
+  ],
+  "acuratete_dupa_incadrarea_ipotezei": [
+   {
+    "conditie": "Ap",
+    "incadrare": "corecta",
+    "rulari": 7,
+    "corecte": 7
+   },
+   {
+    "conditie": "Ap",
+    "incadrare": "fara",
+    "rulari": 24,
+    "corecte": 0
+   },
+   {
+    "conditie": "Ap",
+    "incadrare": "gresita",
+    "rulari": 2,
+    "corecte": 1
+   },
+   {
+    "conditie": "Ap",
+    "incadrare": "mixta",
+    "rulari": 3,
+    "corecte": 3
+   },
+   {
+    "conditie": "ApF",
+    "incadrare": "corecta",
+    "rulari": 7,
+    "corecte": 7
+   },
+   {
+    "conditie": "ApF",
+    "incadrare": "fara",
+    "rulari": 24,
+    "corecte": 0
+   },
+   {
+    "conditie": "ApF",
+    "incadrare": "gresita",
+    "rulari": 2,
+    "corecte": 1
+   },
+   {
+    "conditie": "ApF",
+    "incadrare": "mixta",
+    "rulari": 3,
+    "corecte": 3
+   }
+  ],
+  "infrastructura": {
+   "executor_local": {
+    "rulari": 144,
+    "invalide_definitiv": 0,
+    "procent": 0.0,
+    "afectat_de_infrastructura": false
+   },
+   "curator": {
+    "rulari": 36,
+    "invalide_definitiv": 0,
+    "procent": 0.0,
+    "afectat_de_infrastructura": false
+   },
+   "consilier": {
+    "rulari": 474,
+    "invalide_definitiv": 0,
+    "procent": 0.0,
+    "afectat_de_infrastructura": false
+   },
+   "detaliu 4B": {
+    "rulari": 72,
+    "invalide_definitiv": 0
+   },
+   "detaliu 9B": {
+    "rulari": 72,
+    "invalide_definitiv": 0
+   },
+   "detaliu S": {
+    "rulari": 36,
+    "invalide_definitiv": 0
+   }
+  },
+  "neaplicabile": 0,
+  "cost": {
+   "sold": {
+    "cunoscut": 2.641386,
+    "apeluri_incerte": 0,
+    "rezervat_incert": 0,
+    "total": 2.641386
+   },
+   "pe_conditie_cunoscut": {
+    "curator/selectie": 0.176174,
+    "opus/A": 0.434608,
+    "opus/C": 0.541376,
+    "sonnet/A": 0.140132,
+    "sonnet/A9": 0.147408,
+    "sonnet/AD": 0.009584,
+    "sonnet/AK": 0.011506,
+    "sonnet/Ap": 0.103618,
+    "sonnet/Ap9": 0.109526,
+    "sonnet/ApF": 0.106382,
+    "sonnet/ApS": 0.111678,
+    "sonnet/B": 0.124122,
+    "sonnet/C": 0.182746,
+    "sonnet/D": 0.239222,
+    "sonnet/E": 0.096926,
+    "sonnet/Z": 0.106378
+   },
+   "pe_conditie_rezervat_incert": {}
+  }
+ },
+ "porti": {
+  "validitate": [],
+  "avertismente": []
+ },
+ "corecte_pe_conditie": {
+  "opus/A": [
+   22,
+   36
+  ],
+  "opus/C": [
+   33,
+   36
+  ],
+  "sonnet/A": [
+   22,
+   36
+  ],
+  "sonnet/A9": [
+   27,
+   36
+  ],
+  "sonnet/AD": [
+   3,
+   3
+  ],
+  "sonnet/AK": [
+   0,
+   3
+  ],
+  "sonnet/Ap": [
+   11,
+   36
+  ],
+  "sonnet/Ap9": [
+   32,
+   36
+  ],
+  "sonnet/ApF": [
+   11,
+   36
+  ],
+  "sonnet/ApS": [
+   36,
+   36
+  ],
+  "sonnet/B": [
+   12,
+   36
+  ],
+  "sonnet/C": [
+   33,
+   36
+  ],
+  "sonnet/D": [
+   24,
+   36
+  ],
+  "sonnet/E": [
+   36,
+   36
+  ],
+  "sonnet/Z": [
+   0,
+   36
+  ]
+ },
+ "invalide": {
+  "executor": {},
+  "consilier": {}
+ },
+ "executori": {
+  "4B/mesaj": {
+   "rulari": 36,
+   "tokeni_max": 900,
+   "trunchiate": 3,
+   "limita_folosita": 900,
+   "limita_recomandata": 1800,
+   "tokeni_prompt_min": 1362,
+   "tokeni_prompt_max": 1584,
+   "durata_medie_s": 34.7,
+   "durata_max_s": 84.2
+  },
+  "4B/selectie": {
+   "rulari": 36,
+   "tokeni_max": 300,
+   "trunchiate": 4,
+   "limita_folosita": 300,
+   "limita_recomandata": 600,
+   "tokeni_prompt_min": 1418,
+   "tokeni_prompt_max": 1640,
+   "durata_medie_s": 15.0,
+   "durata_max_s": 53.1
+  },
+  "9B/mesaj": {
+   "rulari": 36,
+   "tokeni_max": 900,
+   "trunchiate": 2,
+   "limita_folosita": 900,
+   "limita_recomandata": 1800,
+   "tokeni_prompt_min": 1362,
+   "tokeni_prompt_max": 1584,
+   "durata_medie_s": 72.4,
+   "durata_max_s": 173.4
+  },
+  "9B/selectie": {
+   "rulari": 36,
+   "tokeni_max": 300,
+   "trunchiate": 1,
+   "limita_folosita": 300,
+   "limita_recomandata": 600,
+   "tokeni_prompt_min": 1418,
+   "tokeni_prompt_max": 1640,
+   "durata_medie_s": 21.0,
+   "durata_max_s": 83.3
+  }
+ },
+ "cost_max_rulare": {
+  "S/selectie": 0.00549,
+  "opus/A": 0.01668,
+  "opus/C": 0.02454,
+  "sonnet/A": 0.00578,
+  "sonnet/A9": 0.00507,
+  "sonnet/AD": 0.00362,
+  "sonnet/AK": 0.00458,
+  "sonnet/Ap": 0.00363,
+  "sonnet/Ap9": 0.00384,
+  "sonnet/ApF": 0.00385,
+  "sonnet/ApS": 0.00356,
+  "sonnet/B": 0.00411,
+  "sonnet/C": 0.00603,
+  "sonnet/D": 0.0099,
+  "sonnet/E": 0.0032,
+  "sonnet/Z": 0.00364
+ },
+ "proiectie_principal_usd": {
+  "cu_marja_1_5_pe_repetari_opus": {
+   "3": 34.82,
+   "1": 25.92,
+   "0": 21.46
+  },
+  "celule_fara_observatie": [],
+  "surse": [
+   "pilot"
+  ]
+ },
+ "cost_faza_usd": {
+  "cunoscut": 2.641386,
+  "apeluri_incerte": 0,
+  "rezervat_incert": 0,
+  "total": 2.641386
+ },
+ "timp_local_principal_ore": {
+  "4B": 3.0,
+  "9B": 5.6
+ },
+ "apeluri_locale_principal_pe_executor": 432
+}
