@@ -252,7 +252,7 @@ Ce înseamnă pentru măsură:
   - Max Concurrent Predictions 1;
   - Context Overflow „Stop at Limit”;
   - decodarea speculativă oprită;
-  - un singur model încărcat;
+  - un singur model încărcat: încărcare JIT la prima cerere, cu setările salvate, și „Only Keep Last JIT Loaded Model” activ;
   - „Enable Thinking” oprit.
 
   Autorul le declară la pornirea fiecărei sesiuni, iar sesiunea le consemnează. Contextul încărcat, cuantizarea și starea modelului se citesc din `/api/v0/models` (L06).

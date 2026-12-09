@@ -75,7 +75,8 @@ python -m venv .venv
 # Înainte de pilot: fișierele GGUF și șabloanele lor de chat (L39)
 .venv\Scripts\python.exe scripts\modele_gguf.py --dosar D:\LMStudio\Models
 
-# Pilotul: în LM Studio se încarcă de mână modelul cerut (context 8192), apoi:
+# Pilotul: modelul se încarcă singur la prima cerere (JIT, cu setările salvate în LM Studio:
+# context 8192, GPU Offload 0, 8 fire, „Enable Thinking” oprit, „Only Keep Last JIT Loaded Model” activ)
 .venv\Scripts\python.exe scripts\ruleaza.py --faza pilot --etapa executor --model 4B
 .venv\Scripts\python.exe scripts\ruleaza.py --faza pilot --etapa executor --model 9B
 .venv\Scripts\python.exe scripts\ruleaza.py --faza pilot --etapa curator
