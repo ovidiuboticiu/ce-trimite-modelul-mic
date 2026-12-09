@@ -1,191 +1,430 @@
 {
- "presupuneri": {
-  "sd_logit": 1.0,
-  "rho": 0.5,
-  "repetari": 3,
-  "prag_pp": 10.0,
-  "seturi": 400,
-  "b_bootstrap": 1000
- },
- "scenarii": [
-  {
-   "scenariu": "A-C plauzibil (A slab la distante mari)",
-   "n_cazuri": 48,
-   "verdicte": {
-    "a doua conditie mai buna": 400
-   },
-   "latime_ic_mediana_pp": 16.7
-  },
-  {
-   "scenariu": "A-C plauzibil (A slab la distante mari)",
-   "n_cazuri": 72,
-   "verdicte": {
-    "a doua conditie mai buna": 400
-   },
-   "latime_ic_mediana_pp": 14.4
-  },
-  {
-   "scenariu": "A-C plauzibil (A slab la distante mari)",
-   "n_cazuri": 96,
-   "verdicte": {
-    "a doua conditie mai buna": 400
-   },
-   "latime_ic_mediana_pp": 12.5
-  },
-  {
-   "scenariu": "A-C mic (-8 pp)",
-   "n_cazuri": 48,
-   "verdicte": {
-    "a doua conditie mai buna": 172,
-    "neconcludent": 205,
-    "practic echivalente": 23
-   },
-   "latime_ic_mediana_pp": 14.6
-  },
-  {
-   "scenariu": "A-C mic (-8 pp)",
-   "n_cazuri": 72,
-   "verdicte": {
-    "a doua conditie mai buna": 172,
-    "neconcludent": 212,
-    "practic echivalente": 16
-   },
-   "latime_ic_mediana_pp": 12.0
-  },
-  {
-   "scenariu": "A-C mic (-8 pp)",
-   "n_cazuri": 96,
-   "verdicte": {
-    "a doua conditie mai buna": 163,
-    "neconcludent": 223,
-    "practic echivalente": 14
-   },
-   "latime_ic_mediana_pp": 10.4
-  },
-  {
-   "scenariu": "A-C nul",
-   "n_cazuri": 48,
-   "verdicte": {
-    "practic echivalente": 323,
-    "neconcludent": 74,
-    "prima conditie mai buna": 2,
-    "a doua conditie mai buna": 1
-   },
-   "latime_ic_mediana_pp": 11.1
-  },
-  {
-   "scenariu": "A-C nul",
-   "n_cazuri": 72,
-   "verdicte": {
-    "practic echivalente": 373,
-    "neconcludent": 27
-   },
-   "latime_ic_mediana_pp": 9.3
-  },
-  {
-   "scenariu": "A-C nul",
-   "n_cazuri": 96,
-   "verdicte": {
-    "practic echivalente": 388,
-    "neconcludent": 12
-   },
-   "latime_ic_mediana_pp": 8.3
-  },
-  {
-   "scenariu": "D-C aproape egale (-2 pp)",
-   "n_cazuri": 48,
-   "verdicte": {
-    "practic echivalente": 263,
-    "neconcludent": 132,
-    "a doua conditie mai buna": 5
-   },
-   "latime_ic_mediana_pp": 12.5
-  },
-  {
-   "scenariu": "D-C aproape egale (-2 pp)",
-   "n_cazuri": 72,
-   "verdicte": {
-    "neconcludent": 91,
-    "practic echivalente": 307,
-    "a doua conditie mai buna": 2
-   },
-   "latime_ic_mediana_pp": 10.2
-  },
-  {
-   "scenariu": "D-C aproape egale (-2 pp)",
-   "n_cazuri": 96,
-   "verdicte": {
-    "practic echivalente": 349,
-    "neconcludent": 51
-   },
-   "latime_ic_mediana_pp": 9.0
-  },
-  {
-   "scenariu": "Ap-A +10 pp",
-   "n_cazuri": 48,
-   "verdicte": {
-    "prima conditie mai buna": 127,
-    "neconcludent": 265,
-    "practic echivalente": 8
-   },
-   "latime_ic_mediana_pp": 19.4
-  },
-  {
-   "scenariu": "Ap-A +10 pp",
-   "n_cazuri": 72,
-   "verdicte": {
-    "prima conditie mai buna": 121,
-    "neconcludent": 253,
-    "practic echivalente": 26
-   },
-   "latime_ic_mediana_pp": 16.2
-  },
-  {
-   "scenariu": "Ap-A +10 pp",
-   "n_cazuri": 96,
-   "verdicte": {
-    "neconcludent": 262,
-    "prima conditie mai buna": 110,
-    "practic echivalente": 28
-   },
-   "latime_ic_mediana_pp": 14.2
-  },
-  {
-   "scenariu": "Ap-A nul",
-   "n_cazuri": 48,
-   "verdicte": {
-    "neconcludent": 348,
-    "practic echivalente": 27,
-    "prima conditie mai buna": 13,
-    "a doua conditie mai buna": 12
-   },
-   "latime_ic_mediana_pp": 20.1
-  },
-  {
-   "scenariu": "Ap-A nul",
-   "n_cazuri": 72,
-   "verdicte": {
-    "neconcludent": 292,
-    "practic echivalente": 95,
-    "prima conditie mai buna": 9,
-    "a doua conditie mai buna": 4
-   },
-   "latime_ic_mediana_pp": 17.1
-  },
-  {
-   "scenariu": "Ap-A nul",
-   "n_cazuri": 96,
-   "verdicte": {
-    "neconcludent": 205,
-    "practic echivalente": 191,
-    "a doua conditie mai buna": 3,
-    "prima conditie mai buna": 1
-   },
-   "latime_ic_mediana_pp": 14.9
-  }
- ],
  "plan": {
   "n_cazuri_principal": 72,
-  "repetari": 3
- }
+  "repetari": 3,
+  "prag_pp": 10.0,
+  "b_bootstrap": 1000,
+  "seturi": 200,
+  "baze": [
+   0.95,
+   0.7
+  ],
+  "diferente_pp": [
+   -20,
+   -15,
+   -10,
+   -5,
+   0,
+   5,
+   10,
+   15,
+   20
+  ],
+  "sd_logit": 1.0,
+  "rho": 0.5,
+  "sensibilitate": [
+   {
+    "sd": 0.5,
+    "rho": 0.5
+   },
+   {
+    "sd": 1.5,
+    "rho": 0.5
+   },
+   {
+    "sd": 1.0,
+    "rho": 0.2
+   },
+   {
+    "sd": 1.0,
+    "rho": 0.8
+   }
+  ],
+  "seed": 58302
+ },
+ "grila": [
+  {
+   "p_prima": 0.75,
+   "p_a_doua": 0.95,
+   "diferenta_pp": -20,
+   "sd": 1.0,
+   "rho": 0.5,
+   "n_cazuri": 72,
+   "verdicte": {
+    "a doua conditie mai buna": 199,
+    "neconcludent": 1
+   },
+   "latime_ic_mediana_pp": 13.0,
+   "estimare_medie_pp": -20.03
+  },
+  {
+   "p_prima": 0.7999999999999999,
+   "p_a_doua": 0.95,
+   "diferenta_pp": -15,
+   "sd": 1.0,
+   "rho": 0.5,
+   "n_cazuri": 72,
+   "verdicte": {
+    "a doua conditie mai buna": 183,
+    "neconcludent": 16,
+    "practic echivalente": 1
+   },
+   "latime_ic_mediana_pp": 12.5,
+   "estimare_medie_pp": -15.12
+  },
+  {
+   "p_prima": 0.85,
+   "p_a_doua": 0.95,
+   "diferenta_pp": -10,
+   "sd": 1.0,
+   "rho": 0.5,
+   "n_cazuri": 72,
+   "verdicte": {
+    "neconcludent": 72,
+    "a doua conditie mai buna": 118,
+    "practic echivalente": 10
+   },
+   "latime_ic_mediana_pp": 11.1,
+   "estimare_medie_pp": -10.57
+  },
+  {
+   "p_prima": 0.8999999999999999,
+   "p_a_doua": 0.95,
+   "diferenta_pp": -5,
+   "sd": 1.0,
+   "rho": 0.5,
+   "n_cazuri": 72,
+   "verdicte": {
+    "neconcludent": 80,
+    "practic echivalente": 115,
+    "a doua conditie mai buna": 5
+   },
+   "latime_ic_mediana_pp": 9.7,
+   "estimare_medie_pp": -4.71
+  },
+  {
+   "p_prima": 0.95,
+   "p_a_doua": 0.95,
+   "diferenta_pp": 0,
+   "sd": 1.0,
+   "rho": 0.5,
+   "n_cazuri": 72,
+   "verdicte": {
+    "practic echivalente": 197,
+    "neconcludent": 3
+   },
+   "latime_ic_mediana_pp": 7.9,
+   "estimare_medie_pp": 0.22
+  },
+  {
+   "p_prima": 0.49999999999999994,
+   "p_a_doua": 0.7,
+   "diferenta_pp": -20,
+   "sd": 1.0,
+   "rho": 0.5,
+   "n_cazuri": 72,
+   "verdicte": {
+    "a doua conditie mai buna": 195,
+    "neconcludent": 5
+   },
+   "latime_ic_mediana_pp": 18.1,
+   "estimare_medie_pp": -19.74
+  },
+  {
+   "p_prima": 0.5499999999999999,
+   "p_a_doua": 0.7,
+   "diferenta_pp": -15,
+   "sd": 1.0,
+   "rho": 0.5,
+   "n_cazuri": 72,
+   "verdicte": {
+    "a doua conditie mai buna": 167,
+    "neconcludent": 33
+   },
+   "latime_ic_mediana_pp": 18.1,
+   "estimare_medie_pp": -14.99
+  },
+  {
+   "p_prima": 0.6,
+   "p_a_doua": 0.7,
+   "diferenta_pp": -10,
+   "sd": 1.0,
+   "rho": 0.5,
+   "n_cazuri": 72,
+   "verdicte": {
+    "neconcludent": 96,
+    "a doua conditie mai buna": 101,
+    "practic echivalente": 3
+   },
+   "latime_ic_mediana_pp": 18.1,
+   "estimare_medie_pp": -10.06
+  },
+  {
+   "p_prima": 0.6499999999999999,
+   "p_a_doua": 0.7,
+   "diferenta_pp": -5,
+   "sd": 1.0,
+   "rho": 0.5,
+   "n_cazuri": 72,
+   "verdicte": {
+    "neconcludent": 139,
+    "a doua conditie mai buna": 32,
+    "practic echivalente": 29
+   },
+   "latime_ic_mediana_pp": 17.6,
+   "estimare_medie_pp": -5.14
+  },
+  {
+   "p_prima": 0.7,
+   "p_a_doua": 0.7,
+   "diferenta_pp": 0,
+   "sd": 1.0,
+   "rho": 0.5,
+   "n_cazuri": 72,
+   "verdicte": {
+    "neconcludent": 151,
+    "practic echivalente": 46,
+    "a doua conditie mai buna": 3
+   },
+   "latime_ic_mediana_pp": 17.1,
+   "estimare_medie_pp": -0.55
+  },
+  {
+   "p_prima": 0.75,
+   "p_a_doua": 0.7,
+   "diferenta_pp": 5,
+   "sd": 1.0,
+   "rho": 0.5,
+   "n_cazuri": 72,
+   "verdicte": {
+    "neconcludent": 140,
+    "prima conditie mai buna": 24,
+    "practic echivalente": 36
+   },
+   "latime_ic_mediana_pp": 16.7,
+   "estimare_medie_pp": 5.12
+  },
+  {
+   "p_prima": 0.7999999999999999,
+   "p_a_doua": 0.7,
+   "diferenta_pp": 10,
+   "sd": 1.0,
+   "rho": 0.5,
+   "n_cazuri": 72,
+   "verdicte": {
+    "prima conditie mai buna": 99,
+    "neconcludent": 95,
+    "practic echivalente": 6
+   },
+   "latime_ic_mediana_pp": 15.7,
+   "estimare_medie_pp": 10.17
+  },
+  {
+   "p_prima": 0.85,
+   "p_a_doua": 0.7,
+   "diferenta_pp": 15,
+   "sd": 1.0,
+   "rho": 0.5,
+   "n_cazuri": 72,
+   "verdicte": {
+    "prima conditie mai buna": 175,
+    "neconcludent": 24,
+    "practic echivalente": 1
+   },
+   "latime_ic_mediana_pp": 15.3,
+   "estimare_medie_pp": 15.59
+  },
+  {
+   "p_prima": 0.8999999999999999,
+   "p_a_doua": 0.7,
+   "diferenta_pp": 20,
+   "sd": 1.0,
+   "rho": 0.5,
+   "n_cazuri": 72,
+   "verdicte": {
+    "prima conditie mai buna": 199,
+    "neconcludent": 1
+   },
+   "latime_ic_mediana_pp": 14.8,
+   "estimare_medie_pp": 19.97
+  }
+ ],
+ "sensibilitate": [
+  {
+   "p_prima": 0.85,
+   "p_a_doua": 0.95,
+   "diferenta_pp": -10,
+   "sd": 0.5,
+   "rho": 0.5,
+   "n_cazuri": 72,
+   "verdicte": {
+    "a doua conditie mai buna": 103,
+    "neconcludent": 87,
+    "practic echivalente": 10
+   },
+   "latime_ic_mediana_pp": 10.6,
+   "estimare_medie_pp": -10.13
+  },
+  {
+   "p_prima": 0.8999999999999999,
+   "p_a_doua": 0.95,
+   "diferenta_pp": -5,
+   "sd": 0.5,
+   "rho": 0.5,
+   "n_cazuri": 72,
+   "verdicte": {
+    "practic echivalente": 113,
+    "neconcludent": 85,
+    "a doua conditie mai buna": 2
+   },
+   "latime_ic_mediana_pp": 9.3,
+   "estimare_medie_pp": -4.88
+  },
+  {
+   "p_prima": 0.95,
+   "p_a_doua": 0.95,
+   "diferenta_pp": 0,
+   "sd": 0.5,
+   "rho": 0.5,
+   "n_cazuri": 72,
+   "verdicte": {
+    "practic echivalente": 198,
+    "neconcludent": 2
+   },
+   "latime_ic_mediana_pp": 7.9,
+   "estimare_medie_pp": -0.05
+  },
+  {
+   "p_prima": 0.85,
+   "p_a_doua": 0.95,
+   "diferenta_pp": -10,
+   "sd": 1.5,
+   "rho": 0.5,
+   "n_cazuri": 72,
+   "verdicte": {
+    "a doua conditie mai buna": 107,
+    "neconcludent": 81,
+    "practic echivalente": 12
+   },
+   "latime_ic_mediana_pp": 11.6,
+   "estimare_medie_pp": -10.15
+  },
+  {
+   "p_prima": 0.8999999999999999,
+   "p_a_doua": 0.95,
+   "diferenta_pp": -5,
+   "sd": 1.5,
+   "rho": 0.5,
+   "n_cazuri": 72,
+   "verdicte": {
+    "practic echivalente": 97,
+    "neconcludent": 95,
+    "a doua conditie mai buna": 8
+   },
+   "latime_ic_mediana_pp": 10.2,
+   "estimare_medie_pp": -5.06
+  },
+  {
+   "p_prima": 0.95,
+   "p_a_doua": 0.95,
+   "diferenta_pp": 0,
+   "sd": 1.5,
+   "rho": 0.5,
+   "n_cazuri": 72,
+   "verdicte": {
+    "practic echivalente": 198,
+    "neconcludent": 2
+   },
+   "latime_ic_mediana_pp": 7.9,
+   "estimare_medie_pp": -0.0
+  },
+  {
+   "p_prima": 0.85,
+   "p_a_doua": 0.95,
+   "diferenta_pp": -10,
+   "sd": 1.0,
+   "rho": 0.2,
+   "n_cazuri": 72,
+   "verdicte": {
+    "a doua conditie mai buna": 107,
+    "neconcludent": 81,
+    "practic echivalente": 12
+   },
+   "latime_ic_mediana_pp": 11.6,
+   "estimare_medie_pp": -10.03
+  },
+  {
+   "p_prima": 0.8999999999999999,
+   "p_a_doua": 0.95,
+   "diferenta_pp": -5,
+   "sd": 1.0,
+   "rho": 0.2,
+   "n_cazuri": 72,
+   "verdicte": {
+    "practic echivalente": 98,
+    "neconcludent": 97,
+    "a doua conditie mai buna": 5
+   },
+   "latime_ic_mediana_pp": 9.7,
+   "estimare_medie_pp": -4.91
+  },
+  {
+   "p_prima": 0.95,
+   "p_a_doua": 0.95,
+   "diferenta_pp": 0,
+   "sd": 1.0,
+   "rho": 0.2,
+   "n_cazuri": 72,
+   "verdicte": {
+    "practic echivalente": 196,
+    "neconcludent": 4
+   },
+   "latime_ic_mediana_pp": 7.9,
+   "estimare_medie_pp": -0.23
+  },
+  {
+   "p_prima": 0.85,
+   "p_a_doua": 0.95,
+   "diferenta_pp": -10,
+   "sd": 1.0,
+   "rho": 0.8,
+   "n_cazuri": 72,
+   "verdicte": {
+    "neconcludent": 98,
+    "a doua conditie mai buna": 94,
+    "practic echivalente": 8
+   },
+   "latime_ic_mediana_pp": 10.6,
+   "estimare_medie_pp": -9.69
+  },
+  {
+   "p_prima": 0.8999999999999999,
+   "p_a_doua": 0.95,
+   "diferenta_pp": -5,
+   "sd": 1.0,
+   "rho": 0.8,
+   "n_cazuri": 72,
+   "verdicte": {
+    "practic echivalente": 108,
+    "a doua conditie mai buna": 7,
+    "neconcludent": 85
+   },
+   "latime_ic_mediana_pp": 9.3,
+   "estimare_medie_pp": -5.02
+  },
+  {
+   "p_prima": 0.95,
+   "p_a_doua": 0.95,
+   "diferenta_pp": 0,
+   "sd": 1.0,
+   "rho": 0.8,
+   "n_cazuri": 72,
+   "verdicte": {
+    "practic echivalente": 198,
+    "neconcludent": 2
+   },
+   "latime_ic_mediana_pp": 7.9,
+   "estimare_medie_pp": -0.07
+  }
+ ]
 }

@@ -6,7 +6,7 @@
 - APISimulat: transportul HTTP al API-ului Anthropic (cod, corp JSON), cu cost real calculat din `usage`. Poate
   injecta 429/500 (reincercate), conexiune pierduta, model gresit si raspunsuri la limita de tokeni.
 Comportamentul „modelului”: executorul include dovada critica cu o probabilitate fixa; consilierul raspunde corect
-daca vede valoarea dovezii critice si ghiceste altfel; in D cere pasii de verificare din index.
+daca vede valoarea dovezii critice si ghiceste altfel; in D cere pasi in una sau mai multe ture (pana la 5).
 """
 from __future__ import annotations
 
@@ -99,11 +99,11 @@ class APISimulat:
     """Transportul HTTP simulat: (corp, antete) -> (cod, text)."""
 
     def __init__(self, cazuri: dict, erori_la=(), conexiune_la=(), model_gresit_la=(), maxim_la=(),
-                 tokeni_iesire=150, cost_maxim=False):
+                 tokeni_iesire=150, cost_maxim=False, mod_d="amestec"):
         self.cazuri = cazuri
         self.erori_la, self.conexiune_la = dict(erori_la), set(conexiune_la)
         self.model_gresit_la, self.maxim_la = set(model_gresit_la), set(maxim_la)
-        self.tokeni_iesire, self.cost_maxim = tokeni_iesire, cost_maxim
+        self.tokeni_iesire, self.cost_maxim, self.mod_d = tokeni_iesire, cost_maxim, mod_d
         self.n = 0
         self.cereri = []
 
@@ -136,13 +136,27 @@ class APISimulat:
 
     def _consilier(self, caz, corp, mesaje):
         vazut = "\n".join(m["content"] for m in mesaje)
-        if "## Requests" in mesaje[0]["content"] and len(mesaje) == 1:
-            verificari = [p["nr"] for p in caz["pasi"] if p["tip"] in ("critic", "excludere")]
-            return json.dumps({"request": verificari[:3]})
+        if "## Requests" in mesaje[0]["content"]:
+            r = self._cerere_d(caz, mesaje)
+            if r is not None:
+                return r
         if oracol.contine_marker(vazut.split("## What you received", 1)[-1], caz):
             return json.dumps({"cause": caz["corect"], "advice": "Fix it."})
         rng = random.Random(len(vazut))
         return json.dumps({"cause": rng.choice(list(oracol.ETICHETE) + ["UNKNOWN"]), "advice": "Not sure."})
+
+    def _cerere_d(self, caz, mesaje):
+        """Conditia D, doua comportamente alese dupa caz (Codex 8): „simplu” cere 3 pasi deodata si raspunde;
+        „pe_rand” trece prin toate cele 5 ture: un pas inexistent, dovada critica, aceeasi dovada din nou (deja
+        primita), apoi trei pasi (unul peste limita) si raspunde abia in tura a cincea."""
+        tura = (len(mesaje) + 1) // 2
+        verificari = [p["nr"] for p in caz["pasi"] if p["tip"] in ("critic", "excludere")]
+        crit = caz["critic"]["nr"]
+        alti = [p["nr"] for p in caz["pasi"] if p["nr"] != crit]
+        if self.mod_d == "simplu" or (self.mod_d == "amestec" and sum(map(ord, caz["id"])) % 2 == 0):
+            return json.dumps({"request": verificari[:3]}) if tura == 1 else None
+        planuri = {1: [99], 2: [crit], 3: [crit], 4: alti[:3]}
+        return json.dumps({"request": planuri[tura]}) if tura in planuri else None
 
 
 _ = re

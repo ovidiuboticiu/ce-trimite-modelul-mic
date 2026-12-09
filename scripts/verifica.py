@@ -38,8 +38,11 @@ def versiuni() -> dict[str, str]:
 
 
 def amprenta_cod() -> str:
-    """Amprenta pachetului curent (fara antetul de stare al protocolului, care se schimba la inghetare)."""
+    """Amprenta pachetului curent, plus testele si scheletul raportului (intrarile repetitiei generale; Codex 13),
+    fara antetul de stare al protocolului, care se schimba la inghetare."""
     v = versiuni()
+    for p in sorted((C.ROOT / "teste").glob("*.py")) + [C.ROOT / "raport" / "schelet_raport.md"]:
+        v[p.relative_to(C.ROOT).as_posix()] = C.sha256_fisier(p) if p.exists() else "LIPSA"
     prot = C.ROOT / "PROTOCOL.md"
     if prot.exists():
         text = "\n".join(r for r in prot.read_text(encoding="utf-8").splitlines() if not r.startswith("**Stare:**"))
@@ -108,10 +111,15 @@ def stare_executor(faza: str) -> dict:
 
 
 def stare_consilier(faza: str) -> dict:
+    """Starea etapei consilier, pe planul REGENERAT din jurnalul executorului (un plan salvat gol sau vechi nu poate
+    declara etapa incheiata; Codex 4)."""
     cale = C.cale_plan_consilier(faza)
     if not cale.exists():
         return {"incheiat": False, "plan": False}
-    st = stare_rulari(C.citeste_jsonl(C.cale_consilier(faza)), [x["id"] for x in C.citeste_json(cale)["rulari"]])
+    regenerat = PL.plan_consilier(faza)
+    if C.citeste_json(cale) != regenerat or not regenerat["rulari"]:
+        return {"incheiat": False, "plan": True, "plan_valid": False}
+    st = stare_rulari(C.citeste_jsonl(C.cale_consilier(faza)), [x["id"] for x in regenerat["rulari"]])
     numar = {k: sum(1 for v in st.values() if v == k) for k in ("valida", "de_reluat", "invalida_definitiv",
                                                                  "neinceputa")}
     return {"incheiat": numar["neinceputa"] == 0 and numar["de_reluat"] == 0, "plan": True, **numar}
@@ -124,9 +132,48 @@ def faza_incheiata(faza: str) -> list[str]:
     return pb
 
 
-def precondii_principal() -> list[str]:
-    """Rularea principala porneste doar dupa repetitia generala trecuta pe acest cod si inainte de analiza."""
+def verifica_prefixe(faza: str) -> list[str]:
+    """Fiecare jurnal al fazei incepe exact cu octetii consemnati la ultima sesiune inchisa (Codex 8)."""
+    inchideri = [s for s in C.citeste_jsonl(C.cale_sesiuni()) if s.get("tip") == "inchidere" and s.get("faza") == faza]
+    if not inchideri:
+        return []
+    ult = inchideri[-1]
     pb = []
+    for nume, p in (("executor", C.cale_executor(faza)), ("consilier", C.cale_consilier(faza))):
+        n, h = ult.get(f"octeti_{nume}"), ult.get(f"sha256_{nume}")
+        if n is None:
+            continue
+        b = p.read_bytes() if p.exists() else b""
+        if len(b) < n or C.sha256_bytes(b[:n]) != h:
+            pb.append(f"jurnalul {p.name} nu mai contine exact datele consemnate la sesiunea {ult['sesiune']}")
+    return pb
+
+
+def verifica_tag_si_radacina() -> list[str]:
+    """La rularea principala: codul importat e chiar cel din folderul verificat, iar HEAD poarta tagul de inghetare."""
+    import subprocess
+    import sys
+    pb = []
+    for p in C.SCRIPTS.glob("*.py"):
+        mod = sys.modules.get(p.stem)
+        f = getattr(mod, "__file__", None) if mod else None
+        if f and Path(f).resolve() != p.resolve():
+            pb.append(f"modulul {p.stem} se incarca din {f}, nu din {C.SCRIPTS}")
+    try:
+        r = subprocess.run(["git", "-C", str(C.ROOT), "tag", "--points-at", "HEAD"], capture_output=True, text=True,
+                           timeout=30)
+        taguri = r.stdout.split()
+        if r.returncode != 0 or "v1.0-inghetat" not in taguri:
+            pb.append("commitul curent nu poarta tagul v1.0-inghetat (git tag --points-at HEAD)")
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        pb.append(f"tagul de inghetare nu poate fi verificat: {exc!r}")
+    return pb
+
+
+def precondii_principal(cu_tag: bool = True) -> list[str]:
+    """Rularea principala porneste doar dupa repetitia generala trecuta pe acest cod, pe commitul cu tagul de
+    inghetare, si inainte de analiza."""
+    pb = verifica_tag_si_radacina() if cu_tag else []
     rep = C.REZULTATE / "repetitie.json"
     if not rep.exists():
         pb.append("lipseste rezultate/repetitie.json (repetitia generala, L48)")
@@ -217,8 +264,11 @@ def integritate(faza: str) -> tuple[bool, list[str], dict]:
         probleme.append("jurnalul consilierului exista, dar planul consilierului lipseste")
     if cale_pc.exists():
         pc = C.citeste_json(cale_pc)
-        if consilier and pc != PL.plan_consilier(faza, executor):
-            probleme.append("planul consilierului nu mai corespunde jurnalului executorului")
+        regenerat = PL.plan_consilier(faza, executor)
+        if pc != regenerat:
+            probleme.append("planul consilierului salvat nu corespunde celui regenerat din jurnalul executorului")
+        elif not pc["rulari"]:
+            probleme.append("planul consilierului nu are nicio rulare")
         in_pc = {x["id"]: x for x in pc["rulari"]}
         valide_exec = {x["id_rulare"]: x for x in executor if x.get("stare") == "VALIDA"}
         for k, x in enumerate(consilier, 1):
@@ -250,9 +300,15 @@ def integritate(faza: str) -> tuple[bool, list[str], dict]:
                 if any(t.get("model") != C.CONSILIERI[x["consilier"]] for t in rez["ture"]):
                     probleme.append(f"consilier linia {k}: raspuns de la alt model decat consilierul din plan")
                 if verif_cod:
-                    ev2 = oracol.evalueaza_consilier(rez["ture"][-1]["raspuns"], caz)
-                    if any(ev.get(c) != ev2[c] for c in ev2):
-                        probleme.append(f"consilier linia {k}: evaluarea salvata difera de oracol")
+                    ev2 = ruleaza.evalueaza_consilier_rulare(caz, x["conditie"], rez["ture"])
+                    if ev != ev2:
+                        probleme.append(f"consilier linia {k}: evaluarea salvata difera de cea reconstituita")
+                    if x["conditie"] == "D":
+                        d = ruleaza.reconstituie_d(caz, [t["raspuns"] for t in rez["ture"]])
+                        if rez.get("raspunsuri_harness") != d["raspunsuri_harness"]:
+                            probleme.append(f"consilier linia {k}: raspunsurile harness-ului D nu se reconstituie")
+                    if rez.get("cost") != round(sum(t["cost"] for t in rez["ture"]), 6):
+                        probleme.append(f"consilier linia {k}: costul rularii nu e suma turelor")
             elif x["stare"] == "INVALIDA":
                 if not isinstance(x.get("detalii_eroare"), dict):
                     probleme.append(f"consilier linia {k}: rulare invalida fara diagnostic")

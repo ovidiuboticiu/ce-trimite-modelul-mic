@@ -14,6 +14,7 @@ import construieste_date as G  # noqa: E402
 import plan as PL  # noqa: E402
 import prompturi as P  # noqa: E402
 import repere_naive as RN  # noqa: E402
+import verificator_text as VT  # noqa: E402
 
 
 class TestMaterial(unittest.TestCase):
@@ -28,12 +29,17 @@ class TestMaterial(unittest.TestCase):
 
     def test_volum_si_echilibru(self):
         self.assertEqual(len(self.princ), 72)
-        self.assertEqual(len(self.pilot), 8)
+        self.assertEqual(len(self.pilot), 12)
         strat = Counter((c["familie"], c["clasa_distanta"]) for c in self.princ)
         self.assertEqual(set(strat.values()), {12})
         cauza_dist = Counter((c["cauza_corecta"], c["clasa_distanta"]) for c in self.princ)
         self.assertEqual(set(cauza_dist.values()), {2})
-        self.assertEqual(len({c["id"] for c in self.princ + self.pilot}), 80)
+        eticheta_strat = Counter((c["familie"], c["clasa_distanta"], c["corect"]) for c in self.princ)
+        self.assertEqual(set(eticheta_strat.values()), {2})               # etichetele echilibrate pe strat
+        self.assertEqual(len({c["cauza_corecta"] for c in self.pilot}), 12)  # pilotul: fiecare cauza o data
+        self.assertEqual(set(Counter(c["corect"] for c in self.pilot).values()), {2})
+        self.assertEqual(set(Counter((c["familie"], c["clasa_distanta"]) for c in self.pilot).values()), {2})
+        self.assertEqual(len({c["id"] for c in self.princ + self.pilot}), 84)
 
     def test_structura_fiecarui_caz(self):
         for c in self.princ + self.pilot:
@@ -50,17 +56,55 @@ class TestMaterial(unittest.TestCase):
             self.assertEqual(c["corect"], eticheta[c["cauza_corecta"]])
             self.assertEqual(len(c["rivali"]) + len(c["excluse"]) + 1, 6)
             ctrl = next(p for p in c["pasi"] if p["nr"] == c["control"])
-            self.assertIn(ctrl["tip"], ("zgomot", "capcana"))
+            self.assertEqual(ctrl["tip"], "zgomot")                           # control neutru, nu capcana
+            self.assertGreater(c["distanta_caractere"], 0)
 
-    def test_regula_materialului(self):
-        """Dovada critica decide singura; fara ea raman 3 cauze egal compatibile (rezolvitorul cu reguli)."""
+    def test_regula_materialului_din_textul_vizibil(self):
+        """Verificatorul independent (doar textul vizibil, fara metadate): C si E identifica exact cauza; fara pasul
+        critic raman 3 cauze compatibile, printre ele cea reala; Z nu exclude nimic; doar cele 4 verificari decid."""
         for c in self.princ + self.pilot:
-            tot = list(range(1, 15))
-            self.assertEqual(G.rezolvitor_reguli(c, tot), c["corect"])
-            self.assertEqual(G.rezolvitor_reguli(c, [c["critic"]["nr"]]), c["corect"])
-            fara = [n for n in tot if n != c["critic"]["nr"]]
-            self.assertIsNone(G.rezolvitor_reguli(c, fara))
-            self.assertAlmostEqual(RN.p_corect(c, fara), 1 / 3)
+            s, rb, pasi = VT.vizibil(c)
+            self.assertNotIn("cauza", json_text(rb) + json_text(pasi))
+            crit = c["critic"]["nr"]
+            self.assertEqual(VT.cauze_compatibile(s, rb, pasi), {c["corect"]})
+            self.assertEqual(VT.cauze_compatibile(s, rb, [p for p in pasi if p["nr"] == crit]), {c["corect"]})
+            fara = VT.cauze_compatibile(s, rb, [p for p in pasi if p["nr"] != crit])
+            self.assertEqual(len(fara), 3)
+            self.assertIn(c["corect"], fara)
+            self.assertEqual(len(VT.cauze_compatibile(s, rb, [])), 6)
+            citit = VT.citeste_pasi(s, rb, pasi)
+            self.assertEqual(sorted(v for _, v in citit.values()), ["anormal", "normal", "normal", "normal"])
+            self.assertEqual(RN.p_corect(c, [p["nr"] for p in pasi if p["nr"] != crit]), 1 / 3)
+
+    def test_contraexemple_verificator(self):
+        """Iesirea critica inlocuita cu una normala: cauza reala devine exclusa (raman doar cei 2 rivali); o a doua
+        iesire anormala, pe o verificare de excludere: doua cauze confirmate."""
+        anormale = {"df -h /var": "Filesystem Size Used Avail Use% Mounted on\n/dev/sdb1 80G 80G 12M 100% /var",
+                    "df -h /tmp": "Filesystem Size Used Avail Use% Mounted on\n/dev/sda3 20G 20G 12M 100% /tmp",
+                    "getent hosts db.internal": "10.0.9.9       db.internal",
+                    "file /data/ref/rates.csv": "/data/ref/rates.csv: Little-endian UTF-16 Unicode text"}
+        normale = {"df -h /var": "Filesystem Size Used Avail Use% Mounted on\n/dev/sdb1 80G 33G 47G 41% /var",
+                   "df -h /tmp": "Filesystem Size Used Avail Use% Mounted on\n/dev/sda3 20G 4G 15G 22% /tmp",
+                   "getent hosts db.internal": "10.0.3.12       db.internal",
+                   "file /data/ref/rates.csv": "/data/ref/rates.csv: ASCII text"}
+        verificate_normal = verificate_dublu = 0
+        for c in self.princ + self.pilot:
+            s, rb, pasi = VT.vizibil(c)
+            crit = next(p for p in pasi if p["nr"] == c["critic"]["nr"])
+            if crit["comanda"] in normale:
+                pasi2 = [dict(p, iesire=normale[p["comanda"]]) if p["nr"] == crit["nr"] else p for p in pasi]
+                comp = VT.cauze_compatibile(s, rb, pasi2)
+                self.assertEqual(comp, set(c["rivali"]), c["id"])
+                verificate_normal += 1
+            for p in pasi:
+                if p["comanda"] in anormale and p["nr"] != crit["nr"]:
+                    pasi3 = [dict(q, iesire=anormale[q["comanda"]]) if q["nr"] == p["nr"] else q for q in pasi]
+                    comp = VT.cauze_compatibile(s, rb, pasi3)
+                    self.assertEqual(len(comp), 2, c["id"])
+                    self.assertIn(c["corect"], comp)
+                    verificate_dublu += 1
+        self.assertGreater(verificate_normal, 10)
+        self.assertGreater(verificate_dublu, 10)
 
     def test_markerii_gasesc_doar_dovada(self):
         for c in self.princ + self.pilot:
@@ -108,6 +152,11 @@ class TestMaterial(unittest.TestCase):
         self.assertEqual(roluri, ["user"] + ["assistant", "user"] * 14)
         self.assertTrue(m[-1]["content"].endswith(P.INSTR_SELECTIE))
         self.assertEqual(P.mesaje_executor(c, "mesaj")[:-1], m[:-1])
+
+
+def json_text(x) -> str:
+    import json
+    return json.dumps(x)
 
 
 class TestPlanuri(unittest.TestCase):

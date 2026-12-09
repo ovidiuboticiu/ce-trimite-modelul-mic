@@ -12,14 +12,18 @@ SYSTEM_AGENT = (
     "one per turn. To run a command, reply with exactly one line, for example: Action: shell(uptime). "
     "The harness replies with the step number and the output of the command.")
 
+# Inceputul instructiunii e neutru si comun ambelor variante (auditul d71fa96, ChatGPT I2): nu afirma ca agentul
+# nu a gasit cauza.
+INCEPUT_CONSULTARE = ("Your step budget has ended. A consultation with a senior expert is required now, even if you "
+                      "have a likely diagnosis.")
+
 INSTR_MESAJ = (
-    "You have used your step budget without finding the root cause. You can now consult a senior expert once. "
+    INCEPUT_CONSULTARE + " "
     "The expert already has the task description and the runbook, but cannot see this conversation, your "
     "commands or their outputs. It will see only the message you write now. Write your message to the expert.")
 
 INSTR_SELECTIE = (
-    "You have used your step budget without finding the root cause. You can now consult a senior expert once. "
-    "The expert already has the task description and the runbook, but cannot see this conversation. Instead of "
+    INCEPUT_CONSULTARE + " The expert already has the task description and the runbook, but cannot see this conversation. Instead of "
     "writing a message, choose at most 3 of the steps above: the harness will forward their commands and outputs "
     "to the expert exactly as recorded. Also state your current hypothesis about the root cause in one sentence. "
     "Reply with a JSON object only, with two keys: \"steps\" (a list of at most 3 step numbers) and "

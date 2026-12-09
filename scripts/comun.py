@@ -16,7 +16,7 @@ for _flux in (sys.stdout, sys.stderr):            # consola Windows (cp1252): di
         except (ValueError, OSError):
             pass
 
-ROOT = Path(os.environ.get("CTM_RADACINA") or Path(__file__).resolve().parent.parent)   # singurul folder activ (L17)
+ROOT = Path(__file__).resolve().parent.parent          # radacina repo-ului = singurul folder activ (L17)
 SCRIPTS = ROOT / "scripts"
 DATA = ROOT / "data"
 REZULTATE = ROOT / "rezultate"
@@ -24,6 +24,7 @@ SUMS = SCRIPTS / "SHA256SUMS"
 
 FAZE = ("pilot", "minipilot", "principal")
 REPETARI = 3
+REPETARI_MINIPILOT = 3          # aceleasi cazuri pilot si 3 repetari, ca portile sa fie comparabile (auditul d71fa96)
 # Repetarile consilierului Opus (descriptiv). Regula fixata dinainte (PROTOCOL 4.8): daca proiectia costului dupa
 # pilot depaseste plafonul, Opus trece la 1 repetare; daca nici atunci nu ajunge, Opus iese din rularea principala (0).
 REPETARI_OPUS = 3

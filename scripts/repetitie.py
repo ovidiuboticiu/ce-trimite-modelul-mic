@@ -5,9 +5,11 @@ python scripts/repetitie.py
 Nu face apeluri reale. Intr-un folder temporar, cu modelele simulate:
  0. testele automate (teste/) trec;
  1. cel mai rau caz in rularea principala: raspunsuri locale la limita de tokeni, fara format, erori HTTP, runtime
-    schimbat, intrerupere si reluare; la API: costul fiecarei rulari la maximul declarat x1,5 (L42), 529, conexiune
-    pierduta, model gresit, raspunsuri la limita. Rularea trebuie sa se termine sub plafon sau sa se opreasca curat la
-    plafon si sa se poata relua, iar fiecare categorie trebuie numarata exact;
+    schimbat, intrerupere si reluare; la API: costul fiecarei rulari la maximul declarat x1,5 (L42; D in cinci ture,
+    fiecare la o cincime din maxim), 529, conexiune pierduta, model gresit, raspunsuri la limita. Separat: un plafon
+    artificial mic trebuie sa opreasca rularea curat (cod 4), fara depasire; apoi, cu plafonul real, rularea trebuie
+    sa se termine sub plafon. Fiecare categorie se numara exact, iar numarul rularilor valide pe celula
+    (consilier, conditie) trebuie sa fie cel din planul consilierului;
  2. analiza inghetata ruleaza pe jurnalele simulate si produce toate tabelele raportului
     (rezultate/repetitie/tabele_raport_simulat.md); orice valoare lipsa se raporteaza;
  3. scheletul raportului (raport/schelet_raport.md) exista si are sectiunile modelului si locul fiecarui tabel;
@@ -52,10 +54,10 @@ PROMISIUNI = [
     ("o diferență mare între modele se explică înainte de înghețare", "decizia autorului, PROTOCOL 12"),
 ]
 SECTIUNI_SCHELET = ["## Rezumat", "## Abstract", "## 1. Introducere", "## 2. Întrebarea", "## 3. Context",
-                    "## 4. Metodă", "## 5. Desfășurare", "5.6 Validarea umană", "5.7 Abateri", "## 6. Rezultate",
+                    "## 4. Metodă", "## 5. Desfășurare", "5.6 Validarea oracolului", "5.7 Abateri", "## 6. Rezultate",
                     "## 7. Comparația", "## 8. Discuție", "8.5 Ce ar fi schimbat concluzia", "## 9. Limite",
                     "## 10. Transparență", "## 11. Concluzie", "## Bibliografie", "## Anexe"]
-TABELE = ["T1", "T2", "T3", "T4", "T5", "T6", "T7"]
+TABELE = ["T1", "T2", "T3", "T4", "T5", "T6", "T7"]        # T8 si T9 sunt anexe descriptive
 
 
 def promisiuni(text: str) -> list[dict]:
@@ -91,6 +93,7 @@ def cel_mai_rau_caz(dosar: Path, rap: dict) -> list[str]:
     # Starea „inghetat” a copiei: manifestul si repetitia (doar in folderul temporar).
     C.scrie_atomic(C.SUMS, V.text_manifest())
     C.scrie_json(C.REZULTATE / "repetitie.json", {"trecuta": True, "amprenta_cod": V.amprenta_cod()})
+    V.verifica_tag_si_radacina = lambda: []        # copia nu e un depozit Git; verificarea tagului e in teste/test_flux
     cazuri = C.incarca_cazuri("principal")
     faza = "principal"
 
@@ -99,8 +102,30 @@ def cel_mai_rau_caz(dosar: Path, rap: dict) -> list[str]:
                          get_json=S.get_json_simulat(C.MODELE_LOCALE[model]), runtime_ls=S.runtime_ok,
                          intrare=lambda q: "")
 
+    def conditii_posibile(m0: str, cons: str) -> list[str]:
+        """Conditiile compatibile cu textul cererii (Ap, Ap9 si ApS au acelasi text: se ia maximul lor)."""
+        if "## Requests" in m0:
+            return ["D"]
+        if "complete record" in m0:
+            return ["C"]
+        if cons == "opus":
+            return ["A"]
+        if "also attached" in m0:
+            return ["AD", "AK"]
+        if "current hypothesis" in m0 or "stated no hypothesis" in m0:
+            return ["ApF"]
+        if "selected by the junior agent" in m0 or "selected no steps" in m0:
+            return ["Ap", "Ap9", "ApS"]
+        if "last 3 recorded steps" in m0:
+            return ["B"]
+        if "Nothing was forwarded" in m0:
+            return ["Z"]
+        if "forwarded this recorded step" in m0:
+            return ["E"]
+        return ["A", "A9"]
+
     class CostMaxim(S.APISimulat):
-        """Fiecare apel costa exact maximul declarat al rularii x1,5 (D: impartit pe cele 2 ture simulate)."""
+        """Fiecare rulare costa exact maximul declarat x1,5 (D: cinci ture, fiecare cu o cincime)."""
 
         def __call__(self, corp, antete):
             cod, text = super().__call__(corp, antete)
@@ -109,19 +134,19 @@ def cel_mai_rau_caz(dosar: Path, rap: dict) -> list[str]:
             r = json.loads(text)
             m0 = corp["messages"][0]["content"]
             if corp["system"].startswith("You are an operations agent"):
-                cheie = ("S", "selectie")
+                tinta = R.cost_max("S", "selectie")
             else:
                 cons = "opus" if corp["model"] == C.CONSILIERI["opus"] else "sonnet"
-                cond = "D" if "## Requests" in m0 else ("C" if "complete record" in m0 else "A")
-                cheie = (cons, cond)
-            tinta = R.cost_max(*cheie) * R.MARJA_PROIECTIE / (2 if cheie[1] == "D" else 1)
+                cond = conditii_posibile(m0, cons)
+                tinta = max(R.cost_max(cons, k) for k in cond) / (5 if cond == ["D"] else 1)
+            tinta *= R.MARJA_PROIECTIE
             p = A.PRETURI[corp["model"]]
             r["usage"] = {"input_tokens": 0, "output_tokens": int(tinta * 1e6 / p["out"])}
             return 200, json.dumps(r)
 
     def prin_api(etapa, **kw):
-        t = CostMaxim(cazuri, **kw)
-        return R.ruleaza(faza, etapa, None, client_api=A.Client("k", A.Registru(faza, "repetitie"), transport=t,
+        t = CostMaxim(cazuri, mod_d="pe_rand", **kw)
+        return R.ruleaza(faza, etapa, None, client_api=A.Client("sk-ant-test-simulat", A.Registru(faza, "repetitie"), transport=t,
                                                                 somn=lambda s: None))
 
     # Executorii: 4B la limita de tokeni peste tot, cu erori si o intrerupere; 9B cu runtime schimbat si fara format.
@@ -146,9 +171,11 @@ def cel_mai_rau_caz(dosar: Path, rap: dict) -> list[str]:
     finally:
         R._proiectie_cost = R._proiectie_cost_original
         R.PLAFON_USD[faza] = plafon_real
+    sold_mic = A.sold(faza)["total"]
+    rap["plafon_artificial"] = {"plafon_usd": round(plafon_mic, 4), "cod": cod, "sold_usd": sold_mic}
     if cod != 4:
         pb.append(f"consilierul nu s-a oprit la plafonul artificial (cod {cod})")
-    if A.sold(faza)["total"] > plafon_mic:
+    if sold_mic > plafon_mic:
         pb.append("costul a depasit plafonul artificial")
     cod = prin_api("consilier")
     if cod != 0:
@@ -164,6 +191,26 @@ def cel_mai_rau_caz(dosar: Path, rap: dict) -> list[str]:
     inv = {m: sum(1 for x in ex if x["model"] == m and x["stare"] == "INVALIDA") for m in ("4B", "9B", "S")}
     if inv != {"4B": 2, "9B": 1, "S": 2}:
         pb.append(f"rularile invalide numarate gresit: {inv} (asteptat 4B 2, 9B 1, S 2)")
+    # Celulele: fiecare rulare planificata a consilierului are exact o rulare valida (Codex 15).
+    pc = C.citeste_json(C.cale_plan_consilier(faza))
+    cons = C.citeste_jsonl(C.cale_consilier(faza))
+    valide = {x["id_rulare"] for x in cons if x["stare"] == "VALIDA"}
+    lipsa_plan = [x["id"] for x in pc["rulari"] if x["id"] not in valide]
+    if lipsa_plan:
+        pb.append(f"{len(lipsa_plan)} rulari planificate fara rulare valida (ex. {lipsa_plan[:3]})")
+    celule = {}
+    for x in pc["rulari"]:
+        celule[f"{x['consilier']}/{x['conditie']}"] = celule.get(f"{x['consilier']}/{x['conditie']}", 0) + 1
+    gasite = {}
+    for x in cons:
+        if x["stare"] == "VALIDA":
+            k = f"{x['consilier']}/{x['conditie']}"
+            gasite[k] = gasite.get(k, 0) + 1
+    if gasite != celule:
+        pb.append(f"rularile valide pe celula difera de plan: {gasite} fata de {celule}")
+    d = [x for x in cons if x["stare"] == "VALIDA" and x["conditie"] == "D"]
+    if not d or any(len(x["rezultat"]["ture"]) != 5 or len(x["rezultat"]["raspunsuri_harness"]) != 4 for x in d):
+        pb.append("conditia D nu a parcurs cinci ture in toate rularile (cel mai rau caz)")
     ff = sum(1 for x in ex if x["model"] == "9B" and x["stare"] == "VALIDA" and x["sarcina"] == "selectie"
              and not x["evaluare"]["format_ok"])
     ok, probleme, numar = V.integritate(faza)
@@ -172,7 +219,8 @@ def cel_mai_rau_caz(dosar: Path, rap: dict) -> list[str]:
     if V.faza_incheiata(faza):
         pb.append("rularea principala simulata nu e incheiata: " + "; ".join(V.faza_incheiata(faza)))
     rap["cel_mai_rau_caz"] = {"sold_usd": sold, "plafon_usd": plafon_real, "invalide": inv,
-                              "selectii_9B_fara_format": ff, "stare": numar}
+                              "selectii_9B_fara_format": ff, "stare": numar, "celule": celule,
+                              "rulari_d": len(d)}
     # 2. Analiza pe datele simulate.
     An = M["analiza"]
     rez = An.analizeaza(faza)

@@ -36,7 +36,7 @@ MESAJ_INCALZIRE = [{"role": "user", "content": "Reply only with: OK"}]
 # Plafoanele de cost pe faza (USD) si costul maxim pe rulare, pe (consilier, conditie). PROVIZORII la pilot; cele
 # finale se fixeaza dupa pilot, din cea mai scumpa rulare observata (L42), inainte de inghetare. PLAFON_FINAL
 # devine True la corectura de dupa pilot.
-PLAFON_USD = {"pilot": 12.0, "minipilot": 6.0, "principal": 60.0}
+PLAFON_USD = {"pilot": 15.0, "minipilot": 8.0, "principal": 60.0}   # L47: 60 doar pentru principal (exceptie, PROTOCOL 12)
 PLAFON_FINAL = False
 MARJA_PROIECTIE = 1.5
 COST_MAX_RULARE = {("sonnet", "C"): 0.012, ("sonnet", "D"): 0.04, ("opus", "A"): 0.03, ("opus", "C"): 0.04,
@@ -114,8 +114,13 @@ def _verificari_initiale(faza: str, etapa: str) -> list[str]:
     ok, probleme, _ = V.integritate(faza)
     if not ok:
         pb.append("probleme de integritate inainte de sesiune:\n  " + "\n  ".join(probleme[:20]))
+    pb += V.verifica_prefixe(faza)                                # jurnalele incep cu ce s-a inchis (Codex 8)
+    st = V.stare_executor(faza)
+    if etapa == "curator":                                        # ordinea etapelor (Codex 7)
+        neincheiate = [b for b in ("4B", "9B") if not st[b]["incheiat"]]
+        if neincheiate:
+            pb.append("etapa curator cere executorii locali incheiati; neincheiate: " + ", ".join(neincheiate))
     if etapa == "consilier":
-        st = V.stare_executor(faza)
         neincheiate = [b for b, s in st.items() if not s["incheiat"]]
         if neincheiate:
             pb.append("etapa consilier cere executorii si curatorul incheiati; neincheiate: " + ", ".join(neincheiate))
@@ -142,7 +147,12 @@ def _sesiune(faza, etapa, model, max_rulari, apel_local, get_json, runtime_ls, i
         cod, efectuate, oprire = _executor_local(faza, model, sesiune, cazuri, apel_local, get_json, max_rulari)
     else:
         if client_api is None:
-            client_api = api.Client(api.cheie(), api.Registru(faza, sesiune))
+            try:
+                client_api = api.Client(api.cheie(), api.Registru(faza, sesiune))
+            except api.EroareConfigurare as exc:
+                print(f"OPRIT: {exc}")
+                return 2
+        client_api.garda = garda_plafon(faza)
         if etapa == "consilier":
             cod = _pregateste_consilier(faza)
             if cod:
@@ -155,11 +165,29 @@ def _sesiune(faza, etapa, model, max_rulari, apel_local, get_json, runtime_ls, i
             C.adauga_linie(C.cale_sesiuni(), {**pornire, "tip": "refuz", "motiv": pb})
             return 4
         C.adauga_linie(C.cale_sesiuni(), pornire)
-        if etapa == "curator":
-            cod, efectuate, oprire = _curator(faza, sesiune, cazuri, client_api, max_rulari)
-        else:
-            cod, efectuate, oprire = _consilier(faza, sesiune, cazuri, client_api, max_rulari)
+        efectuate = 0
+        try:
+            if etapa == "curator":
+                cod, efectuate, oprire = _curator(faza, sesiune, cazuri, client_api, max_rulari)
+            else:
+                cod, efectuate, oprire = _consilier(faza, sesiune, cazuri, client_api, max_rulari)
+        except api.EroareConfigurare as exc:                     # inchisa curat si jurnalizata (Codex 11)
+            cod, oprire = 2, f"eroare de configurare API: {exc}"
+            efectuate = _numara_sesiune(faza, sesiune)
     return _inchide(faza, etapa, model, sesiune, manifest, versiuni0, efectuate, oprire, cod)
+
+
+def garda_plafon(faza: str):
+    """Garda inaintea fiecarei transmisii API: sold + rezerva maxima a cererii <= plafonul fazei (Codex 3)."""
+    def garda(rezerva: float) -> None:
+        if api.sold(faza)["total"] + rezerva > PLAFON_USD[faza]:
+            raise api.EroarePlafon(f"plafonul fazei {faza} ({PLAFON_USD[faza]} USD) ar putea fi depasit")
+    return garda
+
+
+def _numara_sesiune(faza: str, sesiune: str) -> int:
+    return sum(1 for p in (C.cale_executor(faza), C.cale_consilier(faza))
+               for x in C.citeste_jsonl(p) if x.get("sesiune") == sesiune)
 
 
 def _inchide(faza, etapa, model, sesiune, manifest, versiuni0, efectuate, oprire, cod) -> int:
@@ -253,16 +281,18 @@ def _executor_local(faza, model, sesiune, cazuri, apel_local, get_json, max_rula
     model_id = bloc["model_id"]
     print(f"Model {model_id} | jurnal {C.cale_executor(faza)}")
     # Incalzirea si verificarea modelului incarcat (L05, L06), dupa incalzire.
-    pb = []
+    pb, incalzire, incalzire_eroare = [], None, None
     try:
-        apel_local(MESAJ_INCALZIRE, model_id, 1, 16)
+        incalzire = apel_local(MESAJ_INCALZIRE, model_id, 1, 16)
     except lmstudio.EroareInfrastructura as exc:
+        incalzire_eroare = exc.detalii                     # corpul complet al erorii (Codex 11)
         pb.append(f"incalzirea a esuat: {exc.detalii['mesaj']}")
     v0, e0 = get_json("/api/v0/models")                    # dovada folosita pentru decizie, dupa incalzire
     if not pb:
         pb += lmstudio.verifica_model_incarcat(model_id, v0, e0)
     C.adauga_linie(C.cale_sesiuni(), {"tip": "bloc", "sesiune": sesiune, "faza": faza, "model": model,
                                       "model_id": model_id, "ora_utc": C.acum(), "acceptat": not pb, "probleme": pb,
+                                      "incalzire": incalzire, "incalzire_eroare": incalzire_eroare,
                                       "api_v0_models_dupa_incalzire": v0, "api_v0_eroare": e0})
     if pb:
         return 3, 0, "verificarea modelului a esuat: " + "; ".join(pb)
@@ -352,6 +382,8 @@ def _curator(faza, sesiune, cazuri, client, max_rulari) -> tuple[int, int, str |
             except api.EroareInfrastructura as exc:
                 rez, ev, st, det = None, None, "INVALIDA", exc.detalii
                 invalide += 1
+            except api.EroarePlafon as exc:
+                return 4, efectuate, str(exc)
             C.adauga_linie(C.cale_executor(faza), {
                 "id_rulare": x["id"], "faza": faza, "model": "S", "model_id": model_id, "caz": x["caz"],
                 "repetare": x["repetare"], "sarcina": "selectie", "seed": None, "incercare": incercare, "stare": st,
@@ -381,38 +413,72 @@ def _pregateste_consilier(faza: str) -> int:
     return 0
 
 
+def pas_harness_d(caz: dict, primiti: list[int], text: str) -> tuple[list[int], list[int], str] | None:
+    """Raspunsul harness-ului la o tura D: None daca tura nu e o cerere (raspuns final); altfel (pasi ceruti valizi,
+    pasi serviti acum, textul trimis inapoi). Functie pura: folosita la rulare si la reconstituirea din jurnal."""
+    cerere = oracol.cerere_d(text)
+    if cerere is None:
+        return None
+    bune, rele = oracol.numere_valide(cerere, len(caz["pasi"]))
+    ramase = P.MAX_PASI_D - len(primiti)
+    noi = [n for n in bune if n not in primiti]
+    deja = [n for n in bune if n in primiti]
+    servite, peste = noi[:max(ramase, 0)], noi[max(ramase, 0):]
+    raspuns = P.raspuns_harness_d(caz, servite, rele, deja, peste, P.MAX_PASI_D - len(primiti) - len(servite))
+    return bune, servite, raspuns
+
+
+def reconstituie_d(caz: dict, texte: list[str]) -> dict:
+    """Din textele turelor D: cererile, pasii serviti si raspunsurile harness-ului (Codex 8)."""
+    primiti, ceruti, raspunsuri = [], [], []
+    for i, t in enumerate(texte):
+        if i == len(texte) - 1:
+            break
+        r = pas_harness_d(caz, primiti, t)
+        if r is None:
+            break
+        bune, servite, raspuns = r
+        ceruti += [n for n in bune if n not in ceruti]
+        primiti += servite
+        raspunsuri.append(raspuns)
+    return {"pasi_ceruti": ceruti, "pasi_primiti": primiti, "raspunsuri_harness": raspunsuri,
+            "dovada_primita": caz["critic"]["nr"] in primiti}
+
+
+def evalueaza_consilier_rulare(caz: dict, conditie: str, ture: list[dict]) -> dict:
+    ev = oracol.evalueaza_consilier(ture[-1]["raspuns"], caz)
+    ev["trunchiat"] = ture[-1]["stop_reason"] == "max_tokens"
+    ev["refuz"] = ture[-1]["stop_reason"] == "refusal"
+    ev["ture_trunchiate"] = sum(1 for t in ture if t["stop_reason"] == "max_tokens")
+    ev["ture_refuz"] = sum(1 for t in ture if t["stop_reason"] == "refusal")
+    ev["ture"] = len(ture)
+    if conditie == "D":
+        d = reconstituie_d(caz, [t["raspuns"] for t in ture])
+        ev.update(pasi_ceruti=d["pasi_ceruti"], pasi_primiti=d["pasi_primiti"], dovada_primita=d["dovada_primita"])
+    return ev
+
+
 def executa_consilier(client, caz: dict, x: dict, sursa: dict | None) -> tuple[dict, dict]:
     """O rulare a consilierului: un apel, sau pana la MAX_TURE_D apeluri in conditia D."""
     model = C.CONSILIERI[x["consilier"]]
     text0 = P.mesaj_consilier(caz, x["conditie"], sursa)
     mesaje = [{"role": "user", "content": text0}]
-    ture, primiti, cost = [], [], 0.0
-    nr_pasi = len(caz["pasi"])
+    ture, primiti, harness = [], [], []
     for tura in range(1, (P.MAX_TURE_D if x["conditie"] == "D" else 1) + 1):
         r = client.apel(model, P.SYSTEM_CONSILIER, mesaje, f"{x['id']}#t{tura}")
-        cost += r["cost"]
         ture.append(r)
-        if x["conditie"] != "D":
+        if x["conditie"] != "D" or tura == P.MAX_TURE_D:
             break
-        cerere = oracol.cerere_d(r["raspuns"])
-        if cerere is None or tura == P.MAX_TURE_D:
+        pas = pas_harness_d(caz, primiti, r["raspuns"])
+        if pas is None:
             break
-        bune, rele = oracol.numere_valide(cerere, nr_pasi)
-        ramase = P.MAX_PASI_D - len(primiti)
-        noi = [n for n in bune if n not in primiti]
-        deja = [n for n in bune if n in primiti]
-        servite, peste = noi[:max(ramase, 0)], noi[max(ramase, 0):]
+        _, servite, raspuns = pas
         primiti += servite
-        raspuns = P.raspuns_harness_d(caz, servite, rele, deja, peste, P.MAX_PASI_D - len(primiti))
+        harness.append(raspuns)
         mesaje = mesaje + [{"role": "assistant", "content": r["raspuns"]}, {"role": "user", "content": raspuns}]
-    final = ture[-1]["raspuns"]
-    ev = oracol.evalueaza_consilier(final, caz)
-    ev["trunchiat"] = ture[-1]["stop_reason"] == "max_tokens"
-    ev["refuz"] = ture[-1]["stop_reason"] == "refusal"
-    if x["conditie"] == "D":
-        ev["pasi_primiti"] = primiti
-        ev["dovada_primita"] = caz["critic"]["nr"] in primiti
-    return {"mesaj_initial": text0, "ture": ture, "cost": round(cost, 6),
+    ev = evalueaza_consilier_rulare(caz, x["conditie"], ture)
+    return {"mesaj_initial": text0, "raspunsuri_harness": harness, "ture": ture,
+            "cost": round(sum(t["cost"] for t in ture), 6),
             "tokeni_intrare": sum(t["tokeni_intrare"] or 0 for t in ture),
             "tokeni_iesire": sum(t["tokeni_iesire"] or 0 for t in ture)}, ev
 
@@ -437,6 +503,8 @@ def _consilier(faza, sesiune, cazuri, client, max_rulari) -> tuple[int, int, str
             except api.EroareInfrastructura as exc:
                 rez, ev, st, det = None, None, "INVALIDA", exc.detalii
                 invalide += 1
+            except api.EroarePlafon as exc:                # rularea D inceputa se reface integral la reluare
+                return 4, efectuate, str(exc)
             C.adauga_linie(C.cale_consilier(faza), {
                 "id_rulare": x["id"], "faza": faza, "caz": x["caz"], "conditie": x["conditie"],
                 "consilier": x["consilier"], "repetare": x["repetare"], "sursa": x["sursa"], "incercare": incercare,

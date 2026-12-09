@@ -18,13 +18,13 @@ Exploratory arms:
 - Opus 5.5 as a second advisor;
 - an intervention adding the decisive step, or a control step, to messages that omitted it.
 
-The main comparison is A − C on the proportion of correct diagnoses, with a symmetric ±10 percentage-point rule. Scoring is deterministic. The design is preregistered: audited once by two separate AI tools (not human peer review), piloted, and frozen by a Git tag before the main run. *Status: protocol draft, before audit.*
+The main comparison is A − C on the proportion of correct diagnoses, with a symmetric ±10 percentage-point rule. Scoring is deterministic. The design is preregistered: audited once by two separate AI tools (not human peer review), piloted, and frozen by a Git tag before the main run. *Status: protocol draft, audit corrections applied, before the pilot.*
 
 ---
 
-Când un agent local mic se blochează și cere sfat unui model mare, ce trebuie să primească modelul mare: mesajul scris chiar de modelul mic sau toată transcrierea? Experimentul măsoară cât de des pune consilierul diagnosticul corect, pe aceleași stări înghețate ale agentului, în funcție de canalul prin care ajung dovezile. Măsoară calitatea sfatului, nu executarea lui.
+Când un agent local mic se blochează și cere sfat unui model mare, ce trebuie să primească modelul mare: mesajul scris chiar de modelul mic sau toată transcrierea? Experimentul măsoară cât de des pune consilierul diagnosticul corect, pe aceleași stări înghețate ale agentului, în funcție de canalul prin care ajung dovezile. Măsoară diagnosticul consilierului (ca aproximare a calității sfatului), nu executarea lui.
 
-**Stare:** proiect de protocol, înainte de audit. Întrebarea, designul, regulile de decizie și limitele sunt în [PROTOCOL.md](PROTOCOL.md).
+**Stare:** proiect de protocol, după trierea auditului (corecturile aplicate într-o singură rundă; `raport/triere_audit_d71fa96.md`), înainte de pilot. Întrebarea, designul, regulile de decizie și limitele sunt în [PROTOCOL.md](PROTOCOL.md).
 
 Cercetare independentă, asistată de AI: întrebarea, designul, deciziile, rularea și interpretarea aparțin autorului.
 
@@ -81,6 +81,9 @@ python -m venv .venv
 .venv\Scripts\python.exe scripts\ruleaza.py --faza pilot --etapa curator
 .venv\Scripts\python.exe scripts\ruleaza.py --faza pilot --etapa consilier
 .venv\Scripts\python.exe scripts\raport_pilot.py --faza pilot
+# fisa_oarba.csv o citește ChatGPT (promptul: rezultate\pilot\prompt_fisa_oarba.md); după ce e completată:
+.venv\Scripts\python.exe scripts\raport_pilot.py --faza pilot --compara
+# fisa_arbitraj.csv: Claude decide la fiecare rând (PROTOCOL 7.2)
 
 # După corectura unică (și mini-pilot, dacă e cazul, cu --faza minipilot):
 .venv\Scripts\python.exe scripts\simulare_volum.py
@@ -90,6 +93,10 @@ python -m venv .venv
 # Rularea principală (aceleași patru etape, cu --faza principal), apoi:
 .venv\Scripts\python.exe scripts\analiza.py
 .venv\Scripts\python.exe scripts\raport_pilot.py --validare
+.venv\Scripts\python.exe scripts\raport_pilot.py --validare --compara
+
+# Verificarea analizei, într-un dosar nou (rezultatul oficial nu se suprascrie):
+.venv\Scripts\python.exe scripts\analiza.py --reproducere rezultate\reproducere
 ```
 
 Sesiunile se pot opri oricând (Ctrl+C) și se reiau cu aceeași comandă. Un clic în fereastra PowerShell poate pune rularea pe pauză (QuickEdit); se continuă cu o tastă.
@@ -106,5 +113,5 @@ sha256sum -c scripts/SHA256SUMS      # după înghețare (pe macOS: shasum -a 25
 
 ## Reproducere și replicare
 
-- **Reproducerea analizei:** analiza se reface din datele brute (`data/executor_principal.jsonl`, `data/consilier_principal.jsonl`), cu `scripts/analiza.py`, și trebuie să dea aceleași tabele, octet cu octet.
+- **Reproducerea analizei:** intrările sunt jurnalele brute (`data/executor_principal.jsonl`, `data/consilier_principal.jsonl`), planul consilierului (`data/plan_consilier_principal.json`), jurnalul sesiunilor (`data/sesiuni.jsonl`), registrul apelurilor API (`data/apeluri_api.jsonl`), cazurile și manifestul `scripts/SHA256SUMS`. Comanda `python scripts/analiza.py --reproducere DOSAR_NOU` refă tabelele și scorurile pe caz într-un dosar nou și le compară (SHA-256) cu rezultatul oficial. Fișierele text au finaluri de linie LF (`.gitattributes`), ca manifestul să fie valabil și pe Windows. Analiza a fost scrisă pentru Python 3.10+, doar cu biblioteca standard.
 - **Replicarea:** rulările cu modelele sunt replicări, nu reproduceri. Modelele locale și cele prin API nu dau aceleași texte la a doua rulare. Mediul fixat în cod (versiunea LM Studio, runtime-ul, ID-urile modelelor) se adaptează într-o copie.

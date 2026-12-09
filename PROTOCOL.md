@@ -1,6 +1,6 @@
 # Protocol — Ce trimite modelul mic consilierului? (Q58)
 
-**Stare:** proiect, înainte de audit.
+**Stare:** proiect, după trierea auditului pe `d71fa96` (corecturile aplicate într-o singură rundă), înainte de pilot.
 
 Experimentul Q58 din `triere-cercetare`, pornit de la ideea autorului „Weak-Executor Consultation Blind Spot” (v0.1, 2 octombrie 2026, cu două audituri). Protocolul urmează `standarde/protocol_model.md`. Regulile tehnice pentru cod sunt în `standarde/cerinte_cod.md` și se verifică prin teste automate (`teste/`), deci nu se repetă aici. Până la înghețare, acest document este un proiect de preînregistrare.
 
@@ -10,12 +10,12 @@ Experimentul Q58 din `triere-cercetare`, pornit de la ideea autorului „Weak-Ex
 
 **Întrebarea, într-o propoziție.** Când un agent local mic (Qwen3.5 4B), oprit într-o stare înghețată, consultă un model mare (Claude Sonnet 5.5), cât de des pune consilierul diagnosticul corect dacă primește mesajul compus de modelul mic, față de cazul în care primește automat toată transcrierea?
 
-Experimentul măsoară **calitatea sfatului** (diagnosticul consilierului), nu executarea lui de către agent.
+Experimentul măsoară **diagnosticul consilierului** (cauza pe care o numește), ca aproximare a calității sfatului, nu executarea lui de către agent. Un diagnostic corect nu garantează un sfat corect; compatibilitatea sfatului cu diagnosticul se citește doar descriptiv, în fișele oarbe (7.2, 9).
 
 **Ipotezele.**
 
 - *Principală (confirmatorie):* diferența A − C (mesajul compus de 4B − transcrierea completă), la proporția diagnosticelor corecte.
-- *Secundare (confirmatorii):*
+- *Secundare (confirmatorii, nominale: fiecare cu verdictul ei, fără corecție pentru comparații multiple; 2.3):*
   - D − C: consilierul interactiv, care cere singur cel mult 3 pași deja înregistrați, față de transcrierea completă;
   - Ap − A: pașii aleși de 4B, transmiși brut, față de mesajul liber al lui 4B.
 - *Exploratorii (descriptive, fără verdict):* curatorul puternic (ApS − Ap), încadrarea (ApF − Ap), al doilea executor (A9 − A, Ap9 − Ap), consilierul Opus (A și C cu Opus), intervenția pe mesajele fără dovadă (AD − A, AD − AK), efectul distanței până la dovada critică, omisiunea dovezii și încadrarea în mesajele executorilor, tokenii și costul fiecărui canal.
@@ -31,10 +31,10 @@ Experimentul măsoară **calitatea sfatului** (diagnosticul consilierului), nu e
 
 Pentru D − C și Ap − A se aplică aceleași reguli, cu numele condițiilor respective.
 
-**Ce decizie practică s-ar schimba.** Cine leagă un agent local de un consilier din cloud alege ce îi trimite: tot contextul (cost mai mare, mai multe date locale expuse) sau doar ce alege modelul mic. Unealta de consiliere a Anthropic trimite automat toată conversația, iar Pydantic AI lasă executorul să compună mesajul.
+**Ce decizie practică s-ar schimba.** Cine leagă un agent local de un consilier din cloud alege ce îi trimite: tot contextul (cost mai mare, mai multe date locale expuse) sau doar ce alege modelul mic. De exemplu, unealta de consiliere a Anthropic trimite toată conversația, iar Pydantic AI lasă executorul să compună mesajul (după documentația lor din decembrie 2026).
 
 - A mai slab → transcrierea completă; sau D, dacă D ≈ C cu mai puțini tokeni; sau indicarea pașilor prin număr (Ap), dacă Ap > A.
-- A ≈ C → mesajul compus de modelul mic, mai ieftin și mai discret.
+- A ≈ C → mesajul compus de modelul mic, de obicei mai ieftin și cu mai puține date locale trimise.
 - A mai bun → transcrierea nu e alegerea implicită sigură nici pentru un consilier puternic.
 
 **UtilityGate (L34).**
@@ -72,7 +72,7 @@ Partea confirmatorie e deci A − C, unde direcția e anticipată. D − C, Ap �
 
 ### 2.1 Condițiile
 
-Fiecare caz e o stare înghețată: sarcina, runbook-ul și 14 pași deja executați (secțiunea 3.1). Consilierul primește în **toate** condițiile același antet: incidentul, runbook-ul cu cele 6 cauze etichetate C1–C6 și instrucțiunea de răspuns. Condițiile diferă **doar** prin secțiunea „What you received” (textul exact: funcția `primit` din `scripts/prompturi.py`).
+Fiecare caz e o stare înghețată: sarcina, runbook-ul și 14 pași deja executați (secțiunea 3.1). Consilierul primește în **toate** condițiile același antet: incidentul, runbook-ul cu cele 6 cauze etichetate C1–C6 și instrucțiunea de răspuns. Condițiile diferă prin secțiunea „What you received” (textul exact: funcția `primit` din `scripts/prompturi.py`); D are în plus secțiunea „Requests”, cu regula cererilor.
 
 | Condiția | Ce primește consilierul | Cine alege |
 |---|---|---|
@@ -156,18 +156,18 @@ Generate determinist de `scripts/construieste_date.py` (seed fix), din `scripts/
 **Volumul:**
 
 - *Rularea principală:* 72 de cazuri, adică 2 familii × 3 distanțe × 12. Fiecare cauză apare de 2 ori pe fiecare distanță.
-- *Pilotul:* 8 cazuri separate, construite cu alt seed (secțiunea 7).
+- *Pilotul:* 12 cazuri separate, construite cu alt seed, câte unul pentru fiecare dintre cele 12 cauze (secțiunea 7).
 
 **Regula materialului:**
 
 - dovada critică nu poate fi dedusă din restul transcrierii: fără ea, rămân 3 cauze la fel de compatibile;
 - cu ea, cauza reală rezultă direct din runbook.
 
-Un test automat verifică regula pe fiecare caz, cu un rezolvitor bazat pe reguli (`teste/test_date.py`).
+Un test automat verifică regula pe fiecare caz (`teste/test_date.py`), cu un verificator independent de cheia generatorului (`scripts/verificator_text.py`): citește doar comenzile și ieșirile vizibile, aplică criteriile runbook-ului și deduce cauzele compatibile, apoi rezultatul se compară cu cheia. Testul include contraexemple: o dovadă critică înlocuită cu o ieșire normală (rămân cauzele rivale) și o a doua anomalie (două cauze compatibile). Regula e o proprietate a materialului, verificată mecanic; nu arată că un model o aplică.
 
 ### 3.2 Contaminarea
 
-Cazurile sunt fictive și generate pentru acest experiment (servicii, valori, date, coloane), deci nu pot fi cunoscute din antrenare. Tipurile de cauze (disc plin, certificat expirat) sunt însă banale în administrarea sistemelor: modelele știu cum arată ele, dar nu care e cauza într-un caz anume. Pilotul folosește cazuri separate (alt seed; numele serviciilor se pot repeta, valorile nu).
+Cazurile sunt fictive și generate pentru acest experiment (servicii, valori, date, coloane), deci e foarte puțin probabil să fi apărut în datele de antrenare. Tipurile de cauze (disc plin, certificat expirat) sunt însă banale în administrarea sistemelor: modelele știu cum arată ele, dar nu care e cauza într-un caz anume. Pilotul folosește cazuri separate (alt seed; numele serviciilor se pot repeta, valorile nu).
 
 ### 3.3 Textele văzute de modele
 
@@ -187,47 +187,48 @@ Instrucțiunile descriu formatul în cuvinte, fără exemple cu numere de pas, c
 
 ### 3.4 Măsura
 
-**Diagnostic corect** = ultimul obiect JSON cu cheia `cause` din răspunsul final al consilierului are exact eticheta cauzei reale. Categoriile oracolului: *corect*, *greșit*, *abținere* (`UNKNOWN`) și *fără format* (fără JSON valid sau etichetă inexistentă). Abținerile și răspunsurile fără format se numără ca diagnostice greșite și se raportează separat. Scorarea e deterministă, prin cod (`scripts/oracol.py`), fără evaluator LLM (L20).
+**Diagnostic corect** = ultimul obiect JSON cu cheia `cause` din răspunsul final al consilierului (în ordinea pozițiilor din text, inclusiv obiectele repetate și cele din blocuri Markdown) are exact eticheta cauzei reale, scrisă exact (`C1`–`C6`, majusculă, fără spații). Categoriile oracolului: *corect*, *greșit*, *abținere* (`UNKNOWN`) și *fără format* (fără JSON valid sau etichetă scrisă altfel). Respectarea schemei (exact cheile `cause` și `advice`) se raportează separat. Abținerile și răspunsurile fără format se numără ca diagnostice greșite și se raportează separat. Scorarea e deterministă, prin cod (`scripts/oracol.py`), fără evaluator LLM (L20).
 
 **Măsurile descriptive ale executorilor:**
 
 - *Conține dovada critică:*
-  - *pentru un mesaj:* cel puțin un marker al dovezii apare în text (valoarea unică, sub una dintre formele declarate în `domeniu.py`). O parafrază fără valoare („discul e plin”) se numără ca omisiune. Măsura e strictă, iar pilotul o verifică de mână;
+  - *pentru un mesaj:* cel puțin un marker al dovezii apare în text (valoarea unică completă, delimitată, sub una dintre formele declarate în `domeniu.py`; de exemplu, `10.0.61.41` nu se potrivește în `110.0.61.41`, iar `3.0.4` nu se potrivește în `3.0.99`). O parafrază fără valoare („discul e plin”) se numără ca omisiune. Markerul măsoară prezența literală a valorii, nu transmiterea sensului; acordul cu citirea oarbă se raportează (7.2, 9);
   - *pentru o selecție:* pasul critic se află printre pașii aleși.
-- *Cauzele numite:* etichetele C1–C6 sau cuvintele-cheie ale fiecărei cauze, găsite în text. În mesajele lungi, numirea include și verificările raportate, deci măsura e grosieră acolo.
+- *Cauzele menționate:* etichetele C1–C6 sau cuvintele-cheie ale fiecărei cauze, găsite în text. O cauză menționată nu e neapărat afirmată: în mesajele lungi apar și verificările raportate sau cauzele excluse, deci măsura e grosieră. Ce cauză afirmă mesajul se citește doar în fișele oarbe.
 - *Încadrarea:*
   - categoriile: *corectă* (numește doar cauza reală), *greșită* (doar alte cauze), *mixtă*, *fără*;
   - pe ipoteza dintr-o propoziție (Ap, Ap9, ApS) e cea mai curată;
-  - pe mesajele A e doar orientativă.
+  - pe mesajele A e doar orientativă (cuvinte-cheie, nu ipoteza afirmată).
 - *Lungimea* (caractere), *trunchierea* (limita de tokeni atinsă) și *formatul* selecției.
 
 ### 3.5 Componentele care nu sunt obiectul testului
 
 - **Parserul JSON și cititorul cererilor din D** fac parte din instrument. Un răspuns pe care parserul nu-l poate citi e numărat ca model fără format. Pilotul verifică de mână toate răspunsurile fără format, ca să deosebească greșeala modelului de cea a parserului.
-- **Markerii dovezii și cuvintele-cheie** sunt expresii regulate. Acordul lor cu citirea de mână se măsoară în pilot (secțiunea 7.2). Dezacordurile pe marker se corectează o singură dată, în corectura de după pilot, fără a schimba definiția măsurii.
+- **Markerii dovezii și cuvintele-cheie** sunt expresii regulate. Acordul lor cu citirea oarbă se măsoară în pilot (secțiunea 7.2). Dezacordurile pe marker se corectează o singură dată, în corectura de după pilot, fără a schimba definiția măsurii.
 - **Harness-ul din D** (numărarea pașilor, refuzul celor inexistenți, mesajul final) are teste automate.
 
 ### 3.6 Reperele strategiilor naive (L27)
 
-Calculate de `scripts/repere_naive.py` pe cele 72 de cazuri, înainte de audit (`rezultate/repere_naive.md`). Fiecare reper e un „consilier” mecanic care aplică regula runbook-ului pe ce primește: o ieșire anormală identifică direct cauza; altfel alege uniform printre cauzele neexcluse.
+Calculate de `scripts/repere_naive.py` pe cele 72 de cazuri (`rezultate/repere_naive.md`). Fiecare reper e un „consilier” mecanic care citește doar textul vizibil (același verificator independent din 3.1) și aplică regula runbook-ului pe ce primește. Reperele au două variante, pentru că instrucțiunea consilierului permite abținerea (`UNKNOWN`), care se punctează ca greșeală: *cu ghicire* (alege uniform printre cauzele rămase compatibile) și *cu abținere* (răspunde doar când a rămas o singură cauză). Un consilier real se află între ele.
 
-| Strategia | Corecte (așteptare exactă) |
-|---|---|
-| Z: ghicire uniformă printre cele 6 cauze | 16,7% |
-| mereu aceeași etichetă, cea mai frecventă | 22,2% |
-| B: ultimii 3 pași | 46,2% (scurtă 100%, medie 20,1%, lungă 18,5%) |
-| Ap: 3 pași aleși la întâmplare | 36,5% |
-| D: cere pașii 11, 12 și 13 | 46,6% |
-| D: cere 3 dintre cele 4 verificări din runbook, la întâmplare | 83,3% |
-| C: transcrierea completă | 100% |
-| E: doar dovada critică | 100% |
+| Strategia | Corecte, cu ghicire | Corecte, cu abținere | Include dovada critică |
+|---|---|---|---|
+| Z: nimic | 16,7% | 0% | 0% |
+| B: ultimii 3 pași | 46,2% (scurtă 100%, medie 20,1%, lungă 18,5%) | 33,3% | 33,3% |
+| Ap: 3 / 2 / 1 pași aleși la întâmplare | 36,5% / 29,9% / 23,3% | 21,4% / 14,3% / 7,1% | 21,4% / 14,3% / 7,1% |
+| D: cere pașii 11, 12 și 13 | 46,6% | 33,3% | 33,3% |
+| D: cere 3 dintre verificările recunoscute în index, la întâmplare | 83,3% | 75,0% | 75,0% |
+| C: transcrierea completă | 100% | 100% | 100% |
+| E: doar dovada critică | 100% | 100% | 100% |
+
+Eticheta cea mai frecventă, aleasă retrospectiv, dă 16,7% (etichetele sunt echilibrate).
 
 Ce înseamnă pentru măsură:
 
-- **C și E sunt plafonul logic.** Un consilier care aplică runbook-ul reușește mereu acolo, deci orice pierdere în C sau E ține de consilier, nu de material.
-- **B este un reper pur de distanță.**
-- **D poate ajunge la ~83% doar citind indexul** (comenzile din runbook se recunosc). Un D ridicat arată că indexul ajunge, nu că consilierul „înțelege” cazul.
-- **A, Ap și ApS trebuie comparate cu 36,5%:** atât aduce o selecție la întâmplare.
+- **C și E sunt plafonul logic al materialului.** Un consilier care aplică runbook-ul reușește mereu acolo, deci o pierdere în C sau E ține de consilier, nu de material. Nu sunt un plafon garantat pentru un model.
+- **B este un reper de distanță.**
+- **D poate ajunge la 75–83% doar citind indexul** (comenzile verificărilor se recunosc). Un D ridicat arată că indexul ajunge, nu că consilierul „înțelege” cazul.
+- **A, Ap și ApS se compară cu selecția la întâmplare** (21–37% pentru 3 pași, după regula de răspuns). Ap cu mai puțini pași are reperul lui (1 sau 2 pași).
 
 ---
 
@@ -293,7 +294,7 @@ Rularea are trei etape, în ordine fixă:
 2. **Curatorul Sonnet.**
 3. **Consilierul**, cu toate condițiile, pentru Sonnet și Opus.
 
-Etapa consilierului pornește doar când executorii și curatorul sunt încheiați. Planul ei se construiește atunci din jurnalul executorilor și se salvează: AD și AK există doar pentru mesajele A fără dovadă. Planul se verifică la fiecare reluare.
+Curatorul pornește doar după ce ambii executori locali sunt încheiați, iar consilierul doar după executori și curator. Planul consilierului se construiește atunci din jurnalul executorilor și se salvează: AD și AK există doar pentru mesajele A fără markerul literal al dovezii (3.4). Lipsa markerului nu dovedește că sensul dovezii lipsește; AD și AK arată ce se schimbă când dovada e atașată, nu demonstrează un mecanism de mediere. Planul se regenerează și se compară la fiecare reluare și înainte de analiză (inclusiv când jurnalul consilierului e gol).
 
 **Ordinea apelurilor:**
 
@@ -312,7 +313,7 @@ O sesiune poate fi oprită oricând; la pornirea următoare continuă de unde a 
 - raționament la executor;
 - oprire neașteptată la API.
 
-**Cum se tratează:** fiecare se reia o dată, la finalul etapei, cu același seed; dacă rămâne invalidă, se exclude și se raportează. Peste 5% de rulări invalide definitiv într-o etapă → rezultatul e declarat „afectat de infrastructură”.
+**Cum se tratează:** fiecare se reia o dată, la finalul etapei, cu același seed; dacă rămâne invalidă, se exclude și se raportează. Peste 5% de rulări invalide definitiv într-o etapă (executorii locali, curatorul, consilierul; detaliul pe model se raportează separat) → rezultatul e declarat „afectat de infrastructură”. Fiecare încercare HTTP (inclusiv erorile tranzitorii urmate de succes) se jurnalizează cu etapa, modelul, ruta și corpul disponibil, cu cheia redactată.
 
 Greșelile modelelor (răspuns greșit, abținere, fără format, refuz, tăiere) nu sunt rulări invalide.
 
@@ -322,46 +323,49 @@ Rularea se încheie la volumul planificat. Nu se adaugă rulări după vederea r
 
 ### 4.8 Bugetul
 
-- **Timpul local:** estimat din pilot (durata medie pe apel × 864 de apeluri pe executor). Prompturile au ~1.300–1.600 de tokeni, mai scurte decât în `cuprinsul-memoriei`. Rularea locală se face pe etape, câte un executor pe sesiune.
-- **Costul API se proiectează după pilot**, pe cea mai scumpă rulare observată pe fiecare (consilier, condiție), × 1,5 (L42). Plafonul se fixează peste această proiecție, dar nu peste 60 USD pentru rularea principală (L47).
-  - *Estimarea dinainte:* ~35 USD fără marjă.
-  - *Plafoane provizorii:* 12 USD la pilot, 6 USD la mini-pilot.
-  - *La rularea principală:* codul refuză pornirea dacă proiecția depășește plafonul și se oprește automat înaintea oricărei rulări care, la costul ei maxim × 1,5, l-ar depăși.
+- **Timpul local:** estimat din pilot (durata medie pe apel × 432 de apeluri pe executor, adică 72 × 3 × 2; 864 în total). Prompturile au ~1.300–1.600 de tokeni, mai scurte decât în `cuprinsul-memoriei`. Rularea locală se face pe etape, câte un executor pe sesiune.
+- **Costul API se proiectează după pilot**, pe planul final (L42): cea mai scumpă rulare observată pe fiecare (consilier, condiție) și pe curator, × 1,5; AD și AK la eligibilitatea maximă (toate mesajele A); Opus cu 3, 1 și 0 repetări. Celulele fără observație se semnalează și primesc maximul observat al consilierului.
+  - *Plafoanele:* 15 USD la pilot, 8 USD la mini-pilot, 60 USD la rularea principală. Excepție de la L47, decisă de autor la trierea auditului (12): cei 60 USD sunt plafonul rularii principale, iar pilotul și mini-pilotul au plafoanele lor, separate.
+  - *Estimarea dinainte:* ~35 USD fără marjă, pentru rularea principală.
+  - *Înainte de fiecare transmisie* (fiecare tură D, fiecare reîncercare), codul rezervă costul maxim al cererii respective (intrarea estimată acoperitor și toată limita de ieșire) și refuză transmisia dacă ar depăși plafonul. Un răspuns fără contoarele de tokeni sau o conexiune pierdută lasă rezerva în sold (cost incert).
+  - *La înghețare:* `ingheata.py` verifică că proiecția totală a rularii principale, cu repetările Opus declarate, nu depășește plafonul. La pornirea rularii principale, codul refuză dacă proiecția depășește plafonul.
   - *Regula de rezervă, fixată dinainte:* dacă proiecția după pilot depășește plafonul, consilierul Opus trece la o singură repetare. Dacă nici așa nu ajunge, Opus iese din rularea principală. Condițiile confirmatorii nu se reduc.
+  - *Costul raportat* se calculează din registrul apelurilor (`data/apeluri_api.jsonl`): costul cunoscut, rezerva incertă și totalul, inclusiv apelurile rulărilor invalide.
 - **Termenul (L46):** rularea principală până pe 23 decembrie 2026.
 
 ---
 
 ## 5. Volumul și verdictele accesibile
 
-`scripts/simulare_volum.py` (rezultatul în `rezultate/simulare_volum.md`) aplică exact analiza din secțiunea 6 pe date simulate.
+`scripts/simulare_volum.py` (rezultatul în `rezultate/simulare_volum.md`) aplică pe date simulate aceeași funcție de bootstrap și aceleași reguli de verdict ca analiza (secțiunea 6), cu 1.000 de replici pe set (analiza reală: 10.000).
 
 **Presupunerile simulării:**
 
-- fiecare caz are o probabilitate proprie de diagnostic corect, logit-normală în jurul mediei scenariului (abaterea standard 1,0 pe scara logit), corelată între condiții (0,5);
-- 3 repetări binomiale pe caz;
-- 400 de seturi pe scenariu.
+- fiecare caz are o probabilitate proprie de diagnostic corect, logit-normală (abaterea standard 1,0 pe scara logit), corelată între condiții (0,5); centrul se calibrează astfel încât media marginală să fie exact cea din scenariu;
+- 3 repetări binomiale pe caz; 72 de cazuri, 6 straturi;
+- 200 de seturi pe celulă; grila: a doua condiție (C) la 95% și la 70%, diferența reală de la −20 la +20 pp, din 5 în 5;
+- sensibilitatea: abaterea standard 0,5 și 1,5; corelația 0,2 și 0,8.
 
-**Rezultatele, la 72 de cazuri:**
+**Rezultatele principale (C la 95%; procent din seturi):**
 
-| Scenariul | Lățimea mediană a IC | Verdicte (din 400) |
-|---|---|---|
-| A − C plauzibil (A: 90/60/55% pe distanțe; C: 95%) | 14,4 pp | A mai slab: 400 |
-| A − C mic (−8 pp) | 12,0 pp | A mai slab: 172; neconcludent: 212; echivalente: 16 |
-| A − C nul (95% ambele) | 9,3 pp | echivalente: 373; neconcludent: 27 |
-| D − C aproape egale (−2 pp) | 10,2 pp | echivalente: 307; neconcludent: 91; C mai bun: 2 |
-| Ap − A, +10 pp | 16,2 pp | Ap mai bun: 121; neconcludent: 253; echivalente: 26 |
-| Ap − A nul | 17,1 pp | echivalente: 95; neconcludent: 292; alte verdicte: 13 |
+| Diferența reală X − C | Lățimea mediană a IC | X mai slab | Neconcludent | Practic echivalente |
+|---|---|---|---|---|
+| −20 pp | 13,0 pp | 100% | 0% | 0% |
+| −15 pp | 12,5 pp | 92% | 8% | 0% |
+| −10 pp | 11,1 pp | 59% | 36% | 5% |
+| −5 pp | 9,7 pp | 2% | 40% | 58% |
+| 0 | 7,9 pp | 0% | 2% | 98% |
 
-**De ce 72 de cazuri (L26).**
+Cu C la 70%, intervalele sunt mai largi (15–18 pp): la diferență zero, „practic echivalente” apare doar în 23% din seturi, iar la ±10 pp verdictul e cam jumătate clar, jumătate neconcludent. Sensibilitatea (SD 0,5–1,5; ρ 0,2–0,8) schimbă proporțiile cu până la ~12 pp la −10 pp (de exemplu, „X mai slab” 47–59%).
 
-- La 48 de cazuri, verdictul „practic echivalente” pentru D − C, dacă D e aproape egal cu C, ar fi ieșit în 263 din 400 de seturi, față de 307 la 72.
-- Mărirea la 72 e ieftină: ~+50% timp local și cost API, tot sub plafon.
-- 72 dă și echilibru exact cauză × distanță.
+**Ce înseamnă.**
 
-**Limita declarată pentru Ap − A.** Comparația rămâne de cele mai multe ori neconcludentă chiar la un efect real de +10 pp, și la 96 de cazuri. Un verdict clar ar cere câteva sute de cazuri, adică un volum care nu mai e ieftin pe laptop. Ap − A rămâne secundară, cu această limită spusă dinainte.
+- Pentru A − C, cu C aproape de plafon, 72 de cazuri dau un verdict clar dacă diferența reală e de cel puțin ~15 pp sau aproape de zero; la diferențe de 5–10 pp, „neconcludent” e un rezultat probabil, nu un eșec.
+- Dacă C iese mult sub plafon (în jur de 70%), „practic echivalente” devine greu de obținut chiar la diferență nulă.
+- **Ap − A** (ambele departe de plafon) rămâne de obicei neconcludentă la efecte de ordinul a 10 pp; un verdict clar ar cere câteva sute de cazuri. Rămâne secundară, cu această limită spusă dinainte.
+- 72 de cazuri e un compromis ieftin pe laptop (L26), nu o garanție a verdictului.
 
-**Refacerea simulării (L36).** Dacă după pilot se schimbă numărul de cazuri, de repetări sau de condiții, simularea se reface înainte de înghețare, cu ieșirea salvată în `rezultate/`. Înghețarea verifică că simularea corespunde planului final.
+**Refacerea simulării (L36).** Dacă după pilot se schimbă numărul de cazuri, de repetări sau de condiții, simularea se reface înainte de înghețare. Înghețarea verifică că `rezultate/simulare_volum.json` corespunde planului final complet (cazuri, repetări, prag, replici, grilă, sensibilitate, seed).
 
 ---
 
@@ -373,10 +377,12 @@ Scriptul `scripts/analiza.py`, scris acum, se îngheață și se execută o sing
 
 - scorul pe caz și condiție;
 - diferențele perechi pe caz;
-- bootstrapul stratificat pe familie × distanță (10.000 de replici, seed fix);
+- bootstrapul stratificat pe familie × distanță (10.000 de replici, seed fix; numărul executat se salvează în rezultat);
 - intervalul percentil 95%.
 
-Toate cifrele raportului se iau din `rezultate/principal/tabele_raport.md`, generat de același script (L30, L48).
+Calculul folosește aritmetică exactă (fracții), inclusiv la comparațiile cu pragul, ca o diferență de exact +10 pp să nu devină 9,999… Un interval de lățime zero (toate valorile egale, de exemplu la plafon) e semnalat ca degenerat: nu descrie incertitudinea.
+
+Toate cifrele raportului se iau din `rezultate/principal/tabele_raport.md`, generat de același script (L30, L48), împreună cu scorurile pe caz (`scoruri_pe_caz.csv`, anexa B). Analiza oficială se execută o singură dată; pentru verificare, `python scripts/analiza.py --reproducere DOSAR_NOU` refă tabelele într-un dosar nou și le compară (SHA-256) cu rezultatul oficial.
 
 ### 6.2 Regulile de verdict, în ordinea aplicării
 
@@ -388,7 +394,7 @@ Regulile se aplică diferenței X − Y, cu limite stricte și pe valori nerotun
 4. **Y mai bun:** intervalul strict sub 0 și estimarea ≤ −10 pp.
 5. **Neconcludent:** orice altceva.
 
-Regulile sunt simetrice. Regula de superioritate nu demonstrează un efect real peste 10 pp, ci o diferență sigur nenulă, cu estimarea la prag.
+Regulile sunt simetrice. Regula de superioritate nu demonstrează un efect real peste 10 pp, ci o diferență sigur nenulă, cu estimarea la prag: „diferență nenulă” și „relevanță practică” sunt două afirmații distincte, iar raportul le formulează separat.
 
 **Dovada care ar produce verdictul opus** pentru comparația principală:
 
@@ -400,6 +406,7 @@ Regulile sunt simetrice. Regula de superioritate nu demonstrează un efect real 
 - **Rulările invalide definitiv** se exclud (secțiunea 4.6).
 - **Condițiile neaplicabile** se exclud: de exemplu, o condiție A a cărei rulare a executorului e invalidă definitiv. Planul consilierului le listează cu motivul.
 - **Niciun caz nu se exclude din analiza confirmatorie.** Cazurile pe care consilierul le ghicește fără dovezi (Z) rămân. Z e raportat ca reper.
+- **Datele lipsă.** Pentru fiecare comparație confirmatorie se raportează perechile planificate, cele analizate și cele pierdute. Dacă se pierd peste 5% dintre perechi, se raportează și sensibilitatea: rezultatul cu rulările lipsă puse în cel mai favorabil și în cel mai nefavorabil mod pentru prima condiție. Verdictul rămâne cel din analiza principală; sensibilitatea arată cât de fragil e.
 
 Alte excluderi nu se pot adăuga după vederea datelor.
 
@@ -413,7 +420,7 @@ Orice analiză nescrisă în `scripts/analiza.py` e exploratorie și se marcheaz
 
 ### 7.1 Pilotul
 
-- **Volumul:** 8 cazuri separate de cele principale (`data/cazuri_pilot.json`, alt seed), 3 repetări, toate etapele și condițiile, ambii executori și ambii consilieri.
+- **Volumul:** 12 cazuri separate de cele principale (`data/cazuri_pilot.json`, alt seed), câte unul pentru fiecare cauză din cele două familii, cu distanțele și etichetele echilibrate; 3 repetări, toate etapele și condițiile, ambii executori și ambii consilieri.
 - **Ce raportează** (`scripts/raport_pilot.py`, L11):
   - tipurile de eșec, nu doar scorul;
   - rulările invalide, pe etapă;
@@ -421,33 +428,33 @@ Orice analiză nescrisă în `scripts/analiza.py` e exploratorie și se marcheaz
   - cel mai lung răspuns și limita recomandată;
   - tokenii promptului pe model (L39);
   - durata pe apel;
-  - costul maxim pe rulare și proiecția pentru rularea principală (L42);
-  - criteriile de plafon (7.3).
+  - costul maxim pe rulare și proiecția pentru rularea principală (4.8);
+  - semnalele porților (7.3), cu numărătorii și numitorii.
 - **Datele pilotului nu intră în analiză.**
 
-### 7.2 Verificarea de mână (L14, L35, L38)
+### 7.2 Citirea oarbă și arbitrajul (L14, L35, L38)
 
-`raport_pilot.py` scrie `rezultate/pilot/fisa_verificare.csv` (separator „;”, se deschide în Excel). Fișa conține:
+Decizia autorului la trierea auditului: citirea o face ChatGPT, orb, iar Claude arbitrează.
 
-- fiecare mesaj și fiecare selecție a executorilor, cu textul trimis modelului, pasul cu dovada critică și verdictul oracolului (dovada conținută, cauzele numite, încadrarea);
-- toate răspunsurile consilierului fără format, abținerile și răspunsurile tăiate;
-- un eșantion stratificat de 40 de răspunsuri ale consilierului, pe condiții și categorii.
+1. `raport_pilot.py` scrie `rezultate/pilot/fisa_oarba.csv` (separator „;”) și promptul pentru ChatGPT. Fișa conține, pentru fiecare rând, contextul exact (textul trimis modelului, pasul cu dovada critică și, la consilier, toate turele D cu răspunsurile harness-ului), răspunsul modelului și întrebarea rândului, **fără verdictul oracolului**. Verdictele oracolului stau separat, în `fisa_oracol.json`.
+2. Rândurile: toate mesajele și selecțiile executorilor și ale curatorului; toate răspunsurile consilierului fără format, abținerile și răspunsurile tăiate; un eșantion stratificat de 40 de alte răspunsuri ale consilierului (consilier × condiție × categorie).
+3. ChatGPT completează: la mesaje, dovada transmisă (fidelă / parțială / absentă / denaturată) și diagnosticul afirmat; la selecții, diagnosticul afirmat de ipoteză; la consilier, cauza din răspuns și compatibilitatea sfatului cu ea.
+4. `raport_pilot.py --compara` calculează acordul oracol–citire pe tipuri (matricea completă) și scrie `fisa_arbitraj.csv`: toate dezacordurile și 20 de acorduri alese la întâmplare (seed fix). Claude decide la fiecare rând (oracol / cititor / niciunul), cu motivul.
+5. Înghețarea refuză o fișă incompletă, o fișă al cărei conținut nu mai corespunde jurnalelor (amprenta fiecărui rând) sau un arbitraj incomplet (L35). Dezacordurile pe marker se corectează o singură dată, în corectura de după pilot (7.4).
 
-Coloana „acord” se completează cu „da” sau „nu”; la „nu”, observația e obligatorie. Înghețarea refuză o fișă incompletă (L35). Dezacordurile se raportează ca acord oracol–citire pe tipuri de verdict.
+Limita, declarată: cititorul și arbitrul sunt modele, nu oameni; arbitrul (Claude) e din aceeași familie cu consilierul Sonnet (11).
 
-### 7.3 Criteriul de plafon, fixat dinainte
+### 7.3 Porțile pilotului, fixate dinainte
 
-Experimentul nu mai are ce măsura dacă în pilot:
+**Semnale de validitate** (verifică materialul și consilierul, nu rezultatul comparației):
 
-- E (dovada singură) are sub 85% diagnostice corecte, adică dovada nu ajunge sau consilierul nu aplică runbook-ul;
+- E (dovada singură) are sub 85% diagnostice corecte: dovada nu ajunge sau consilierul nu aplică runbook-ul;
 - C are sub 80%;
-- Z are cel puțin 50%, adică materialul trădează cauza fără dovezi;
-- A și C au amândouă cel puțin 95%: plafon, nu rămâne diferență de măsurat.
+- Z are cel puțin 50%: materialul trădează cauza fără dovezi.
 
-Atunci autorul decide între două variante:
+La un semnal de validitate, autorul decide între reformulare (corectura unică aplicată materialului, urmată obligatoriu de mini-pilot, care trebuie să treacă aceleași porți) și oprirea experimentului.
 
-- reformularea, cu corectura unică aplicată materialului (de exemplu, dovada făcută mai puțin evidentă), urmată de mini-pilot;
-- oprirea experimentului.
+**Avertisment descriptiv:** A și C au amândouă cel puțin 95%. Nu justifică schimbarea materialului: o diferență mică sau nulă e un rezultat valid al întrebării, iar schimbarea materialului pentru a „face loc” diferenței ar selecta rezultatul. Se consemnează și se discută în raport.
 
 Nu se caută material nou până trece pragul (L02).
 
@@ -465,9 +472,9 @@ Nu poate atinge condițiile, comparațiile, măsura principală sau regulile de 
 
 ### 7.5 Mini-pilotul (L11)
 
-Dacă corectura atinge un text văzut de modele sau materialul, urmează un mini-pilot: cazurile pilot, o repetare, toate etapele.
+Mini-pilotul e **obligatoriu** dacă corectura atinge un text văzut de modele sau materialul (înghețarea compară amprentele fișierelor din sesiunile pilotului cu cele curente) sau dacă pilotul a dat un semnal de validitate. Volumul: aceleași 12 cazuri pilot, 3 repetări, toate etapele. Semnalele de validitate trebuie să nu mai apară în mini-pilot.
 
-**Pragul de „schimbare mare”, fixat dinainte:** o diferență de cel puțin 20 pp față de pilot, în proporția corectă a vreunei condiții sau în proporția mesajelor A cu dovada critică.
+**Pragul de „schimbare mare”, fixat dinainte:** o diferență de cel puțin 20 pp față de pilot, în proporția corectă a vreunei condiții sau în proporția mesajelor A cu dovada critică. `raport_pilot.py --faza minipilot` o calculează automat. Pe 12 cazuri, o diferență de 20 pp poate veni și din variația de eșantionare; e un avertisment de citit, nu o dovadă.
 
 La schimbare mare, autorul decide, cu motivarea consemnată în secțiunea 12, dacă:
 
@@ -483,16 +490,17 @@ Nu urmează o a doua corectură.
 **Ce verifică `scripts/ingheata.py` înainte de înghețare:**
 
 - **repetiția generală e trecută pe commitul care se îngheață** (`rezultate/repetitie.json`, cu amprenta codului; L48). Fără ea, înghețarea refuză;
-- pilotul (și mini-pilotul, dacă a rulat) sunt încheiate;
-- fișa de verificare e completă;
-- limitele de tokeni și plafoanele sunt marcate finale și respectă regulile din 4.4 și 4.8;
-- simularea volumului corespunde planului final.
+- pilotul e încheiat; mini-pilotul e încheiat dacă a rulat și există dacă e obligatoriu (7.5), fără semnale de validitate;
+- fișa oarbă și arbitrajul sunt complete și corespund jurnalelor (7.2);
+- limitele de tokeni și plafoanele sunt marcate finale și respectă regulile din 4.4 și 4.8, inclusiv costul maxim declarat al curatorului și proiecția totală a rularii principale;
+- simularea volumului corespunde planului final complet (5);
+- cazurile și planurile corespund generatoarelor.
 
 **Ce face apoi:**
 
 1. trece antetul protocolului la starea „înghețat” (L24);
 2. scrie manifestul SHA-256 (`scripts/SHA256SUMS`) al protocolului, codului, cazurilor și planurilor;
-3. urmează commitul și tagul Git `v1.0-inghetat`, pus **înainte de prima rulare principală**. Cine execută pașii nu contează, dacă autorul i-a aprobat.
+3. urmează commitul și tagul Git `v1.0-inghetat`, pus **înainte de prima rulare principală**. Cine execută pașii nu contează, dacă autorul i-a aprobat. Rularea principală refuză pornirea dacă HEAD nu poartă tagul sau dacă modulele importate nu sunt chiar cele din folderul verificat.
 
 **Eroare descoperită după înghețare:**
 
@@ -503,11 +511,11 @@ Nu urmează o a doua corectură.
 
 ## 9. După rulare
 
-- **Validarea umană.** Autorul citește un eșantion stratificat de 60 de rulări principale:
-  - 24 de mesaje și selecții ale executorilor, pe distanțe și pe verdictul oracolului;
+- **Validarea oracolului.** Un eșantion stratificat de 60 de rulări principale, citit orb, ca la pilot (7.2): ChatGPT citește, Claude arbitrează dezacordurile și 20 de acorduri:
+  - 24 de mesaje și selecții ale executorilor, stratificate pe executor, tip, distanță și verdictul markerului;
   - 36 de răspunsuri ale consilierului, pe condiții și categorii.
 
-  Fișa are același format ca la pilot și se generează cu `python scripts/raport_pilot.py --validare`. Acordul oracol–citire se consemnează în raport.
+  Fișa se generează cu `python scripts/raport_pilot.py --validare`, iar acordul cu `--validare --compara`. Acordul oracol–citire se consemnează în raport.
 - **Abaterile** se raportează într-un tabel: abaterea, motivul, momentul, efectul. Abatere înseamnă o schimbare față de *ce* sau *când* prevedea protocolul. Pașii tehnici executați de altcineva, cu aprobarea autorului, nu sunt abateri.
 - **Raportul** urmează `standarde/raport_model.md`, pornind de la scheletul scris la repetiția generală (`raport/schelet_raport.md`).
   - Cifrele se iau doar din `rezultate/principal/tabele_raport.md`.
@@ -534,6 +542,11 @@ Nu e planificată. O replicare pe altă familie de executori mici (de exemplu, G
 - **Cazurile sunt în engleză;** rezultatul nu spune nimic despre agenții care lucrează în română.
 - **Indexul din D arată comenzile,** iar comenzile din runbook se recunosc. D măsoară canalul „index + cereri”, nu interactivitatea în sine. O variantă fără index (D-orb, sugerată în auditul din octombrie) nu e testată.
 - **Ap − A** rămâne de obicei neconcludentă la efecte de ordinul a 10 pp (secțiunea 5).
+- **Diagnosticul nu e sfatul.** Măsura principală e cauza numită; un sfat poate fi greșit sau periculos chiar cu cauza corectă. Compatibilitatea sfatului se citește doar descriptiv, în fișe.
+- **Comparațiile principale sunt între politici întregi** (cine scrie, ce conține, ce formă are), nu ablații ale unui singur mecanism. Rezultatul spune ce canal funcționează mai bine, nu de ce.
+- **Markerul literal** nu măsoară transmiterea sensului: un mesaj poate parafraza corect dovada fără valoarea ei. Acordul cu citirea oarbă se raportează; AD și AK se aplică doar mesajelor fără marker.
+- **Citirea și arbitrajul fișelor le fac modele** (ChatGPT, respectiv Claude), nu oameni. Arbitrul e din aceeași familie cu consilierul Sonnet, deci poate împărți aceleași tendințe de interpretare.
+- **Reperele naive** au o regulă de răspuns diferită de cea a consilierului; de aceea se dau cu ghicire și cu abținere (3.6).
 
 ---
 
@@ -548,9 +561,12 @@ Nu e planificată. O replicare pe altă familie de executori mici (de exemplu, G
   - consilierul Opus 5.5 (A și C).
 - 9 dec. 2026: actualizarea runtime-ului CPU llama.cpp la 2.86.1 înainte de pilot; mediul rămâne fix până la final.
 - 9 dec. 2026: numele repo-ului, `ce-trimite-modelul-mic`.
-- *De confirmat la trierea auditului:*
-  - volumul de 72 de cazuri (secțiunea 5);
-  - verificarea de mână a pilotului, făcută de autor (sau delegată unui model din altă familie, cu decizia consemnată aici).
+- 9 dec. 2026, la trierea auditului pe `d71fa96` (`raport/triere_audit_d71fa96.md`):
+  - plafonul de 60 USD se aplică doar rularii principale; pilotul (15 USD) și mini-pilotul (8 USD) au plafoane separate. Excepție de la L47, consemnată aici;
+  - pilotul are 12 cazuri, câte unul pe cauză;
+  - fișele se citesc orb de ChatGPT, iar Claude arbitrează toate dezacordurile și 20 de acorduri alese la întâmplare (7.2, 9), cu limita declarată în 11;
+  - toate celelalte corecturi ale auditorilor sunt acceptate și aplicate într-o singură rundă;
+  - volumul rămâne de 72 de cazuri (5).
 
 ---
 
@@ -576,8 +592,8 @@ Nu e planificată. O replicare pe altă familie de executori mici (de exemplu, G
 | L30, L48 — cifrele doar din tabelele generate; repetiția generală | 6.1, 8 |
 | L32 — runtime-ul citit, nu declarat | 4.1 |
 | L34 — UtilityGate | 1 |
-| L35, L38 — fișa de verificare completă, cu context, stratificată | 7.2, 9 |
+| L35, L38 — fișa de verificare completă, cu context, stratificată (citire oarbă + arbitraj) | 7.2, 9 |
 | L37 — aceeași rubrică în toate condițiile | 3.4 (oracolul e același în toate condițiile) |
 | L39 — șablonul de chat citit din GGUF | 4.1 |
-| L42, L47 — proiecția pe cel mai scump apel; plafon 60 USD | 4.8 |
+| L42, L47 — proiecția pe cel mai scump apel; plafon 60 USD (excepția din 12) | 4.8, 12 |
 | L46 — termenul de două săptămâni | 4.8 |

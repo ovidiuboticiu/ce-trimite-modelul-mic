@@ -28,7 +28,7 @@ BLOCURI = (("4B", "local"), ("9B", "local"), ("S", "api"))
 
 
 def repetari(faza: str) -> int:
-    return 1 if faza == "minipilot" else C.REPETARI
+    return C.REPETARI_MINIPILOT if faza == "minipilot" else C.REPETARI
 
 
 def seed_ocupat(seed: int, anterioare: list[list[int]]) -> bool:

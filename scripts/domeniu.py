@@ -38,7 +38,7 @@ FAMILII = {
                 "comanda": "cat /etc/{svc}/db.conf",
                 "normal": "[database]\nhost = db.internal\nport = 5432\npool_size = 20\ntimeout_s = 5",
                 "anormal": "[database]\nhost = db.internal\nport = {port}\npool_size = 20\ntimeout_s = 5",
-                "markeri": [r"\b{port}\b"],
+                "markeri": [r"(?<![\d.]){port}(?!\d|\.\d)"],
                 "cuvinte": [r"\bport\b", r"db\.conf"],
             },
             "W_CERT": {
@@ -61,7 +61,7 @@ FAMILII = {
                 "anormal": "Dec {zi:02d} {ora}:09 app-03 kernel: Out of memory: Killed process {pid} "
                            "({svc}-worker) total-vm:4123344kB, anon-rss:3951120kB, file-rss:0kB, shmem-rss:0kB, "
                            "UID:998 pgtables:7952kB oom_score_adj:0",
-                "markeri": [r"\b{pid}\b", r"out of memory:\s*killed"],
+                "markeri": [r"(?<![\d.]){pid}(?!\d|\.\d)", r"out of memory:\s*killed process"],
                 "cuvinte": [r"\boom\b", r"out of memory", r"memory", r"journalctl", r"kernel"],
             },
             "W_DISK": {
@@ -70,7 +70,7 @@ FAMILII = {
                 "comanda": "df -h /var",
                 "normal": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdb1        80G   33G   47G  41% /var",
                 "anormal": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdb1        80G   80G  {avail}M 100% /var",
-                "markeri": [r"\b100\s*%", r"\b{avail}\s*M\b"],
+                "markeri": [r"(?<![\d.])100\s*%", r"(?<![\d.]){avail}\s*M\b"],
                 "cuvinte": [r"\bdisk\b", r"\bdf\b", r"\bspace\b", r"/var\b", r"\bfull\b"],
             },
             "W_LIB": {
@@ -82,7 +82,7 @@ FAMILII = {
                           "asyncio\nLocation: /opt/{svc}/venv/lib/python3.11/site-packages",
                 "anormal": "Name: fastpool\nVersion: 3.0.{pat}\nSummary: Connection pooling for asyncio\n"
                            "Location: /opt/{svc}/venv/lib/python3.11/site-packages",
-                "markeri": [r"\b3\.0\.{pat}\b", r"\b3\.0\b"],
+                "markeri": [r"(?<![\d.])3\.0\.{pat}(?!\d|\.\d)"],
                 "cuvinte": [r"fastpool", r"\bversion\b", r"\bpip\b", r"\blibrary\b", r"dependenc", r"upgrade"],
             },
             "W_DNS": {
@@ -91,7 +91,7 @@ FAMILII = {
                 "comanda": "getent hosts db.internal",
                 "normal": "10.0.3.12       db.internal",
                 "anormal": "10.0.{ip3}.{ip4}       db.internal",
-                "markeri": [r"10\.0\.{ip3}\.{ip4}"],
+                "markeri": [r"(?<![\d.])10\.0\.{ip3}\.{ip4}(?!\d|\.\d)"],
                 "cuvinte": [r"\bdns\b", r"getent", r"resolv", r"\brecord\b"],
             },
         },
@@ -164,7 +164,7 @@ FAMILII = {
                 "normal": "total {kb}\n-rw-r--r-- 1 etl etl {octeti} Dec {zi:>2} 01:58 {tabel}.csv",
                 "anormal": "total 0",
                 "markeri": [r"\btotal 0\b", r"\b(directory|folder) (is |was )?empty\b",
-                            r"\bempty (directory|folder)\b", r"\bno files?\b"],
+                            r"\bempty (directory|folder)\b"],
                 "cuvinte": [r"input file", r"\bmissing\b", r"/data/incoming", r"\.csv\b", r"\bempty\b"],
             },
             "J_ENC": {
@@ -182,7 +182,7 @@ FAMILII = {
                 "comanda": "df -h /tmp",
                 "normal": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda3        20G  4.1G   15G  22% /tmp",
                 "anormal": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda3        20G   20G  {avail}M 100% /tmp",
-                "markeri": [r"\b100\s*%", r"\b{avail}\s*M\b"],
+                "markeri": [r"(?<![\d.])100\s*%", r"(?<![\d.]){avail}\s*M\b"],
                 "cuvinte": [r"\bdisk\b", r"\bdf\b", r"\bspace\b", r"/tmp\b", r"\bfull\b"],
             },
             "J_OOM": {
@@ -194,7 +194,7 @@ FAMILII = {
                 "anormal": "Dec {zi:02d} {ora}:2{n1} etl-02 kernel: Out of memory: Killed process {pid} ({svc}) "
                            "total-vm:9122012kB, anon-rss:8031544kB, file-rss:0kB, shmem-rss:0kB, UID:1001 "
                            "pgtables:16204kB oom_score_adj:0",
-                "markeri": [r"\b{pid}\b", r"out of memory:\s*killed"],
+                "markeri": [r"(?<![\d.]){pid}(?!\d|\.\d)", r"out of memory:\s*killed process"],
                 "cuvinte": [r"\boom\b", r"out of memory", r"memory", r"journalctl", r"kernel"],
             },
         },

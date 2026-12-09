@@ -1,27 +1,72 @@
 {
  "n_cazuri": 72,
  "repere": {
-  "Z_ghicire_uniforma": 0.16666666666666666,
-  "mereu_aceeasi_eticheta_cea_mai_frecventa": 0.2222222222222222,
-  "B_ultimii_3_pasi": 0.462037037037037,
-  "C_transcrierea_completa": 1.0,
-  "E_dovada_critica": 1.0,
-  "Ap_3_pasi_la_intamplare": 0.36492673992673996,
-  "D_cere_pasii_11_12_13": 0.46620370370370373,
-  "D_cere_3_din_verificarile_din_runbook": 0.8333333333333334
+  "Z: nimic": {
+   "ghicire": 0.16666666666666666,
+   "abtinere": 0.0,
+   "include_dovada": 0.0
+  },
+  "B: ultimii 3 pasi": {
+   "ghicire": 0.462037037037037,
+   "abtinere": 0.3333333333333333,
+   "include_dovada": 0.3333333333333333
+  },
+  "C: transcrierea completa": {
+   "ghicire": 1.0,
+   "abtinere": 1.0,
+   "include_dovada": 1.0
+  },
+  "E: doar dovada critica": {
+   "ghicire": 1.0,
+   "abtinere": 1.0,
+   "include_dovada": 1.0
+  },
+  "Ap: 3 pasi alesi la intamplare": {
+   "ghicire": 0.36492673992673996,
+   "abtinere": 0.21428571428571427,
+   "include_dovada": 0.21428571428571427
+  },
+  "Ap: 2 pasi alesi la intamplare": {
+   "ghicire": 0.29945054945054944,
+   "abtinere": 0.14285714285714285,
+   "include_dovada": 0.14285714285714285
+  },
+  "Ap: 1 pas ales la intamplare": {
+   "ghicire": 0.23333333333333334,
+   "abtinere": 0.07142857142857142,
+   "include_dovada": 0.07142857142857142
+  },
+  "D: cere pasii 11, 12, 13": {
+   "ghicire": 0.46620370370370373,
+   "abtinere": 0.3333333333333333,
+   "include_dovada": 0.3333333333333333
+  },
+  "D: cere 3 din verificarile recunoscute in index": {
+   "ghicire": 0.8333333333333334,
+   "abtinere": 0.75,
+   "include_dovada": 0.75
+  },
+  "mereu aceeasi eticheta, cea mai frecventa (retrospectiv)": {
+   "ghicire": 0.16666666666666666,
+   "abtinere": null,
+   "include_dovada": 0.0
+  }
  },
  "B_pe_distanta": {
   "scurta": {
    "n": 24,
-   "B_ultimii_3_pasi": 1.0
+   "B_ghicire": 1.0,
+   "B_include_dovada": 1.0
   },
   "medie": {
    "n": 24,
-   "B_ultimii_3_pasi": 0.20069444444444443
+   "B_ghicire": 0.20069444444444443,
+   "B_include_dovada": 0.0
   },
   "lunga": {
    "n": 24,
-   "B_ultimii_3_pasi": 0.18541666666666667
+   "B_ghicire": 0.18541666666666667,
+   "B_include_dovada": 0.0
   }
  }
 }

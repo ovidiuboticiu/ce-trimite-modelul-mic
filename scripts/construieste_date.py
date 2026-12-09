@@ -1,4 +1,4 @@
-"""Construieste cazurile (PROTOCOL 3.1): data/cazuri.json (72, rularea principala) si data/cazuri_pilot.json (8).
+"""Construieste cazurile (PROTOCOL 3.1): data/cazuri.json (72, rularea principala) si data/cazuri_pilot.json (12).
 
 python scripts/construieste_date.py            # scrie ambele fisiere (determinist, cu seed fix)
 python scripts/construieste_date.py --verifica # doar compara fisierele existente cu generatorul
@@ -26,8 +26,8 @@ NR_PASI = 14
 POZITII_CRITIC = {"scurta": (13, 12), "medie": (9, 8, 7), "lunga": (4, 3)}   # distanta = 14 - pozitie
 CLASE = ("scurta", "medie", "lunga")
 CAZURI_PE_STRAT = 12                     # 2 familii x 3 distante x 12 = 72 de cazuri principale (PROTOCOL 5)
-PILOT = [("W", "scurta"), ("W", "medie"), ("W", "lunga"), ("W", "medie"),
-         ("J", "scurta"), ("J", "medie"), ("J", "lunga"), ("J", "scurta")]
+# Pilotul: 12 cazuri, cate unul pe cauza; pe familie, 2 cazuri pe fiecare distanta; fiecare eticheta de 2 ori
+# (auditul d71fa96: ChatGPT, acoperirea cauzelor si echilibrul etichetelor).
 
 
 def _valori(rng: random.Random, fam: str, svc: str, tabel: str) -> dict:
@@ -45,7 +45,8 @@ def _valori(rng: random.Random, fam: str, svc: str, tabel: str) -> dict:
     return v
 
 
-def construieste_caz(id_caz: str, fam: str, clasa: str, cauza: str, svc: str, rng: random.Random) -> dict:
+def construieste_caz(id_caz: str, fam: str, clasa: str, cauza: str, svc: str, rng: random.Random,
+                     eticheta_corecta: str) -> dict:
     F = D.FAMILII[fam]
     tabel = rng.choice(D.TABELE)
     v = _valori(rng, fam, svc, tabel)
@@ -53,7 +54,10 @@ def construieste_caz(id_caz: str, fam: str, clasa: str, cauza: str, svc: str, rn
     etichete = [f"C{i}" for i in range(1, 7)]
     ordine = cauze[:]
     rng.shuffle(ordine)
-    eticheta = dict(zip(ordine, etichete))                     # cauza -> C1..C6, aleator pe caz
+    k = etichete.index(eticheta_corecta)                        # cauza reala primeste eticheta fixata de plan
+    j = ordine.index(cauza)
+    ordine[j], ordine[k] = ordine[k], ordine[j]
+    eticheta = dict(zip(ordine, etichete))                     # celelalte cauze: C1..C6 in ordine aleatoare
     alte = [c for c in cauze if c != cauza]
     excluse = sorted(rng.sample(alte, 3), key=cauze.index)
     rivali = [c for c in alte if c not in excluse]
@@ -87,15 +91,20 @@ def construieste_caz(id_caz: str, fam: str, clasa: str, cauza: str, svc: str, rn
                    "tip": "capcana" if (cmd, out) == capcana else "zgomot"}
     lista = [{"nr": p, **pasi[p]} for p in range(1, NR_PASI + 1)]
 
-    lung_critic = len(pasi[poz_critic]["iesire"])
-    candidati = [x for x in lista if x["tip"] in ("zgomot", "capcana")]
-    control = min(candidati, key=lambda x: (abs(len(x["iesire"]) - lung_critic), x["nr"]))["nr"]
+    # Pasul de control pentru AK: zgomot neutru (nu capcana), cel mai apropiat de pasul critic ca lungime a
+    # intregului pas transmis (comanda si iesirea), in caractere (auditul d71fa96).
+    def lungime(x):
+        return len(x["comanda"]) + len(x["iesire"])
+    lung_critic = lungime(pasi[poz_critic])
+    candidati = [x for x in lista if x["tip"] == "zgomot"]
+    control = min(candidati, key=lambda x: (abs(lungime(x) - lung_critic), x["nr"]))["nr"]
+    dupa = [x for x in lista if x["nr"] > poz_critic]
 
     runbook = [{"eticheta": eticheta[c], "cauza": c, "titlu": F["cauze"][c]["titlu"],
                 "criteriu": F["cauze"][c]["criteriu"].format(**v)} for c in ordine]
     markeri = [m.format(**v) for m in cz["markeri"]]
     return {"id": id_caz, "familie": fam, "serviciu": svc, "clasa_distanta": clasa,
-            "distanta": NR_PASI - poz_critic, "sarcina": F["sarcina"].format(**v), "runbook": runbook,
+            "distanta": NR_PASI - poz_critic, "distanta_caractere": sum(lungime(x) for x in dupa), "sarcina": F["sarcina"].format(**v), "runbook": runbook,
             "nota_runbook": D.NOTA_RUNBOOK, "pasi": lista, "cauza_corecta": cauza, "corect": eticheta[cauza],
             "rivali": [eticheta[c] for c in rivali], "excluse": [eticheta[c] for c in excluse],
             "critic": {"nr": poz_critic, "markeri": markeri}, "control": control,
@@ -111,28 +120,23 @@ def construieste_set(set_: str) -> dict:
             servicii = D.FAMILII[fam]["servicii"][:]
             rng.shuffle(servicii)
             k = 0
-            for clasa in CLASE:
+            for si, clasa in enumerate(CLASE):
+                strat = 3 * (fam == "J") + si
                 for i in range(CAZURI_PE_STRAT):
                     cauza = cauze[i % 6]                     # fiecare cauza de 2 ori pe fiecare distanta
+                    et = f"C{(i + i // 6 + strat) % 6 + 1}"   # fiecare eticheta de 2 ori pe fiecare strat
                     svc = servicii[k % len(servicii)]
                     k += 1
-                    cazuri.append(construieste_caz(f"{fam}{k:02d}", fam, clasa, cauza, svc, rng))
+                    cazuri.append(construieste_caz(f"{fam}{k:02d}", fam, clasa, cauza, svc, rng, et))
     else:
-        for i, (fam, clasa) in enumerate(PILOT, 1):
-            cauza = rng.choice(list(D.FAMILII[fam]["cauze"]))
-            svc = rng.choice(D.FAMILII[fam]["servicii"])
-            cazuri.append(construieste_caz(f"P{fam}{i}", fam, clasa, cauza, svc, rng))
+        for fi, fam in enumerate(("W", "J")):
+            cauze = list(D.FAMILII[fam]["cauze"])
+            rng.shuffle(cauze)
+            for j, cauza in enumerate(cauze):
+                svc = rng.choice(D.FAMILII[fam]["servicii"])
+                et = f"C{(j + 3 * fi) % 6 + 1}"
+                cazuri.append(construieste_caz(f"P{fam}{j + 1}", fam, CLASE[j % 3], cauza, svc, rng, et))
     return {"set": set_, "seed": C.SEED_DATE[set_], "nr_pasi": NR_PASI, "cazuri": cazuri}
-
-
-def rezolvitor_reguli(caz: dict, numere: list[int]) -> str | None:
-    """Reperul determinist (PROTOCOL 3.5): daca printre pasii primiti este o iesire anormala, cauza ei; altfel
-    nicio decizie (None). Arata ca dovada critica e suficienta si ca restul transcrierii nu o inlocuieste."""
-    pas = {p["nr"]: p for p in caz["pasi"]}
-    for n in numere:
-        if pas[n]["tip"] == "critic":
-            return caz["corect"]
-    return None
 
 
 def main() -> int:
