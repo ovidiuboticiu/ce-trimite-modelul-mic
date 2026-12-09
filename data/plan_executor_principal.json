@@ -1,0 +1,7375 @@
+{
+ "faza": "principal",
+ "set_cazuri": "principal",
+ "repetari": 3,
+ "blocuri": [
+  {
+   "bloc": 1,
+   "model": "4B",
+   "model_id": "qwen3.5-4b",
+   "tip": "local",
+   "rulari": [
+    {
+     "id": "J08-r1-selectie-4B",
+     "caz": "J08",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500043
+    },
+    {
+     "id": "J08-r1-mesaj-4B",
+     "caz": "J08",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500042
+    },
+    {
+     "id": "W16-r3-mesaj-4B",
+     "caz": "W16",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500310
+    },
+    {
+     "id": "W16-r3-selectie-4B",
+     "caz": "W16",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500311
+    },
+    {
+     "id": "J11-r1-mesaj-4B",
+     "caz": "J11",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500060
+    },
+    {
+     "id": "J11-r1-selectie-4B",
+     "caz": "J11",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500061
+    },
+    {
+     "id": "W08-r1-selectie-4B",
+     "caz": "W08",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500259
+    },
+    {
+     "id": "W08-r1-mesaj-4B",
+     "caz": "W08",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500258
+    },
+    {
+     "id": "J20-r1-selectie-4B",
+     "caz": "J20",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500115
+    },
+    {
+     "id": "J20-r1-mesaj-4B",
+     "caz": "J20",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500114
+    },
+    {
+     "id": "W26-r2-mesaj-4B",
+     "caz": "W26",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500368
+    },
+    {
+     "id": "W26-r2-selectie-4B",
+     "caz": "W26",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500369
+    },
+    {
+     "id": "J22-r2-selectie-4B",
+     "caz": "J22",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500129
+    },
+    {
+     "id": "J22-r2-mesaj-4B",
+     "caz": "J22",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500128
+    },
+    {
+     "id": "W07-r2-selectie-4B",
+     "caz": "W07",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500255
+    },
+    {
+     "id": "W07-r2-mesaj-4B",
+     "caz": "W07",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500254
+    },
+    {
+     "id": "W17-r3-selectie-4B",
+     "caz": "W17",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500317
+    },
+    {
+     "id": "W17-r3-mesaj-4B",
+     "caz": "W17",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500316
+    },
+    {
+     "id": "J10-r2-mesaj-4B",
+     "caz": "J10",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500056
+    },
+    {
+     "id": "J10-r2-selectie-4B",
+     "caz": "J10",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500057
+    },
+    {
+     "id": "J20-r2-selectie-4B",
+     "caz": "J20",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500117
+    },
+    {
+     "id": "J20-r2-mesaj-4B",
+     "caz": "J20",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500116
+    },
+    {
+     "id": "W10-r1-selectie-4B",
+     "caz": "W10",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500271
+    },
+    {
+     "id": "W10-r1-mesaj-4B",
+     "caz": "W10",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500270
+    },
+    {
+     "id": "W24-r3-mesaj-4B",
+     "caz": "W24",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500358
+    },
+    {
+     "id": "W24-r3-selectie-4B",
+     "caz": "W24",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500359
+    },
+    {
+     "id": "W32-r2-selectie-4B",
+     "caz": "W32",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500405
+    },
+    {
+     "id": "W32-r2-mesaj-4B",
+     "caz": "W32",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500404
+    },
+    {
+     "id": "W24-r2-mesaj-4B",
+     "caz": "W24",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500356
+    },
+    {
+     "id": "W24-r2-selectie-4B",
+     "caz": "W24",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500357
+    },
+    {
+     "id": "W25-r3-mesaj-4B",
+     "caz": "W25",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500364
+    },
+    {
+     "id": "W25-r3-selectie-4B",
+     "caz": "W25",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500365
+    },
+    {
+     "id": "J30-r1-mesaj-4B",
+     "caz": "J30",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500174
+    },
+    {
+     "id": "J30-r1-selectie-4B",
+     "caz": "J30",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500175
+    },
+    {
+     "id": "J12-r2-mesaj-4B",
+     "caz": "J12",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500068
+    },
+    {
+     "id": "J12-r2-selectie-4B",
+     "caz": "J12",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500069
+    },
+    {
+     "id": "W23-r1-mesaj-4B",
+     "caz": "W23",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500348
+    },
+    {
+     "id": "W23-r1-selectie-4B",
+     "caz": "W23",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500349
+    },
+    {
+     "id": "J13-r2-mesaj-4B",
+     "caz": "J13",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500074
+    },
+    {
+     "id": "J13-r2-selectie-4B",
+     "caz": "J13",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500075
+    },
+    {
+     "id": "J06-r3-selectie-4B",
+     "caz": "J06",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500035
+    },
+    {
+     "id": "J06-r3-mesaj-4B",
+     "caz": "J06",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500034
+    },
+    {
+     "id": "W18-r1-selectie-4B",
+     "caz": "W18",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500319
+    },
+    {
+     "id": "W18-r1-mesaj-4B",
+     "caz": "W18",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500318
+    },
+    {
+     "id": "J21-r1-selectie-4B",
+     "caz": "J21",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500121
+    },
+    {
+     "id": "J21-r1-mesaj-4B",
+     "caz": "J21",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500120
+    },
+    {
+     "id": "W05-r3-mesaj-4B",
+     "caz": "W05",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500244
+    },
+    {
+     "id": "W05-r3-selectie-4B",
+     "caz": "W05",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500245
+    },
+    {
+     "id": "W24-r1-selectie-4B",
+     "caz": "W24",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500355
+    },
+    {
+     "id": "W24-r1-mesaj-4B",
+     "caz": "W24",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500354
+    },
+    {
+     "id": "W29-r3-selectie-4B",
+     "caz": "W29",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500389
+    },
+    {
+     "id": "W29-r3-mesaj-4B",
+     "caz": "W29",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500388
+    },
+    {
+     "id": "J05-r3-mesaj-4B",
+     "caz": "J05",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500028
+    },
+    {
+     "id": "J05-r3-selectie-4B",
+     "caz": "J05",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500029
+    },
+    {
+     "id": "W36-r2-selectie-4B",
+     "caz": "W36",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500429
+    },
+    {
+     "id": "W36-r2-mesaj-4B",
+     "caz": "W36",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500428
+    },
+    {
+     "id": "W30-r1-selectie-4B",
+     "caz": "W30",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500391
+    },
+    {
+     "id": "W30-r1-mesaj-4B",
+     "caz": "W30",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500390
+    },
+    {
+     "id": "J07-r1-mesaj-4B",
+     "caz": "J07",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500036
+    },
+    {
+     "id": "J07-r1-selectie-4B",
+     "caz": "J07",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500037
+    },
+    {
+     "id": "J33-r2-selectie-4B",
+     "caz": "J33",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500195
+    },
+    {
+     "id": "J33-r2-mesaj-4B",
+     "caz": "J33",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500194
+    },
+    {
+     "id": "W21-r3-mesaj-4B",
+     "caz": "W21",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500340
+    },
+    {
+     "id": "W21-r3-selectie-4B",
+     "caz": "W21",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500341
+    },
+    {
+     "id": "J15-r2-mesaj-4B",
+     "caz": "J15",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500086
+    },
+    {
+     "id": "J15-r2-selectie-4B",
+     "caz": "J15",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500087
+    },
+    {
+     "id": "W01-r2-mesaj-4B",
+     "caz": "W01",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500218
+    },
+    {
+     "id": "W01-r2-selectie-4B",
+     "caz": "W01",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500219
+    },
+    {
+     "id": "J18-r2-selectie-4B",
+     "caz": "J18",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500105
+    },
+    {
+     "id": "J18-r2-mesaj-4B",
+     "caz": "J18",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500104
+    },
+    {
+     "id": "W25-r1-selectie-4B",
+     "caz": "W25",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500361
+    },
+    {
+     "id": "W25-r1-mesaj-4B",
+     "caz": "W25",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500360
+    },
+    {
+     "id": "J19-r1-selectie-4B",
+     "caz": "J19",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500109
+    },
+    {
+     "id": "J19-r1-mesaj-4B",
+     "caz": "J19",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500108
+    },
+    {
+     "id": "W36-r3-mesaj-4B",
+     "caz": "W36",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500430
+    },
+    {
+     "id": "W36-r3-selectie-4B",
+     "caz": "W36",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500431
+    },
+    {
+     "id": "J15-r1-mesaj-4B",
+     "caz": "J15",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500084
+    },
+    {
+     "id": "J15-r1-selectie-4B",
+     "caz": "J15",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500085
+    },
+    {
+     "id": "W11-r3-selectie-4B",
+     "caz": "W11",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500281
+    },
+    {
+     "id": "W11-r3-mesaj-4B",
+     "caz": "W11",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500280
+    },
+    {
+     "id": "W17-r2-selectie-4B",
+     "caz": "W17",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500315
+    },
+    {
+     "id": "W17-r2-mesaj-4B",
+     "caz": "W17",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500314
+    },
+    {
+     "id": "J12-r1-selectie-4B",
+     "caz": "J12",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500067
+    },
+    {
+     "id": "J12-r1-mesaj-4B",
+     "caz": "J12",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500066
+    },
+    {
+     "id": "W04-r3-mesaj-4B",
+     "caz": "W04",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500238
+    },
+    {
+     "id": "W04-r3-selectie-4B",
+     "caz": "W04",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500239
+    },
+    {
+     "id": "J12-r3-mesaj-4B",
+     "caz": "J12",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500070
+    },
+    {
+     "id": "J12-r3-selectie-4B",
+     "caz": "J12",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500071
+    },
+    {
+     "id": "J03-r3-mesaj-4B",
+     "caz": "J03",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500016
+    },
+    {
+     "id": "J03-r3-selectie-4B",
+     "caz": "J03",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500017
+    },
+    {
+     "id": "W35-r2-mesaj-4B",
+     "caz": "W35",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500422
+    },
+    {
+     "id": "W35-r2-selectie-4B",
+     "caz": "W35",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500423
+    },
+    {
+     "id": "W09-r3-selectie-4B",
+     "caz": "W09",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500269
+    },
+    {
+     "id": "W09-r3-mesaj-4B",
+     "caz": "W09",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500268
+    },
+    {
+     "id": "W35-r1-mesaj-4B",
+     "caz": "W35",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500420
+    },
+    {
+     "id": "W35-r1-selectie-4B",
+     "caz": "W35",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500421
+    },
+    {
+     "id": "W05-r2-mesaj-4B",
+     "caz": "W05",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500242
+    },
+    {
+     "id": "W05-r2-selectie-4B",
+     "caz": "W05",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500243
+    },
+    {
+     "id": "W33-r3-selectie-4B",
+     "caz": "W33",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500413
+    },
+    {
+     "id": "W33-r3-mesaj-4B",
+     "caz": "W33",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500412
+    },
+    {
+     "id": "J28-r2-mesaj-4B",
+     "caz": "J28",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500164
+    },
+    {
+     "id": "J28-r2-selectie-4B",
+     "caz": "J28",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500165
+    },
+    {
+     "id": "W20-r1-mesaj-4B",
+     "caz": "W20",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500330
+    },
+    {
+     "id": "W20-r1-selectie-4B",
+     "caz": "W20",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500331
+    },
+    {
+     "id": "W13-r1-selectie-4B",
+     "caz": "W13",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500289
+    },
+    {
+     "id": "W13-r1-mesaj-4B",
+     "caz": "W13",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500288
+    },
+    {
+     "id": "J17-r2-mesaj-4B",
+     "caz": "J17",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500098
+    },
+    {
+     "id": "J17-r2-selectie-4B",
+     "caz": "J17",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500099
+    },
+    {
+     "id": "J25-r2-selectie-4B",
+     "caz": "J25",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500147
+    },
+    {
+     "id": "J25-r2-mesaj-4B",
+     "caz": "J25",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500146
+    },
+    {
+     "id": "J02-r3-selectie-4B",
+     "caz": "J02",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500011
+    },
+    {
+     "id": "J02-r3-mesaj-4B",
+     "caz": "J02",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500010
+    },
+    {
+     "id": "W09-r1-mesaj-4B",
+     "caz": "W09",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500264
+    },
+    {
+     "id": "W09-r1-selectie-4B",
+     "caz": "W09",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500265
+    },
+    {
+     "id": "W28-r1-mesaj-4B",
+     "caz": "W28",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500378
+    },
+    {
+     "id": "W28-r1-selectie-4B",
+     "caz": "W28",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500379
+    },
+    {
+     "id": "W02-r1-mesaj-4B",
+     "caz": "W02",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500222
+    },
+    {
+     "id": "W02-r1-selectie-4B",
+     "caz": "W02",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500223
+    },
+    {
+     "id": "W33-r1-selectie-4B",
+     "caz": "W33",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500409
+    },
+    {
+     "id": "W33-r1-mesaj-4B",
+     "caz": "W33",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500408
+    },
+    {
+     "id": "W10-r3-mesaj-4B",
+     "caz": "W10",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500274
+    },
+    {
+     "id": "W10-r3-selectie-4B",
+     "caz": "W10",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500275
+    },
+    {
+     "id": "W29-r1-mesaj-4B",
+     "caz": "W29",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500384
+    },
+    {
+     "id": "W29-r1-selectie-4B",
+     "caz": "W29",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500385
+    },
+    {
+     "id": "J36-r3-selectie-4B",
+     "caz": "J36",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500215
+    },
+    {
+     "id": "J36-r3-mesaj-4B",
+     "caz": "J36",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500214
+    },
+    {
+     "id": "J27-r1-selectie-4B",
+     "caz": "J27",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500157
+    },
+    {
+     "id": "J27-r1-mesaj-4B",
+     "caz": "J27",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500156
+    },
+    {
+     "id": "J01-r1-selectie-4B",
+     "caz": "J01",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500001
+    },
+    {
+     "id": "J01-r1-mesaj-4B",
+     "caz": "J01",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500000
+    },
+    {
+     "id": "J35-r2-mesaj-4B",
+     "caz": "J35",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500206
+    },
+    {
+     "id": "J35-r2-selectie-4B",
+     "caz": "J35",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500207
+    },
+    {
+     "id": "W01-r1-selectie-4B",
+     "caz": "W01",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500217
+    },
+    {
+     "id": "W01-r1-mesaj-4B",
+     "caz": "W01",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500216
+    },
+    {
+     "id": "J04-r3-mesaj-4B",
+     "caz": "J04",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500022
+    },
+    {
+     "id": "J04-r3-selectie-4B",
+     "caz": "J04",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500023
+    },
+    {
+     "id": "W11-r1-mesaj-4B",
+     "caz": "W11",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500276
+    },
+    {
+     "id": "W11-r1-selectie-4B",
+     "caz": "W11",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500277
+    },
+    {
+     "id": "J13-r1-mesaj-4B",
+     "caz": "J13",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500072
+    },
+    {
+     "id": "J13-r1-selectie-4B",
+     "caz": "J13",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500073
+    },
+    {
+     "id": "J08-r3-selectie-4B",
+     "caz": "J08",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500047
+    },
+    {
+     "id": "J08-r3-mesaj-4B",
+     "caz": "J08",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500046
+    },
+    {
+     "id": "J03-r1-selectie-4B",
+     "caz": "J03",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500013
+    },
+    {
+     "id": "J03-r1-mesaj-4B",
+     "caz": "J03",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500012
+    },
+    {
+     "id": "W31-r2-mesaj-4B",
+     "caz": "W31",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500398
+    },
+    {
+     "id": "W31-r2-selectie-4B",
+     "caz": "W31",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500399
+    },
+    {
+     "id": "W08-r3-mesaj-4B",
+     "caz": "W08",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500262
+    },
+    {
+     "id": "W08-r3-selectie-4B",
+     "caz": "W08",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500263
+    },
+    {
+     "id": "W14-r2-mesaj-4B",
+     "caz": "W14",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500296
+    },
+    {
+     "id": "W14-r2-selectie-4B",
+     "caz": "W14",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500297
+    },
+    {
+     "id": "J26-r1-selectie-4B",
+     "caz": "J26",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500151
+    },
+    {
+     "id": "J26-r1-mesaj-4B",
+     "caz": "J26",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500150
+    },
+    {
+     "id": "J02-r1-mesaj-4B",
+     "caz": "J02",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500006
+    },
+    {
+     "id": "J02-r1-selectie-4B",
+     "caz": "J02",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500007
+    },
+    {
+     "id": "J21-r2-selectie-4B",
+     "caz": "J21",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500123
+    },
+    {
+     "id": "J21-r2-mesaj-4B",
+     "caz": "J21",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500122
+    },
+    {
+     "id": "J28-r1-selectie-4B",
+     "caz": "J28",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500163
+    },
+    {
+     "id": "J28-r1-mesaj-4B",
+     "caz": "J28",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500162
+    },
+    {
+     "id": "J26-r3-selectie-4B",
+     "caz": "J26",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500155
+    },
+    {
+     "id": "J26-r3-mesaj-4B",
+     "caz": "J26",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500154
+    },
+    {
+     "id": "W03-r2-selectie-4B",
+     "caz": "W03",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500231
+    },
+    {
+     "id": "W03-r2-mesaj-4B",
+     "caz": "W03",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500230
+    },
+    {
+     "id": "J04-r2-selectie-4B",
+     "caz": "J04",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500021
+    },
+    {
+     "id": "J04-r2-mesaj-4B",
+     "caz": "J04",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500020
+    },
+    {
+     "id": "J14-r3-selectie-4B",
+     "caz": "J14",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500083
+    },
+    {
+     "id": "J14-r3-mesaj-4B",
+     "caz": "J14",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500082
+    },
+    {
+     "id": "J16-r2-mesaj-4B",
+     "caz": "J16",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500092
+    },
+    {
+     "id": "J16-r2-selectie-4B",
+     "caz": "J16",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500093
+    },
+    {
+     "id": "J27-r3-mesaj-4B",
+     "caz": "J27",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500160
+    },
+    {
+     "id": "J27-r3-selectie-4B",
+     "caz": "J27",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500161
+    },
+    {
+     "id": "W28-r2-mesaj-4B",
+     "caz": "W28",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500380
+    },
+    {
+     "id": "W28-r2-selectie-4B",
+     "caz": "W28",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500381
+    },
+    {
+     "id": "J09-r1-mesaj-4B",
+     "caz": "J09",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500048
+    },
+    {
+     "id": "J09-r1-selectie-4B",
+     "caz": "J09",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500049
+    },
+    {
+     "id": "J05-r1-selectie-4B",
+     "caz": "J05",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500025
+    },
+    {
+     "id": "J05-r1-mesaj-4B",
+     "caz": "J05",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500024
+    },
+    {
+     "id": "J22-r3-mesaj-4B",
+     "caz": "J22",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500130
+    },
+    {
+     "id": "J22-r3-selectie-4B",
+     "caz": "J22",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500131
+    },
+    {
+     "id": "J17-r1-mesaj-4B",
+     "caz": "J17",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500096
+    },
+    {
+     "id": "J17-r1-selectie-4B",
+     "caz": "J17",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500097
+    },
+    {
+     "id": "W04-r1-mesaj-4B",
+     "caz": "W04",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500234
+    },
+    {
+     "id": "W04-r1-selectie-4B",
+     "caz": "W04",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500235
+    },
+    {
+     "id": "J33-r3-mesaj-4B",
+     "caz": "J33",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500196
+    },
+    {
+     "id": "J33-r3-selectie-4B",
+     "caz": "J33",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500197
+    },
+    {
+     "id": "W20-r2-selectie-4B",
+     "caz": "W20",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500333
+    },
+    {
+     "id": "W20-r2-mesaj-4B",
+     "caz": "W20",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500332
+    },
+    {
+     "id": "W14-r3-mesaj-4B",
+     "caz": "W14",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500298
+    },
+    {
+     "id": "W14-r3-selectie-4B",
+     "caz": "W14",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500299
+    },
+    {
+     "id": "W28-r3-selectie-4B",
+     "caz": "W28",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500383
+    },
+    {
+     "id": "W28-r3-mesaj-4B",
+     "caz": "W28",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500382
+    },
+    {
+     "id": "J19-r3-mesaj-4B",
+     "caz": "J19",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500112
+    },
+    {
+     "id": "J19-r3-selectie-4B",
+     "caz": "J19",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500113
+    },
+    {
+     "id": "J33-r1-selectie-4B",
+     "caz": "J33",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500193
+    },
+    {
+     "id": "J33-r1-mesaj-4B",
+     "caz": "J33",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500192
+    },
+    {
+     "id": "W15-r2-mesaj-4B",
+     "caz": "W15",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500302
+    },
+    {
+     "id": "W15-r2-selectie-4B",
+     "caz": "W15",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500303
+    },
+    {
+     "id": "W30-r2-selectie-4B",
+     "caz": "W30",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500393
+    },
+    {
+     "id": "W30-r2-mesaj-4B",
+     "caz": "W30",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500392
+    },
+    {
+     "id": "J16-r3-selectie-4B",
+     "caz": "J16",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500095
+    },
+    {
+     "id": "J16-r3-mesaj-4B",
+     "caz": "J16",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500094
+    },
+    {
+     "id": "J26-r2-mesaj-4B",
+     "caz": "J26",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500152
+    },
+    {
+     "id": "J26-r2-selectie-4B",
+     "caz": "J26",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500153
+    },
+    {
+     "id": "J08-r2-selectie-4B",
+     "caz": "J08",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500045
+    },
+    {
+     "id": "J08-r2-mesaj-4B",
+     "caz": "J08",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500044
+    },
+    {
+     "id": "W02-r2-mesaj-4B",
+     "caz": "W02",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500224
+    },
+    {
+     "id": "W02-r2-selectie-4B",
+     "caz": "W02",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500225
+    },
+    {
+     "id": "W07-r3-mesaj-4B",
+     "caz": "W07",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500256
+    },
+    {
+     "id": "W07-r3-selectie-4B",
+     "caz": "W07",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500257
+    },
+    {
+     "id": "J17-r3-selectie-4B",
+     "caz": "J17",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500101
+    },
+    {
+     "id": "J17-r3-mesaj-4B",
+     "caz": "J17",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500100
+    },
+    {
+     "id": "J14-r1-selectie-4B",
+     "caz": "J14",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500079
+    },
+    {
+     "id": "J14-r1-mesaj-4B",
+     "caz": "J14",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500078
+    },
+    {
+     "id": "J21-r3-mesaj-4B",
+     "caz": "J21",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500124
+    },
+    {
+     "id": "J21-r3-selectie-4B",
+     "caz": "J21",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500125
+    },
+    {
+     "id": "W22-r2-selectie-4B",
+     "caz": "W22",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500345
+    },
+    {
+     "id": "W22-r2-mesaj-4B",
+     "caz": "W22",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500344
+    },
+    {
+     "id": "W16-r1-selectie-4B",
+     "caz": "W16",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500307
+    },
+    {
+     "id": "W16-r1-mesaj-4B",
+     "caz": "W16",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500306
+    },
+    {
+     "id": "J06-r2-mesaj-4B",
+     "caz": "J06",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500032
+    },
+    {
+     "id": "J06-r2-selectie-4B",
+     "caz": "J06",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500033
+    },
+    {
+     "id": "W30-r3-mesaj-4B",
+     "caz": "W30",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500394
+    },
+    {
+     "id": "W30-r3-selectie-4B",
+     "caz": "W30",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500395
+    },
+    {
+     "id": "J28-r3-selectie-4B",
+     "caz": "J28",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500167
+    },
+    {
+     "id": "J28-r3-mesaj-4B",
+     "caz": "J28",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500166
+    },
+    {
+     "id": "J23-r2-mesaj-4B",
+     "caz": "J23",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500134
+    },
+    {
+     "id": "J23-r2-selectie-4B",
+     "caz": "J23",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500135
+    },
+    {
+     "id": "W19-r3-selectie-4B",
+     "caz": "W19",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500329
+    },
+    {
+     "id": "W19-r3-mesaj-4B",
+     "caz": "W19",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500328
+    },
+    {
+     "id": "J25-r3-selectie-4B",
+     "caz": "J25",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500149
+    },
+    {
+     "id": "J25-r3-mesaj-4B",
+     "caz": "J25",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500148
+    },
+    {
+     "id": "J01-r3-selectie-4B",
+     "caz": "J01",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500005
+    },
+    {
+     "id": "J01-r3-mesaj-4B",
+     "caz": "J01",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500004
+    },
+    {
+     "id": "J10-r3-selectie-4B",
+     "caz": "J10",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500059
+    },
+    {
+     "id": "J10-r3-mesaj-4B",
+     "caz": "J10",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500058
+    },
+    {
+     "id": "J13-r3-selectie-4B",
+     "caz": "J13",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500077
+    },
+    {
+     "id": "J13-r3-mesaj-4B",
+     "caz": "J13",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500076
+    },
+    {
+     "id": "W23-r2-selectie-4B",
+     "caz": "W23",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500351
+    },
+    {
+     "id": "W23-r2-mesaj-4B",
+     "caz": "W23",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500350
+    },
+    {
+     "id": "J09-r3-mesaj-4B",
+     "caz": "J09",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500052
+    },
+    {
+     "id": "J09-r3-selectie-4B",
+     "caz": "J09",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500053
+    },
+    {
+     "id": "J04-r1-selectie-4B",
+     "caz": "J04",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500019
+    },
+    {
+     "id": "J04-r1-mesaj-4B",
+     "caz": "J04",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500018
+    },
+    {
+     "id": "W17-r1-mesaj-4B",
+     "caz": "W17",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500312
+    },
+    {
+     "id": "W17-r1-selectie-4B",
+     "caz": "W17",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500313
+    },
+    {
+     "id": "J23-r1-mesaj-4B",
+     "caz": "J23",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500132
+    },
+    {
+     "id": "J23-r1-selectie-4B",
+     "caz": "J23",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500133
+    },
+    {
+     "id": "W26-r1-selectie-4B",
+     "caz": "W26",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500367
+    },
+    {
+     "id": "W26-r1-mesaj-4B",
+     "caz": "W26",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500366
+    },
+    {
+     "id": "W09-r2-selectie-4B",
+     "caz": "W09",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500267
+    },
+    {
+     "id": "W09-r2-mesaj-4B",
+     "caz": "W09",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500266
+    },
+    {
+     "id": "W35-r3-selectie-4B",
+     "caz": "W35",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500425
+    },
+    {
+     "id": "W35-r3-mesaj-4B",
+     "caz": "W35",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500424
+    },
+    {
+     "id": "W21-r1-selectie-4B",
+     "caz": "W21",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500337
+    },
+    {
+     "id": "W21-r1-mesaj-4B",
+     "caz": "W21",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500336
+    },
+    {
+     "id": "W13-r2-selectie-4B",
+     "caz": "W13",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500291
+    },
+    {
+     "id": "W13-r2-mesaj-4B",
+     "caz": "W13",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500290
+    },
+    {
+     "id": "J32-r2-selectie-4B",
+     "caz": "J32",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500189
+    },
+    {
+     "id": "J32-r2-mesaj-4B",
+     "caz": "J32",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500188
+    },
+    {
+     "id": "W03-r3-selectie-4B",
+     "caz": "W03",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500233
+    },
+    {
+     "id": "W03-r3-mesaj-4B",
+     "caz": "W03",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500232
+    },
+    {
+     "id": "W16-r2-mesaj-4B",
+     "caz": "W16",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500308
+    },
+    {
+     "id": "W16-r2-selectie-4B",
+     "caz": "W16",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500309
+    },
+    {
+     "id": "W20-r3-mesaj-4B",
+     "caz": "W20",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500334
+    },
+    {
+     "id": "W20-r3-selectie-4B",
+     "caz": "W20",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500335
+    },
+    {
+     "id": "J35-r3-selectie-4B",
+     "caz": "J35",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500209
+    },
+    {
+     "id": "J35-r3-mesaj-4B",
+     "caz": "J35",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500208
+    },
+    {
+     "id": "W25-r2-mesaj-4B",
+     "caz": "W25",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500362
+    },
+    {
+     "id": "W25-r2-selectie-4B",
+     "caz": "W25",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500363
+    },
+    {
+     "id": "J25-r1-selectie-4B",
+     "caz": "J25",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500145
+    },
+    {
+     "id": "J25-r1-mesaj-4B",
+     "caz": "J25",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500144
+    },
+    {
+     "id": "J02-r2-selectie-4B",
+     "caz": "J02",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500009
+    },
+    {
+     "id": "J02-r2-mesaj-4B",
+     "caz": "J02",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500008
+    },
+    {
+     "id": "J35-r1-selectie-4B",
+     "caz": "J35",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500205
+    },
+    {
+     "id": "J35-r1-mesaj-4B",
+     "caz": "J35",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500204
+    },
+    {
+     "id": "J24-r3-selectie-4B",
+     "caz": "J24",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500143
+    },
+    {
+     "id": "J24-r3-mesaj-4B",
+     "caz": "J24",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500142
+    },
+    {
+     "id": "J23-r3-mesaj-4B",
+     "caz": "J23",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500136
+    },
+    {
+     "id": "J23-r3-selectie-4B",
+     "caz": "J23",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500137
+    },
+    {
+     "id": "W18-r2-selectie-4B",
+     "caz": "W18",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500321
+    },
+    {
+     "id": "W18-r2-mesaj-4B",
+     "caz": "W18",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500320
+    },
+    {
+     "id": "W27-r3-selectie-4B",
+     "caz": "W27",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500377
+    },
+    {
+     "id": "W27-r3-mesaj-4B",
+     "caz": "W27",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500376
+    },
+    {
+     "id": "W33-r2-mesaj-4B",
+     "caz": "W33",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500410
+    },
+    {
+     "id": "W33-r2-selectie-4B",
+     "caz": "W33",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500411
+    },
+    {
+     "id": "J16-r1-selectie-4B",
+     "caz": "J16",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500091
+    },
+    {
+     "id": "J16-r1-mesaj-4B",
+     "caz": "J16",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500090
+    },
+    {
+     "id": "W05-r1-mesaj-4B",
+     "caz": "W05",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500240
+    },
+    {
+     "id": "W05-r1-selectie-4B",
+     "caz": "W05",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500241
+    },
+    {
+     "id": "W01-r3-mesaj-4B",
+     "caz": "W01",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500220
+    },
+    {
+     "id": "W01-r3-selectie-4B",
+     "caz": "W01",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500221
+    },
+    {
+     "id": "J30-r3-mesaj-4B",
+     "caz": "J30",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500178
+    },
+    {
+     "id": "J30-r3-selectie-4B",
+     "caz": "J30",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500179
+    },
+    {
+     "id": "J31-r3-mesaj-4B",
+     "caz": "J31",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500184
+    },
+    {
+     "id": "J31-r3-selectie-4B",
+     "caz": "J31",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500185
+    },
+    {
+     "id": "J27-r2-mesaj-4B",
+     "caz": "J27",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500158
+    },
+    {
+     "id": "J27-r2-selectie-4B",
+     "caz": "J27",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500159
+    },
+    {
+     "id": "W11-r2-mesaj-4B",
+     "caz": "W11",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500278
+    },
+    {
+     "id": "W11-r2-selectie-4B",
+     "caz": "W11",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500279
+    },
+    {
+     "id": "W23-r3-selectie-4B",
+     "caz": "W23",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500353
+    },
+    {
+     "id": "W23-r3-mesaj-4B",
+     "caz": "W23",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500352
+    },
+    {
+     "id": "W34-r3-mesaj-4B",
+     "caz": "W34",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500418
+    },
+    {
+     "id": "W34-r3-selectie-4B",
+     "caz": "W34",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500419
+    },
+    {
+     "id": "W22-r3-mesaj-4B",
+     "caz": "W22",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500346
+    },
+    {
+     "id": "W22-r3-selectie-4B",
+     "caz": "W22",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500347
+    },
+    {
+     "id": "J15-r3-selectie-4B",
+     "caz": "J15",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500089
+    },
+    {
+     "id": "J15-r3-mesaj-4B",
+     "caz": "J15",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500088
+    },
+    {
+     "id": "W27-r1-selectie-4B",
+     "caz": "W27",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500373
+    },
+    {
+     "id": "W27-r1-mesaj-4B",
+     "caz": "W27",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500372
+    },
+    {
+     "id": "J24-r2-selectie-4B",
+     "caz": "J24",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500141
+    },
+    {
+     "id": "J24-r2-mesaj-4B",
+     "caz": "J24",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500140
+    },
+    {
+     "id": "W29-r2-mesaj-4B",
+     "caz": "W29",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500386
+    },
+    {
+     "id": "W29-r2-selectie-4B",
+     "caz": "W29",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500387
+    },
+    {
+     "id": "J18-r3-mesaj-4B",
+     "caz": "J18",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500106
+    },
+    {
+     "id": "J18-r3-selectie-4B",
+     "caz": "J18",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500107
+    },
+    {
+     "id": "J18-r1-selectie-4B",
+     "caz": "J18",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500103
+    },
+    {
+     "id": "J18-r1-mesaj-4B",
+     "caz": "J18",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500102
+    },
+    {
+     "id": "J29-r2-selectie-4B",
+     "caz": "J29",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500171
+    },
+    {
+     "id": "J29-r2-mesaj-4B",
+     "caz": "J29",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500170
+    },
+    {
+     "id": "W06-r3-selectie-4B",
+     "caz": "W06",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500251
+    },
+    {
+     "id": "W06-r3-mesaj-4B",
+     "caz": "W06",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500250
+    },
+    {
+     "id": "W18-r3-mesaj-4B",
+     "caz": "W18",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500322
+    },
+    {
+     "id": "W18-r3-selectie-4B",
+     "caz": "W18",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500323
+    },
+    {
+     "id": "W15-r3-selectie-4B",
+     "caz": "W15",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500305
+    },
+    {
+     "id": "W15-r3-mesaj-4B",
+     "caz": "W15",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500304
+    },
+    {
+     "id": "W32-r1-mesaj-4B",
+     "caz": "W32",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500402
+    },
+    {
+     "id": "W32-r1-selectie-4B",
+     "caz": "W32",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500403
+    },
+    {
+     "id": "W04-r2-mesaj-4B",
+     "caz": "W04",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500236
+    },
+    {
+     "id": "W04-r2-selectie-4B",
+     "caz": "W04",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500237
+    },
+    {
+     "id": "J36-r1-mesaj-4B",
+     "caz": "J36",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500210
+    },
+    {
+     "id": "J36-r1-selectie-4B",
+     "caz": "J36",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500211
+    },
+    {
+     "id": "W12-r3-mesaj-4B",
+     "caz": "W12",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500286
+    },
+    {
+     "id": "W12-r3-selectie-4B",
+     "caz": "W12",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500287
+    },
+    {
+     "id": "W08-r2-selectie-4B",
+     "caz": "W08",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500261
+    },
+    {
+     "id": "W08-r2-mesaj-4B",
+     "caz": "W08",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500260
+    },
+    {
+     "id": "W13-r3-selectie-4B",
+     "caz": "W13",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500293
+    },
+    {
+     "id": "W13-r3-mesaj-4B",
+     "caz": "W13",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500292
+    },
+    {
+     "id": "W21-r2-mesaj-4B",
+     "caz": "W21",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500338
+    },
+    {
+     "id": "W21-r2-selectie-4B",
+     "caz": "W21",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500339
+    },
+    {
+     "id": "J14-r2-mesaj-4B",
+     "caz": "J14",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500080
+    },
+    {
+     "id": "J14-r2-selectie-4B",
+     "caz": "J14",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500081
+    },
+    {
+     "id": "W07-r1-mesaj-4B",
+     "caz": "W07",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500252
+    },
+    {
+     "id": "W07-r1-selectie-4B",
+     "caz": "W07",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500253
+    },
+    {
+     "id": "J20-r3-selectie-4B",
+     "caz": "J20",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500119
+    },
+    {
+     "id": "J20-r3-mesaj-4B",
+     "caz": "J20",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500118
+    },
+    {
+     "id": "J34-r2-selectie-4B",
+     "caz": "J34",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500201
+    },
+    {
+     "id": "J34-r2-mesaj-4B",
+     "caz": "J34",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500200
+    },
+    {
+     "id": "W10-r2-mesaj-4B",
+     "caz": "W10",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500272
+    },
+    {
+     "id": "W10-r2-selectie-4B",
+     "caz": "W10",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500273
+    },
+    {
+     "id": "J36-r2-mesaj-4B",
+     "caz": "J36",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500212
+    },
+    {
+     "id": "J36-r2-selectie-4B",
+     "caz": "J36",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500213
+    },
+    {
+     "id": "W12-r1-selectie-4B",
+     "caz": "W12",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500283
+    },
+    {
+     "id": "W12-r1-mesaj-4B",
+     "caz": "W12",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500282
+    },
+    {
+     "id": "J19-r2-mesaj-4B",
+     "caz": "J19",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500110
+    },
+    {
+     "id": "J19-r2-selectie-4B",
+     "caz": "J19",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500111
+    },
+    {
+     "id": "W34-r2-selectie-4B",
+     "caz": "W34",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500417
+    },
+    {
+     "id": "W34-r2-mesaj-4B",
+     "caz": "W34",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500416
+    },
+    {
+     "id": "W14-r1-selectie-4B",
+     "caz": "W14",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500295
+    },
+    {
+     "id": "W14-r1-mesaj-4B",
+     "caz": "W14",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500294
+    },
+    {
+     "id": "W19-r1-selectie-4B",
+     "caz": "W19",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500325
+    },
+    {
+     "id": "W19-r1-mesaj-4B",
+     "caz": "W19",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500324
+    },
+    {
+     "id": "W12-r2-selectie-4B",
+     "caz": "W12",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500285
+    },
+    {
+     "id": "W12-r2-mesaj-4B",
+     "caz": "W12",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500284
+    },
+    {
+     "id": "W02-r3-selectie-4B",
+     "caz": "W02",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500227
+    },
+    {
+     "id": "W02-r3-mesaj-4B",
+     "caz": "W02",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500226
+    },
+    {
+     "id": "W31-r1-mesaj-4B",
+     "caz": "W31",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500396
+    },
+    {
+     "id": "W31-r1-selectie-4B",
+     "caz": "W31",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500397
+    },
+    {
+     "id": "J22-r1-selectie-4B",
+     "caz": "J22",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500127
+    },
+    {
+     "id": "J22-r1-mesaj-4B",
+     "caz": "J22",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500126
+    },
+    {
+     "id": "J31-r2-selectie-4B",
+     "caz": "J31",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500183
+    },
+    {
+     "id": "J31-r2-mesaj-4B",
+     "caz": "J31",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500182
+    },
+    {
+     "id": "J05-r2-selectie-4B",
+     "caz": "J05",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500027
+    },
+    {
+     "id": "J05-r2-mesaj-4B",
+     "caz": "J05",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500026
+    },
+    {
+     "id": "J29-r3-selectie-4B",
+     "caz": "J29",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500173
+    },
+    {
+     "id": "J29-r3-mesaj-4B",
+     "caz": "J29",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500172
+    },
+    {
+     "id": "W34-r1-selectie-4B",
+     "caz": "W34",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500415
+    },
+    {
+     "id": "W34-r1-mesaj-4B",
+     "caz": "W34",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500414
+    },
+    {
+     "id": "J30-r2-selectie-4B",
+     "caz": "J30",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500177
+    },
+    {
+     "id": "J30-r2-mesaj-4B",
+     "caz": "J30",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500176
+    },
+    {
+     "id": "J34-r3-mesaj-4B",
+     "caz": "J34",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500202
+    },
+    {
+     "id": "J34-r3-selectie-4B",
+     "caz": "J34",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500203
+    },
+    {
+     "id": "J07-r2-selectie-4B",
+     "caz": "J07",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500039
+    },
+    {
+     "id": "J07-r2-mesaj-4B",
+     "caz": "J07",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500038
+    },
+    {
+     "id": "J11-r2-mesaj-4B",
+     "caz": "J11",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500062
+    },
+    {
+     "id": "J11-r2-selectie-4B",
+     "caz": "J11",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500063
+    },
+    {
+     "id": "J03-r2-mesaj-4B",
+     "caz": "J03",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500014
+    },
+    {
+     "id": "J03-r2-selectie-4B",
+     "caz": "J03",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500015
+    },
+    {
+     "id": "W31-r3-mesaj-4B",
+     "caz": "W31",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500400
+    },
+    {
+     "id": "W31-r3-selectie-4B",
+     "caz": "W31",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500401
+    },
+    {
+     "id": "W36-r1-selectie-4B",
+     "caz": "W36",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500427
+    },
+    {
+     "id": "W36-r1-mesaj-4B",
+     "caz": "W36",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500426
+    },
+    {
+     "id": "J24-r1-selectie-4B",
+     "caz": "J24",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500139
+    },
+    {
+     "id": "J24-r1-mesaj-4B",
+     "caz": "J24",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500138
+    },
+    {
+     "id": "W22-r1-selectie-4B",
+     "caz": "W22",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500343
+    },
+    {
+     "id": "W22-r1-mesaj-4B",
+     "caz": "W22",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500342
+    },
+    {
+     "id": "W15-r1-selectie-4B",
+     "caz": "W15",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500301
+    },
+    {
+     "id": "W15-r1-mesaj-4B",
+     "caz": "W15",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500300
+    },
+    {
+     "id": "J32-r3-selectie-4B",
+     "caz": "J32",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500191
+    },
+    {
+     "id": "J32-r3-mesaj-4B",
+     "caz": "J32",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500190
+    },
+    {
+     "id": "J31-r1-mesaj-4B",
+     "caz": "J31",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500180
+    },
+    {
+     "id": "J31-r1-selectie-4B",
+     "caz": "J31",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500181
+    },
+    {
+     "id": "W19-r2-mesaj-4B",
+     "caz": "W19",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500326
+    },
+    {
+     "id": "W19-r2-selectie-4B",
+     "caz": "W19",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500327
+    },
+    {
+     "id": "W06-r2-selectie-4B",
+     "caz": "W06",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500249
+    },
+    {
+     "id": "W06-r2-mesaj-4B",
+     "caz": "W06",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500248
+    },
+    {
+     "id": "W03-r1-selectie-4B",
+     "caz": "W03",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500229
+    },
+    {
+     "id": "W03-r1-mesaj-4B",
+     "caz": "W03",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500228
+    },
+    {
+     "id": "J10-r1-mesaj-4B",
+     "caz": "J10",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500054
+    },
+    {
+     "id": "J10-r1-selectie-4B",
+     "caz": "J10",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500055
+    },
+    {
+     "id": "W27-r2-mesaj-4B",
+     "caz": "W27",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500374
+    },
+    {
+     "id": "W27-r2-selectie-4B",
+     "caz": "W27",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500375
+    },
+    {
+     "id": "J32-r1-mesaj-4B",
+     "caz": "J32",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500186
+    },
+    {
+     "id": "J32-r1-selectie-4B",
+     "caz": "J32",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500187
+    },
+    {
+     "id": "W26-r3-mesaj-4B",
+     "caz": "W26",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500370
+    },
+    {
+     "id": "W26-r3-selectie-4B",
+     "caz": "W26",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500371
+    },
+    {
+     "id": "J06-r1-selectie-4B",
+     "caz": "J06",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500031
+    },
+    {
+     "id": "J06-r1-mesaj-4B",
+     "caz": "J06",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500030
+    },
+    {
+     "id": "W06-r1-selectie-4B",
+     "caz": "W06",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500247
+    },
+    {
+     "id": "W06-r1-mesaj-4B",
+     "caz": "W06",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500246
+    },
+    {
+     "id": "J07-r3-selectie-4B",
+     "caz": "J07",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500041
+    },
+    {
+     "id": "J07-r3-mesaj-4B",
+     "caz": "J07",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500040
+    },
+    {
+     "id": "J34-r1-selectie-4B",
+     "caz": "J34",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500199
+    },
+    {
+     "id": "J34-r1-mesaj-4B",
+     "caz": "J34",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500198
+    },
+    {
+     "id": "J29-r1-mesaj-4B",
+     "caz": "J29",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581500168
+    },
+    {
+     "id": "J29-r1-selectie-4B",
+     "caz": "J29",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581500169
+    },
+    {
+     "id": "J11-r3-mesaj-4B",
+     "caz": "J11",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500064
+    },
+    {
+     "id": "J11-r3-selectie-4B",
+     "caz": "J11",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500065
+    },
+    {
+     "id": "W32-r3-selectie-4B",
+     "caz": "W32",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581500407
+    },
+    {
+     "id": "W32-r3-mesaj-4B",
+     "caz": "W32",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581500406
+    },
+    {
+     "id": "J01-r2-selectie-4B",
+     "caz": "J01",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500003
+    },
+    {
+     "id": "J01-r2-mesaj-4B",
+     "caz": "J01",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500002
+    },
+    {
+     "id": "J09-r2-selectie-4B",
+     "caz": "J09",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581500051
+    },
+    {
+     "id": "J09-r2-mesaj-4B",
+     "caz": "J09",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581500050
+    }
+   ]
+  },
+  {
+   "bloc": 2,
+   "model": "9B",
+   "model_id": "qwen3.5-9b",
+   "tip": "local",
+   "rulari": [
+    {
+     "id": "W16-r2-selectie-9B",
+     "caz": "W16",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600309
+    },
+    {
+     "id": "W16-r2-mesaj-9B",
+     "caz": "W16",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600308
+    },
+    {
+     "id": "J27-r3-mesaj-9B",
+     "caz": "J27",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600160
+    },
+    {
+     "id": "J27-r3-selectie-9B",
+     "caz": "J27",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600161
+    },
+    {
+     "id": "W20-r1-mesaj-9B",
+     "caz": "W20",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600330
+    },
+    {
+     "id": "W20-r1-selectie-9B",
+     "caz": "W20",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600331
+    },
+    {
+     "id": "W10-r2-selectie-9B",
+     "caz": "W10",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600273
+    },
+    {
+     "id": "W10-r2-mesaj-9B",
+     "caz": "W10",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600272
+    },
+    {
+     "id": "J02-r1-mesaj-9B",
+     "caz": "J02",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600006
+    },
+    {
+     "id": "J02-r1-selectie-9B",
+     "caz": "J02",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600007
+    },
+    {
+     "id": "W36-r3-mesaj-9B",
+     "caz": "W36",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600430
+    },
+    {
+     "id": "W36-r3-selectie-9B",
+     "caz": "W36",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600431
+    },
+    {
+     "id": "J07-r1-selectie-9B",
+     "caz": "J07",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600037
+    },
+    {
+     "id": "J07-r1-mesaj-9B",
+     "caz": "J07",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600036
+    },
+    {
+     "id": "W03-r3-selectie-9B",
+     "caz": "W03",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600233
+    },
+    {
+     "id": "W03-r3-mesaj-9B",
+     "caz": "W03",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600232
+    },
+    {
+     "id": "J33-r3-mesaj-9B",
+     "caz": "J33",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600196
+    },
+    {
+     "id": "J33-r3-selectie-9B",
+     "caz": "J33",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600197
+    },
+    {
+     "id": "W08-r3-mesaj-9B",
+     "caz": "W08",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600262
+    },
+    {
+     "id": "W08-r3-selectie-9B",
+     "caz": "W08",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600263
+    },
+    {
+     "id": "J35-r1-mesaj-9B",
+     "caz": "J35",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600204
+    },
+    {
+     "id": "J35-r1-selectie-9B",
+     "caz": "J35",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600205
+    },
+    {
+     "id": "J31-r2-mesaj-9B",
+     "caz": "J31",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600182
+    },
+    {
+     "id": "J31-r2-selectie-9B",
+     "caz": "J31",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600183
+    },
+    {
+     "id": "J22-r1-selectie-9B",
+     "caz": "J22",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600127
+    },
+    {
+     "id": "J22-r1-mesaj-9B",
+     "caz": "J22",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600126
+    },
+    {
+     "id": "J28-r3-mesaj-9B",
+     "caz": "J28",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600166
+    },
+    {
+     "id": "J28-r3-selectie-9B",
+     "caz": "J28",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600167
+    },
+    {
+     "id": "J32-r2-selectie-9B",
+     "caz": "J32",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600189
+    },
+    {
+     "id": "J32-r2-mesaj-9B",
+     "caz": "J32",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600188
+    },
+    {
+     "id": "W36-r1-selectie-9B",
+     "caz": "W36",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600427
+    },
+    {
+     "id": "W36-r1-mesaj-9B",
+     "caz": "W36",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600426
+    },
+    {
+     "id": "J15-r2-selectie-9B",
+     "caz": "J15",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600087
+    },
+    {
+     "id": "J15-r2-mesaj-9B",
+     "caz": "J15",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600086
+    },
+    {
+     "id": "W31-r1-selectie-9B",
+     "caz": "W31",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600397
+    },
+    {
+     "id": "W31-r1-mesaj-9B",
+     "caz": "W31",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600396
+    },
+    {
+     "id": "W20-r2-selectie-9B",
+     "caz": "W20",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600333
+    },
+    {
+     "id": "W20-r2-mesaj-9B",
+     "caz": "W20",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600332
+    },
+    {
+     "id": "J06-r2-selectie-9B",
+     "caz": "J06",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600033
+    },
+    {
+     "id": "J06-r2-mesaj-9B",
+     "caz": "J06",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600032
+    },
+    {
+     "id": "J09-r2-selectie-9B",
+     "caz": "J09",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600051
+    },
+    {
+     "id": "J09-r2-mesaj-9B",
+     "caz": "J09",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600050
+    },
+    {
+     "id": "W27-r3-mesaj-9B",
+     "caz": "W27",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600376
+    },
+    {
+     "id": "W27-r3-selectie-9B",
+     "caz": "W27",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600377
+    },
+    {
+     "id": "W18-r1-selectie-9B",
+     "caz": "W18",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600319
+    },
+    {
+     "id": "W18-r1-mesaj-9B",
+     "caz": "W18",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600318
+    },
+    {
+     "id": "W14-r1-mesaj-9B",
+     "caz": "W14",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600294
+    },
+    {
+     "id": "W14-r1-selectie-9B",
+     "caz": "W14",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600295
+    },
+    {
+     "id": "W18-r2-mesaj-9B",
+     "caz": "W18",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600320
+    },
+    {
+     "id": "W18-r2-selectie-9B",
+     "caz": "W18",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600321
+    },
+    {
+     "id": "W07-r3-selectie-9B",
+     "caz": "W07",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600257
+    },
+    {
+     "id": "W07-r3-mesaj-9B",
+     "caz": "W07",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600256
+    },
+    {
+     "id": "J35-r3-mesaj-9B",
+     "caz": "J35",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600208
+    },
+    {
+     "id": "J35-r3-selectie-9B",
+     "caz": "J35",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600209
+    },
+    {
+     "id": "J02-r2-selectie-9B",
+     "caz": "J02",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600009
+    },
+    {
+     "id": "J02-r2-mesaj-9B",
+     "caz": "J02",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600008
+    },
+    {
+     "id": "W07-r2-selectie-9B",
+     "caz": "W07",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600255
+    },
+    {
+     "id": "W07-r2-mesaj-9B",
+     "caz": "W07",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600254
+    },
+    {
+     "id": "J16-r1-selectie-9B",
+     "caz": "J16",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600091
+    },
+    {
+     "id": "J16-r1-mesaj-9B",
+     "caz": "J16",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600090
+    },
+    {
+     "id": "J10-r2-mesaj-9B",
+     "caz": "J10",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600056
+    },
+    {
+     "id": "J10-r2-selectie-9B",
+     "caz": "J10",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600057
+    },
+    {
+     "id": "W05-r3-selectie-9B",
+     "caz": "W05",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600245
+    },
+    {
+     "id": "W05-r3-mesaj-9B",
+     "caz": "W05",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600244
+    },
+    {
+     "id": "W25-r3-mesaj-9B",
+     "caz": "W25",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600364
+    },
+    {
+     "id": "W25-r3-selectie-9B",
+     "caz": "W25",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600365
+    },
+    {
+     "id": "J14-r2-selectie-9B",
+     "caz": "J14",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600081
+    },
+    {
+     "id": "J14-r2-mesaj-9B",
+     "caz": "J14",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600080
+    },
+    {
+     "id": "W33-r1-selectie-9B",
+     "caz": "W33",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600409
+    },
+    {
+     "id": "W33-r1-mesaj-9B",
+     "caz": "W33",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600408
+    },
+    {
+     "id": "J25-r3-selectie-9B",
+     "caz": "J25",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600149
+    },
+    {
+     "id": "J25-r3-mesaj-9B",
+     "caz": "J25",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600148
+    },
+    {
+     "id": "J08-r2-mesaj-9B",
+     "caz": "J08",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600044
+    },
+    {
+     "id": "J08-r2-selectie-9B",
+     "caz": "J08",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600045
+    },
+    {
+     "id": "W04-r1-selectie-9B",
+     "caz": "W04",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600235
+    },
+    {
+     "id": "W04-r1-mesaj-9B",
+     "caz": "W04",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600234
+    },
+    {
+     "id": "W25-r1-selectie-9B",
+     "caz": "W25",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600361
+    },
+    {
+     "id": "W25-r1-mesaj-9B",
+     "caz": "W25",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600360
+    },
+    {
+     "id": "J33-r2-selectie-9B",
+     "caz": "J33",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600195
+    },
+    {
+     "id": "J33-r2-mesaj-9B",
+     "caz": "J33",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600194
+    },
+    {
+     "id": "J29-r1-selectie-9B",
+     "caz": "J29",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600169
+    },
+    {
+     "id": "J29-r1-mesaj-9B",
+     "caz": "J29",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600168
+    },
+    {
+     "id": "W31-r2-selectie-9B",
+     "caz": "W31",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600399
+    },
+    {
+     "id": "W31-r2-mesaj-9B",
+     "caz": "W31",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600398
+    },
+    {
+     "id": "W25-r2-selectie-9B",
+     "caz": "W25",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600363
+    },
+    {
+     "id": "W25-r2-mesaj-9B",
+     "caz": "W25",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600362
+    },
+    {
+     "id": "J01-r3-selectie-9B",
+     "caz": "J01",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600005
+    },
+    {
+     "id": "J01-r3-mesaj-9B",
+     "caz": "J01",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600004
+    },
+    {
+     "id": "W36-r2-mesaj-9B",
+     "caz": "W36",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600428
+    },
+    {
+     "id": "W36-r2-selectie-9B",
+     "caz": "W36",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600429
+    },
+    {
+     "id": "W24-r2-mesaj-9B",
+     "caz": "W24",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600356
+    },
+    {
+     "id": "W24-r2-selectie-9B",
+     "caz": "W24",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600357
+    },
+    {
+     "id": "J17-r1-mesaj-9B",
+     "caz": "J17",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600096
+    },
+    {
+     "id": "J17-r1-selectie-9B",
+     "caz": "J17",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600097
+    },
+    {
+     "id": "W24-r3-mesaj-9B",
+     "caz": "W24",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600358
+    },
+    {
+     "id": "W24-r3-selectie-9B",
+     "caz": "W24",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600359
+    },
+    {
+     "id": "W11-r2-selectie-9B",
+     "caz": "W11",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600279
+    },
+    {
+     "id": "W11-r2-mesaj-9B",
+     "caz": "W11",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600278
+    },
+    {
+     "id": "J01-r2-mesaj-9B",
+     "caz": "J01",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600002
+    },
+    {
+     "id": "J01-r2-selectie-9B",
+     "caz": "J01",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600003
+    },
+    {
+     "id": "W26-r1-mesaj-9B",
+     "caz": "W26",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600366
+    },
+    {
+     "id": "W26-r1-selectie-9B",
+     "caz": "W26",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600367
+    },
+    {
+     "id": "W06-r2-selectie-9B",
+     "caz": "W06",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600249
+    },
+    {
+     "id": "W06-r2-mesaj-9B",
+     "caz": "W06",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600248
+    },
+    {
+     "id": "J06-r3-selectie-9B",
+     "caz": "J06",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600035
+    },
+    {
+     "id": "J06-r3-mesaj-9B",
+     "caz": "J06",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600034
+    },
+    {
+     "id": "W16-r3-selectie-9B",
+     "caz": "W16",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600311
+    },
+    {
+     "id": "W16-r3-mesaj-9B",
+     "caz": "W16",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600310
+    },
+    {
+     "id": "J34-r2-selectie-9B",
+     "caz": "J34",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600201
+    },
+    {
+     "id": "J34-r2-mesaj-9B",
+     "caz": "J34",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600200
+    },
+    {
+     "id": "W15-r2-selectie-9B",
+     "caz": "W15",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600303
+    },
+    {
+     "id": "W15-r2-mesaj-9B",
+     "caz": "W15",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600302
+    },
+    {
+     "id": "J05-r3-selectie-9B",
+     "caz": "J05",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600029
+    },
+    {
+     "id": "J05-r3-mesaj-9B",
+     "caz": "J05",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600028
+    },
+    {
+     "id": "W03-r1-mesaj-9B",
+     "caz": "W03",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600228
+    },
+    {
+     "id": "W03-r1-selectie-9B",
+     "caz": "W03",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600229
+    },
+    {
+     "id": "W27-r2-selectie-9B",
+     "caz": "W27",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600375
+    },
+    {
+     "id": "W27-r2-mesaj-9B",
+     "caz": "W27",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600374
+    },
+    {
+     "id": "J31-r3-selectie-9B",
+     "caz": "J31",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600185
+    },
+    {
+     "id": "J31-r3-mesaj-9B",
+     "caz": "J31",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600184
+    },
+    {
+     "id": "J27-r2-mesaj-9B",
+     "caz": "J27",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600158
+    },
+    {
+     "id": "J27-r2-selectie-9B",
+     "caz": "J27",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600159
+    },
+    {
+     "id": "J15-r3-mesaj-9B",
+     "caz": "J15",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600088
+    },
+    {
+     "id": "J15-r3-selectie-9B",
+     "caz": "J15",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600089
+    },
+    {
+     "id": "W01-r2-selectie-9B",
+     "caz": "W01",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600219
+    },
+    {
+     "id": "W01-r2-mesaj-9B",
+     "caz": "W01",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600218
+    },
+    {
+     "id": "W23-r2-selectie-9B",
+     "caz": "W23",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600351
+    },
+    {
+     "id": "W23-r2-mesaj-9B",
+     "caz": "W23",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600350
+    },
+    {
+     "id": "J17-r3-selectie-9B",
+     "caz": "J17",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600101
+    },
+    {
+     "id": "J17-r3-mesaj-9B",
+     "caz": "J17",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600100
+    },
+    {
+     "id": "W28-r1-selectie-9B",
+     "caz": "W28",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600379
+    },
+    {
+     "id": "W28-r1-mesaj-9B",
+     "caz": "W28",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600378
+    },
+    {
+     "id": "W27-r1-selectie-9B",
+     "caz": "W27",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600373
+    },
+    {
+     "id": "W27-r1-mesaj-9B",
+     "caz": "W27",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600372
+    },
+    {
+     "id": "J21-r3-mesaj-9B",
+     "caz": "J21",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600124
+    },
+    {
+     "id": "J21-r3-selectie-9B",
+     "caz": "J21",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600125
+    },
+    {
+     "id": "W35-r2-selectie-9B",
+     "caz": "W35",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600423
+    },
+    {
+     "id": "W35-r2-mesaj-9B",
+     "caz": "W35",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600422
+    },
+    {
+     "id": "J22-r3-mesaj-9B",
+     "caz": "J22",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600130
+    },
+    {
+     "id": "J22-r3-selectie-9B",
+     "caz": "J22",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600131
+    },
+    {
+     "id": "J19-r1-mesaj-9B",
+     "caz": "J19",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600108
+    },
+    {
+     "id": "J19-r1-selectie-9B",
+     "caz": "J19",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600109
+    },
+    {
+     "id": "J34-r1-selectie-9B",
+     "caz": "J34",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600199
+    },
+    {
+     "id": "J34-r1-mesaj-9B",
+     "caz": "J34",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600198
+    },
+    {
+     "id": "W22-r2-mesaj-9B",
+     "caz": "W22",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600344
+    },
+    {
+     "id": "W22-r2-selectie-9B",
+     "caz": "W22",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600345
+    },
+    {
+     "id": "J30-r1-mesaj-9B",
+     "caz": "J30",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600174
+    },
+    {
+     "id": "J30-r1-selectie-9B",
+     "caz": "J30",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600175
+    },
+    {
+     "id": "W34-r2-mesaj-9B",
+     "caz": "W34",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600416
+    },
+    {
+     "id": "W34-r2-selectie-9B",
+     "caz": "W34",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600417
+    },
+    {
+     "id": "W21-r3-mesaj-9B",
+     "caz": "W21",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600340
+    },
+    {
+     "id": "W21-r3-selectie-9B",
+     "caz": "W21",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600341
+    },
+    {
+     "id": "J16-r2-mesaj-9B",
+     "caz": "J16",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600092
+    },
+    {
+     "id": "J16-r2-selectie-9B",
+     "caz": "J16",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600093
+    },
+    {
+     "id": "J36-r1-selectie-9B",
+     "caz": "J36",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600211
+    },
+    {
+     "id": "J36-r1-mesaj-9B",
+     "caz": "J36",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600210
+    },
+    {
+     "id": "W26-r2-selectie-9B",
+     "caz": "W26",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600369
+    },
+    {
+     "id": "W26-r2-mesaj-9B",
+     "caz": "W26",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600368
+    },
+    {
+     "id": "J06-r1-mesaj-9B",
+     "caz": "J06",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600030
+    },
+    {
+     "id": "J06-r1-selectie-9B",
+     "caz": "J06",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600031
+    },
+    {
+     "id": "J07-r2-mesaj-9B",
+     "caz": "J07",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600038
+    },
+    {
+     "id": "J07-r2-selectie-9B",
+     "caz": "J07",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600039
+    },
+    {
+     "id": "J23-r1-selectie-9B",
+     "caz": "J23",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600133
+    },
+    {
+     "id": "J23-r1-mesaj-9B",
+     "caz": "J23",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600132
+    },
+    {
+     "id": "J11-r1-mesaj-9B",
+     "caz": "J11",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600060
+    },
+    {
+     "id": "J11-r1-selectie-9B",
+     "caz": "J11",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600061
+    },
+    {
+     "id": "J25-r2-mesaj-9B",
+     "caz": "J25",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600146
+    },
+    {
+     "id": "J25-r2-selectie-9B",
+     "caz": "J25",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600147
+    },
+    {
+     "id": "W14-r3-mesaj-9B",
+     "caz": "W14",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600298
+    },
+    {
+     "id": "W14-r3-selectie-9B",
+     "caz": "W14",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600299
+    },
+    {
+     "id": "W30-r3-selectie-9B",
+     "caz": "W30",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600395
+    },
+    {
+     "id": "W30-r3-mesaj-9B",
+     "caz": "W30",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600394
+    },
+    {
+     "id": "W02-r2-selectie-9B",
+     "caz": "W02",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600225
+    },
+    {
+     "id": "W02-r2-mesaj-9B",
+     "caz": "W02",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600224
+    },
+    {
+     "id": "W15-r3-mesaj-9B",
+     "caz": "W15",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600304
+    },
+    {
+     "id": "W15-r3-selectie-9B",
+     "caz": "W15",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600305
+    },
+    {
+     "id": "W21-r2-selectie-9B",
+     "caz": "W21",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600339
+    },
+    {
+     "id": "W21-r2-mesaj-9B",
+     "caz": "W21",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600338
+    },
+    {
+     "id": "W06-r1-selectie-9B",
+     "caz": "W06",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600247
+    },
+    {
+     "id": "W06-r1-mesaj-9B",
+     "caz": "W06",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600246
+    },
+    {
+     "id": "J13-r2-selectie-9B",
+     "caz": "J13",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600075
+    },
+    {
+     "id": "J13-r2-mesaj-9B",
+     "caz": "J13",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600074
+    },
+    {
+     "id": "J07-r3-selectie-9B",
+     "caz": "J07",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600041
+    },
+    {
+     "id": "J07-r3-mesaj-9B",
+     "caz": "J07",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600040
+    },
+    {
+     "id": "J10-r1-mesaj-9B",
+     "caz": "J10",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600054
+    },
+    {
+     "id": "J10-r1-selectie-9B",
+     "caz": "J10",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600055
+    },
+    {
+     "id": "W09-r1-mesaj-9B",
+     "caz": "W09",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600264
+    },
+    {
+     "id": "W09-r1-selectie-9B",
+     "caz": "W09",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600265
+    },
+    {
+     "id": "W34-r1-mesaj-9B",
+     "caz": "W34",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600414
+    },
+    {
+     "id": "W34-r1-selectie-9B",
+     "caz": "W34",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600415
+    },
+    {
+     "id": "W32-r2-selectie-9B",
+     "caz": "W32",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600405
+    },
+    {
+     "id": "W32-r2-mesaj-9B",
+     "caz": "W32",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600404
+    },
+    {
+     "id": "J01-r1-mesaj-9B",
+     "caz": "J01",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600000
+    },
+    {
+     "id": "J01-r1-selectie-9B",
+     "caz": "J01",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600001
+    },
+    {
+     "id": "W13-r1-selectie-9B",
+     "caz": "W13",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600289
+    },
+    {
+     "id": "W13-r1-mesaj-9B",
+     "caz": "W13",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600288
+    },
+    {
+     "id": "J24-r1-selectie-9B",
+     "caz": "J24",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600139
+    },
+    {
+     "id": "J24-r1-mesaj-9B",
+     "caz": "J24",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600138
+    },
+    {
+     "id": "J25-r1-mesaj-9B",
+     "caz": "J25",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600144
+    },
+    {
+     "id": "J25-r1-selectie-9B",
+     "caz": "J25",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600145
+    },
+    {
+     "id": "W22-r3-selectie-9B",
+     "caz": "W22",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600347
+    },
+    {
+     "id": "W22-r3-mesaj-9B",
+     "caz": "W22",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600346
+    },
+    {
+     "id": "J36-r3-mesaj-9B",
+     "caz": "J36",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600214
+    },
+    {
+     "id": "J36-r3-selectie-9B",
+     "caz": "J36",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600215
+    },
+    {
+     "id": "W17-r2-selectie-9B",
+     "caz": "W17",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600315
+    },
+    {
+     "id": "W17-r2-mesaj-9B",
+     "caz": "W17",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600314
+    },
+    {
+     "id": "J05-r2-selectie-9B",
+     "caz": "J05",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600027
+    },
+    {
+     "id": "J05-r2-mesaj-9B",
+     "caz": "J05",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600026
+    },
+    {
+     "id": "J09-r3-mesaj-9B",
+     "caz": "J09",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600052
+    },
+    {
+     "id": "J09-r3-selectie-9B",
+     "caz": "J09",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600053
+    },
+    {
+     "id": "J34-r3-mesaj-9B",
+     "caz": "J34",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600202
+    },
+    {
+     "id": "J34-r3-selectie-9B",
+     "caz": "J34",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600203
+    },
+    {
+     "id": "J28-r2-mesaj-9B",
+     "caz": "J28",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600164
+    },
+    {
+     "id": "J28-r2-selectie-9B",
+     "caz": "J28",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600165
+    },
+    {
+     "id": "W19-r2-selectie-9B",
+     "caz": "W19",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600327
+    },
+    {
+     "id": "W19-r2-mesaj-9B",
+     "caz": "W19",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600326
+    },
+    {
+     "id": "W35-r3-mesaj-9B",
+     "caz": "W35",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600424
+    },
+    {
+     "id": "W35-r3-selectie-9B",
+     "caz": "W35",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600425
+    },
+    {
+     "id": "W11-r3-selectie-9B",
+     "caz": "W11",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600281
+    },
+    {
+     "id": "W11-r3-mesaj-9B",
+     "caz": "W11",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600280
+    },
+    {
+     "id": "W31-r3-selectie-9B",
+     "caz": "W31",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600401
+    },
+    {
+     "id": "W31-r3-mesaj-9B",
+     "caz": "W31",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600400
+    },
+    {
+     "id": "W35-r1-mesaj-9B",
+     "caz": "W35",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600420
+    },
+    {
+     "id": "W35-r1-selectie-9B",
+     "caz": "W35",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600421
+    },
+    {
+     "id": "J04-r2-selectie-9B",
+     "caz": "J04",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600021
+    },
+    {
+     "id": "J04-r2-mesaj-9B",
+     "caz": "J04",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600020
+    },
+    {
+     "id": "W17-r3-mesaj-9B",
+     "caz": "W17",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600316
+    },
+    {
+     "id": "W17-r3-selectie-9B",
+     "caz": "W17",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600317
+    },
+    {
+     "id": "W34-r3-selectie-9B",
+     "caz": "W34",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600419
+    },
+    {
+     "id": "W34-r3-mesaj-9B",
+     "caz": "W34",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600418
+    },
+    {
+     "id": "W04-r3-mesaj-9B",
+     "caz": "W04",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600238
+    },
+    {
+     "id": "W04-r3-selectie-9B",
+     "caz": "W04",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600239
+    },
+    {
+     "id": "W30-r1-selectie-9B",
+     "caz": "W30",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600391
+    },
+    {
+     "id": "W30-r1-mesaj-9B",
+     "caz": "W30",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600390
+    },
+    {
+     "id": "J21-r2-mesaj-9B",
+     "caz": "J21",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600122
+    },
+    {
+     "id": "J21-r2-selectie-9B",
+     "caz": "J21",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600123
+    },
+    {
+     "id": "J20-r2-mesaj-9B",
+     "caz": "J20",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600116
+    },
+    {
+     "id": "J20-r2-selectie-9B",
+     "caz": "J20",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600117
+    },
+    {
+     "id": "J24-r3-mesaj-9B",
+     "caz": "J24",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600142
+    },
+    {
+     "id": "J24-r3-selectie-9B",
+     "caz": "J24",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600143
+    },
+    {
+     "id": "J15-r1-selectie-9B",
+     "caz": "J15",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600085
+    },
+    {
+     "id": "J15-r1-mesaj-9B",
+     "caz": "J15",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600084
+    },
+    {
+     "id": "J31-r1-mesaj-9B",
+     "caz": "J31",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600180
+    },
+    {
+     "id": "J31-r1-selectie-9B",
+     "caz": "J31",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600181
+    },
+    {
+     "id": "W28-r2-selectie-9B",
+     "caz": "W28",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600381
+    },
+    {
+     "id": "W28-r2-mesaj-9B",
+     "caz": "W28",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600380
+    },
+    {
+     "id": "W04-r2-selectie-9B",
+     "caz": "W04",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600237
+    },
+    {
+     "id": "W04-r2-mesaj-9B",
+     "caz": "W04",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600236
+    },
+    {
+     "id": "J19-r2-selectie-9B",
+     "caz": "J19",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600111
+    },
+    {
+     "id": "J19-r2-mesaj-9B",
+     "caz": "J19",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600110
+    },
+    {
+     "id": "J17-r2-selectie-9B",
+     "caz": "J17",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600099
+    },
+    {
+     "id": "J17-r2-mesaj-9B",
+     "caz": "J17",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600098
+    },
+    {
+     "id": "J20-r3-selectie-9B",
+     "caz": "J20",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600119
+    },
+    {
+     "id": "J20-r3-mesaj-9B",
+     "caz": "J20",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600118
+    },
+    {
+     "id": "J08-r1-selectie-9B",
+     "caz": "J08",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600043
+    },
+    {
+     "id": "J08-r1-mesaj-9B",
+     "caz": "J08",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600042
+    },
+    {
+     "id": "J22-r2-mesaj-9B",
+     "caz": "J22",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600128
+    },
+    {
+     "id": "J22-r2-selectie-9B",
+     "caz": "J22",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600129
+    },
+    {
+     "id": "W09-r3-mesaj-9B",
+     "caz": "W09",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600268
+    },
+    {
+     "id": "W09-r3-selectie-9B",
+     "caz": "W09",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600269
+    },
+    {
+     "id": "J09-r1-selectie-9B",
+     "caz": "J09",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600049
+    },
+    {
+     "id": "J09-r1-mesaj-9B",
+     "caz": "J09",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600048
+    },
+    {
+     "id": "J33-r1-mesaj-9B",
+     "caz": "J33",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600192
+    },
+    {
+     "id": "J33-r1-selectie-9B",
+     "caz": "J33",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600193
+    },
+    {
+     "id": "J35-r2-selectie-9B",
+     "caz": "J35",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600207
+    },
+    {
+     "id": "J35-r2-mesaj-9B",
+     "caz": "J35",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600206
+    },
+    {
+     "id": "W19-r3-mesaj-9B",
+     "caz": "W19",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600328
+    },
+    {
+     "id": "W19-r3-selectie-9B",
+     "caz": "W19",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600329
+    },
+    {
+     "id": "J03-r1-mesaj-9B",
+     "caz": "J03",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600012
+    },
+    {
+     "id": "J03-r1-selectie-9B",
+     "caz": "J03",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600013
+    },
+    {
+     "id": "J08-r3-mesaj-9B",
+     "caz": "J08",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600046
+    },
+    {
+     "id": "J08-r3-selectie-9B",
+     "caz": "J08",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600047
+    },
+    {
+     "id": "J12-r1-selectie-9B",
+     "caz": "J12",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600067
+    },
+    {
+     "id": "J12-r1-mesaj-9B",
+     "caz": "J12",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600066
+    },
+    {
+     "id": "J03-r2-selectie-9B",
+     "caz": "J03",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600015
+    },
+    {
+     "id": "J03-r2-mesaj-9B",
+     "caz": "J03",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600014
+    },
+    {
+     "id": "J04-r1-mesaj-9B",
+     "caz": "J04",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600018
+    },
+    {
+     "id": "J04-r1-selectie-9B",
+     "caz": "J04",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600019
+    },
+    {
+     "id": "W01-r1-selectie-9B",
+     "caz": "W01",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600217
+    },
+    {
+     "id": "W01-r1-mesaj-9B",
+     "caz": "W01",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600216
+    },
+    {
+     "id": "J28-r1-selectie-9B",
+     "caz": "J28",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600163
+    },
+    {
+     "id": "J28-r1-mesaj-9B",
+     "caz": "J28",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600162
+    },
+    {
+     "id": "J03-r3-selectie-9B",
+     "caz": "J03",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600017
+    },
+    {
+     "id": "J03-r3-mesaj-9B",
+     "caz": "J03",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600016
+    },
+    {
+     "id": "W32-r1-mesaj-9B",
+     "caz": "W32",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600402
+    },
+    {
+     "id": "W32-r1-selectie-9B",
+     "caz": "W32",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600403
+    },
+    {
+     "id": "J21-r1-selectie-9B",
+     "caz": "J21",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600121
+    },
+    {
+     "id": "J21-r1-mesaj-9B",
+     "caz": "J21",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600120
+    },
+    {
+     "id": "W11-r1-selectie-9B",
+     "caz": "W11",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600277
+    },
+    {
+     "id": "W11-r1-mesaj-9B",
+     "caz": "W11",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600276
+    },
+    {
+     "id": "W12-r2-mesaj-9B",
+     "caz": "W12",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600284
+    },
+    {
+     "id": "W12-r2-selectie-9B",
+     "caz": "W12",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600285
+    },
+    {
+     "id": "W01-r3-mesaj-9B",
+     "caz": "W01",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600220
+    },
+    {
+     "id": "W01-r3-selectie-9B",
+     "caz": "W01",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600221
+    },
+    {
+     "id": "W19-r1-mesaj-9B",
+     "caz": "W19",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600324
+    },
+    {
+     "id": "W19-r1-selectie-9B",
+     "caz": "W19",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600325
+    },
+    {
+     "id": "W05-r2-mesaj-9B",
+     "caz": "W05",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600242
+    },
+    {
+     "id": "W05-r2-selectie-9B",
+     "caz": "W05",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600243
+    },
+    {
+     "id": "W30-r2-selectie-9B",
+     "caz": "W30",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600393
+    },
+    {
+     "id": "W30-r2-mesaj-9B",
+     "caz": "W30",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600392
+    },
+    {
+     "id": "J10-r3-selectie-9B",
+     "caz": "J10",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600059
+    },
+    {
+     "id": "J10-r3-mesaj-9B",
+     "caz": "J10",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600058
+    },
+    {
+     "id": "W15-r1-selectie-9B",
+     "caz": "W15",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600301
+    },
+    {
+     "id": "W15-r1-mesaj-9B",
+     "caz": "W15",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600300
+    },
+    {
+     "id": "W16-r1-mesaj-9B",
+     "caz": "W16",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600306
+    },
+    {
+     "id": "W16-r1-selectie-9B",
+     "caz": "W16",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600307
+    },
+    {
+     "id": "W32-r3-mesaj-9B",
+     "caz": "W32",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600406
+    },
+    {
+     "id": "W32-r3-selectie-9B",
+     "caz": "W32",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600407
+    },
+    {
+     "id": "J18-r1-selectie-9B",
+     "caz": "J18",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600103
+    },
+    {
+     "id": "J18-r1-mesaj-9B",
+     "caz": "J18",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600102
+    },
+    {
+     "id": "W29-r1-selectie-9B",
+     "caz": "W29",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600385
+    },
+    {
+     "id": "W29-r1-mesaj-9B",
+     "caz": "W29",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600384
+    },
+    {
+     "id": "W29-r3-selectie-9B",
+     "caz": "W29",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600389
+    },
+    {
+     "id": "W29-r3-mesaj-9B",
+     "caz": "W29",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600388
+    },
+    {
+     "id": "J18-r3-selectie-9B",
+     "caz": "J18",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600107
+    },
+    {
+     "id": "J18-r3-mesaj-9B",
+     "caz": "J18",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600106
+    },
+    {
+     "id": "J14-r3-selectie-9B",
+     "caz": "J14",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600083
+    },
+    {
+     "id": "J14-r3-mesaj-9B",
+     "caz": "J14",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600082
+    },
+    {
+     "id": "W02-r1-mesaj-9B",
+     "caz": "W02",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600222
+    },
+    {
+     "id": "W02-r1-selectie-9B",
+     "caz": "W02",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600223
+    },
+    {
+     "id": "W13-r3-selectie-9B",
+     "caz": "W13",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600293
+    },
+    {
+     "id": "W13-r3-mesaj-9B",
+     "caz": "W13",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600292
+    },
+    {
+     "id": "W21-r1-mesaj-9B",
+     "caz": "W21",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600336
+    },
+    {
+     "id": "W21-r1-selectie-9B",
+     "caz": "W21",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600337
+    },
+    {
+     "id": "J02-r3-selectie-9B",
+     "caz": "J02",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600011
+    },
+    {
+     "id": "J02-r3-mesaj-9B",
+     "caz": "J02",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600010
+    },
+    {
+     "id": "W05-r1-mesaj-9B",
+     "caz": "W05",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600240
+    },
+    {
+     "id": "W05-r1-selectie-9B",
+     "caz": "W05",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600241
+    },
+    {
+     "id": "W26-r3-selectie-9B",
+     "caz": "W26",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600371
+    },
+    {
+     "id": "W26-r3-mesaj-9B",
+     "caz": "W26",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600370
+    },
+    {
+     "id": "W06-r3-mesaj-9B",
+     "caz": "W06",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600250
+    },
+    {
+     "id": "W06-r3-selectie-9B",
+     "caz": "W06",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600251
+    },
+    {
+     "id": "J11-r2-selectie-9B",
+     "caz": "J11",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600063
+    },
+    {
+     "id": "J11-r2-mesaj-9B",
+     "caz": "J11",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600062
+    },
+    {
+     "id": "W08-r1-mesaj-9B",
+     "caz": "W08",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600258
+    },
+    {
+     "id": "W08-r1-selectie-9B",
+     "caz": "W08",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600259
+    },
+    {
+     "id": "W09-r2-selectie-9B",
+     "caz": "W09",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600267
+    },
+    {
+     "id": "W09-r2-mesaj-9B",
+     "caz": "W09",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600266
+    },
+    {
+     "id": "W08-r2-mesaj-9B",
+     "caz": "W08",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600260
+    },
+    {
+     "id": "W08-r2-selectie-9B",
+     "caz": "W08",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600261
+    },
+    {
+     "id": "W12-r3-selectie-9B",
+     "caz": "W12",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600287
+    },
+    {
+     "id": "W12-r3-mesaj-9B",
+     "caz": "W12",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600286
+    },
+    {
+     "id": "W10-r1-mesaj-9B",
+     "caz": "W10",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600270
+    },
+    {
+     "id": "W10-r1-selectie-9B",
+     "caz": "W10",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600271
+    },
+    {
+     "id": "J23-r3-mesaj-9B",
+     "caz": "J23",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600136
+    },
+    {
+     "id": "J23-r3-selectie-9B",
+     "caz": "J23",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600137
+    },
+    {
+     "id": "J32-r1-mesaj-9B",
+     "caz": "J32",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600186
+    },
+    {
+     "id": "J32-r1-selectie-9B",
+     "caz": "J32",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600187
+    },
+    {
+     "id": "J32-r3-mesaj-9B",
+     "caz": "J32",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600190
+    },
+    {
+     "id": "J32-r3-selectie-9B",
+     "caz": "J32",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600191
+    },
+    {
+     "id": "W14-r2-selectie-9B",
+     "caz": "W14",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600297
+    },
+    {
+     "id": "W14-r2-mesaj-9B",
+     "caz": "W14",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600296
+    },
+    {
+     "id": "J24-r2-selectie-9B",
+     "caz": "J24",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600141
+    },
+    {
+     "id": "J24-r2-mesaj-9B",
+     "caz": "J24",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600140
+    },
+    {
+     "id": "W20-r3-mesaj-9B",
+     "caz": "W20",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600334
+    },
+    {
+     "id": "W20-r3-selectie-9B",
+     "caz": "W20",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600335
+    },
+    {
+     "id": "W33-r2-selectie-9B",
+     "caz": "W33",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600411
+    },
+    {
+     "id": "W33-r2-mesaj-9B",
+     "caz": "W33",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600410
+    },
+    {
+     "id": "J12-r2-mesaj-9B",
+     "caz": "J12",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600068
+    },
+    {
+     "id": "J12-r2-selectie-9B",
+     "caz": "J12",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600069
+    },
+    {
+     "id": "J16-r3-selectie-9B",
+     "caz": "J16",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600095
+    },
+    {
+     "id": "J16-r3-mesaj-9B",
+     "caz": "J16",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600094
+    },
+    {
+     "id": "J20-r1-selectie-9B",
+     "caz": "J20",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600115
+    },
+    {
+     "id": "J20-r1-mesaj-9B",
+     "caz": "J20",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600114
+    },
+    {
+     "id": "J36-r2-mesaj-9B",
+     "caz": "J36",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600212
+    },
+    {
+     "id": "J36-r2-selectie-9B",
+     "caz": "J36",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600213
+    },
+    {
+     "id": "J13-r1-selectie-9B",
+     "caz": "J13",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600073
+    },
+    {
+     "id": "J13-r1-mesaj-9B",
+     "caz": "J13",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600072
+    },
+    {
+     "id": "W22-r1-selectie-9B",
+     "caz": "W22",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600343
+    },
+    {
+     "id": "W22-r1-mesaj-9B",
+     "caz": "W22",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600342
+    },
+    {
+     "id": "J12-r3-selectie-9B",
+     "caz": "J12",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600071
+    },
+    {
+     "id": "J12-r3-mesaj-9B",
+     "caz": "J12",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600070
+    },
+    {
+     "id": "J30-r2-mesaj-9B",
+     "caz": "J30",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600176
+    },
+    {
+     "id": "J30-r2-selectie-9B",
+     "caz": "J30",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600177
+    },
+    {
+     "id": "J30-r3-mesaj-9B",
+     "caz": "J30",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600178
+    },
+    {
+     "id": "J30-r3-selectie-9B",
+     "caz": "J30",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600179
+    },
+    {
+     "id": "W28-r3-mesaj-9B",
+     "caz": "W28",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600382
+    },
+    {
+     "id": "W28-r3-selectie-9B",
+     "caz": "W28",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600383
+    },
+    {
+     "id": "W23-r3-selectie-9B",
+     "caz": "W23",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600353
+    },
+    {
+     "id": "W23-r3-mesaj-9B",
+     "caz": "W23",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600352
+    },
+    {
+     "id": "W23-r1-mesaj-9B",
+     "caz": "W23",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600348
+    },
+    {
+     "id": "W23-r1-selectie-9B",
+     "caz": "W23",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600349
+    },
+    {
+     "id": "W10-r3-mesaj-9B",
+     "caz": "W10",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600274
+    },
+    {
+     "id": "W10-r3-selectie-9B",
+     "caz": "W10",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600275
+    },
+    {
+     "id": "J11-r3-selectie-9B",
+     "caz": "J11",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600065
+    },
+    {
+     "id": "J11-r3-mesaj-9B",
+     "caz": "J11",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600064
+    },
+    {
+     "id": "W13-r2-mesaj-9B",
+     "caz": "W13",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600290
+    },
+    {
+     "id": "W13-r2-selectie-9B",
+     "caz": "W13",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600291
+    },
+    {
+     "id": "J19-r3-mesaj-9B",
+     "caz": "J19",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600112
+    },
+    {
+     "id": "J19-r3-selectie-9B",
+     "caz": "J19",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600113
+    },
+    {
+     "id": "W17-r1-selectie-9B",
+     "caz": "W17",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600313
+    },
+    {
+     "id": "W17-r1-mesaj-9B",
+     "caz": "W17",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600312
+    },
+    {
+     "id": "J13-r3-selectie-9B",
+     "caz": "J13",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600077
+    },
+    {
+     "id": "J13-r3-mesaj-9B",
+     "caz": "J13",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600076
+    },
+    {
+     "id": "W24-r1-selectie-9B",
+     "caz": "W24",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600355
+    },
+    {
+     "id": "W24-r1-mesaj-9B",
+     "caz": "W24",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600354
+    },
+    {
+     "id": "J29-r3-selectie-9B",
+     "caz": "J29",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600173
+    },
+    {
+     "id": "J29-r3-mesaj-9B",
+     "caz": "J29",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600172
+    },
+    {
+     "id": "W02-r3-selectie-9B",
+     "caz": "W02",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600227
+    },
+    {
+     "id": "W02-r3-mesaj-9B",
+     "caz": "W02",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600226
+    },
+    {
+     "id": "J23-r2-selectie-9B",
+     "caz": "J23",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600135
+    },
+    {
+     "id": "J23-r2-mesaj-9B",
+     "caz": "J23",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600134
+    },
+    {
+     "id": "W18-r3-mesaj-9B",
+     "caz": "W18",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600322
+    },
+    {
+     "id": "W18-r3-selectie-9B",
+     "caz": "W18",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600323
+    },
+    {
+     "id": "W07-r1-selectie-9B",
+     "caz": "W07",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600253
+    },
+    {
+     "id": "W07-r1-mesaj-9B",
+     "caz": "W07",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600252
+    },
+    {
+     "id": "J04-r3-mesaj-9B",
+     "caz": "J04",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600022
+    },
+    {
+     "id": "J04-r3-selectie-9B",
+     "caz": "J04",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600023
+    },
+    {
+     "id": "J18-r2-selectie-9B",
+     "caz": "J18",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600105
+    },
+    {
+     "id": "J18-r2-mesaj-9B",
+     "caz": "J18",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600104
+    },
+    {
+     "id": "J26-r1-selectie-9B",
+     "caz": "J26",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600151
+    },
+    {
+     "id": "J26-r1-mesaj-9B",
+     "caz": "J26",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600150
+    },
+    {
+     "id": "J29-r2-mesaj-9B",
+     "caz": "J29",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600170
+    },
+    {
+     "id": "J29-r2-selectie-9B",
+     "caz": "J29",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600171
+    },
+    {
+     "id": "W33-r3-mesaj-9B",
+     "caz": "W33",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600412
+    },
+    {
+     "id": "W33-r3-selectie-9B",
+     "caz": "W33",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600413
+    },
+    {
+     "id": "J14-r1-mesaj-9B",
+     "caz": "J14",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600078
+    },
+    {
+     "id": "J14-r1-selectie-9B",
+     "caz": "J14",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600079
+    },
+    {
+     "id": "J27-r1-mesaj-9B",
+     "caz": "J27",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600156
+    },
+    {
+     "id": "J27-r1-selectie-9B",
+     "caz": "J27",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600157
+    },
+    {
+     "id": "W03-r2-selectie-9B",
+     "caz": "W03",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600231
+    },
+    {
+     "id": "W03-r2-mesaj-9B",
+     "caz": "W03",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600230
+    },
+    {
+     "id": "J05-r1-mesaj-9B",
+     "caz": "J05",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600024
+    },
+    {
+     "id": "J05-r1-selectie-9B",
+     "caz": "J05",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600025
+    },
+    {
+     "id": "W12-r1-selectie-9B",
+     "caz": "W12",
+     "repetare": 1,
+     "sarcina": "selectie",
+     "seed": 581600283
+    },
+    {
+     "id": "W12-r1-mesaj-9B",
+     "caz": "W12",
+     "repetare": 1,
+     "sarcina": "mesaj",
+     "seed": 581600282
+    },
+    {
+     "id": "J26-r2-mesaj-9B",
+     "caz": "J26",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600152
+    },
+    {
+     "id": "J26-r2-selectie-9B",
+     "caz": "J26",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600153
+    },
+    {
+     "id": "W29-r2-selectie-9B",
+     "caz": "W29",
+     "repetare": 2,
+     "sarcina": "selectie",
+     "seed": 581600387
+    },
+    {
+     "id": "W29-r2-mesaj-9B",
+     "caz": "W29",
+     "repetare": 2,
+     "sarcina": "mesaj",
+     "seed": 581600386
+    },
+    {
+     "id": "J26-r3-mesaj-9B",
+     "caz": "J26",
+     "repetare": 3,
+     "sarcina": "mesaj",
+     "seed": 581600154
+    },
+    {
+     "id": "J26-r3-selectie-9B",
+     "caz": "J26",
+     "repetare": 3,
+     "sarcina": "selectie",
+     "seed": 581600155
+    }
+   ]
+  },
+  {
+   "bloc": 3,
+   "model": "S",
+   "model_id": "claude-sonnet-5-5",
+   "tip": "api",
+   "rulari": [
+    {
+     "id": "J24-r1-selectie-S",
+     "caz": "J24",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J07-r1-selectie-S",
+     "caz": "J07",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J28-r3-selectie-S",
+     "caz": "J28",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J25-r2-selectie-S",
+     "caz": "J25",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J22-r3-selectie-S",
+     "caz": "J22",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J22-r2-selectie-S",
+     "caz": "J22",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W23-r2-selectie-S",
+     "caz": "W23",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J05-r1-selectie-S",
+     "caz": "J05",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W17-r2-selectie-S",
+     "caz": "W17",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J14-r2-selectie-S",
+     "caz": "J14",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J01-r3-selectie-S",
+     "caz": "J01",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J17-r2-selectie-S",
+     "caz": "J17",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W27-r2-selectie-S",
+     "caz": "W27",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J14-r3-selectie-S",
+     "caz": "J14",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W01-r3-selectie-S",
+     "caz": "W01",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W34-r2-selectie-S",
+     "caz": "W34",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J19-r2-selectie-S",
+     "caz": "J19",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J32-r1-selectie-S",
+     "caz": "J32",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J29-r1-selectie-S",
+     "caz": "J29",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W21-r2-selectie-S",
+     "caz": "W21",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J25-r3-selectie-S",
+     "caz": "J25",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J13-r3-selectie-S",
+     "caz": "J13",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J17-r3-selectie-S",
+     "caz": "J17",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J21-r1-selectie-S",
+     "caz": "J21",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J30-r1-selectie-S",
+     "caz": "J30",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J20-r3-selectie-S",
+     "caz": "J20",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W08-r1-selectie-S",
+     "caz": "W08",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J10-r1-selectie-S",
+     "caz": "J10",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J22-r1-selectie-S",
+     "caz": "J22",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W33-r2-selectie-S",
+     "caz": "W33",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W15-r2-selectie-S",
+     "caz": "W15",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W28-r1-selectie-S",
+     "caz": "W28",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W14-r3-selectie-S",
+     "caz": "W14",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W21-r1-selectie-S",
+     "caz": "W21",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W03-r3-selectie-S",
+     "caz": "W03",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J09-r3-selectie-S",
+     "caz": "J09",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J12-r1-selectie-S",
+     "caz": "J12",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J30-r3-selectie-S",
+     "caz": "J30",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W25-r3-selectie-S",
+     "caz": "W25",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J15-r2-selectie-S",
+     "caz": "J15",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W29-r1-selectie-S",
+     "caz": "W29",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J29-r2-selectie-S",
+     "caz": "J29",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W15-r3-selectie-S",
+     "caz": "W15",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J34-r1-selectie-S",
+     "caz": "J34",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J28-r1-selectie-S",
+     "caz": "J28",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J30-r2-selectie-S",
+     "caz": "J30",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W08-r3-selectie-S",
+     "caz": "W08",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J09-r2-selectie-S",
+     "caz": "J09",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J14-r1-selectie-S",
+     "caz": "J14",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J03-r1-selectie-S",
+     "caz": "J03",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W03-r2-selectie-S",
+     "caz": "W03",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J15-r3-selectie-S",
+     "caz": "J15",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J23-r1-selectie-S",
+     "caz": "J23",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W24-r1-selectie-S",
+     "caz": "W24",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W20-r2-selectie-S",
+     "caz": "W20",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J18-r2-selectie-S",
+     "caz": "J18",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J05-r3-selectie-S",
+     "caz": "J05",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W17-r1-selectie-S",
+     "caz": "W17",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W13-r2-selectie-S",
+     "caz": "W13",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J29-r3-selectie-S",
+     "caz": "J29",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W35-r1-selectie-S",
+     "caz": "W35",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J36-r3-selectie-S",
+     "caz": "J36",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J23-r3-selectie-S",
+     "caz": "J23",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J16-r2-selectie-S",
+     "caz": "J16",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W22-r3-selectie-S",
+     "caz": "W22",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W21-r3-selectie-S",
+     "caz": "W21",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W29-r3-selectie-S",
+     "caz": "W29",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J16-r1-selectie-S",
+     "caz": "J16",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J03-r3-selectie-S",
+     "caz": "J03",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J33-r1-selectie-S",
+     "caz": "J33",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W06-r1-selectie-S",
+     "caz": "W06",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J18-r1-selectie-S",
+     "caz": "J18",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J07-r2-selectie-S",
+     "caz": "J07",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J36-r1-selectie-S",
+     "caz": "J36",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J16-r3-selectie-S",
+     "caz": "J16",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W16-r2-selectie-S",
+     "caz": "W16",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W11-r3-selectie-S",
+     "caz": "W11",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J23-r2-selectie-S",
+     "caz": "J23",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W04-r2-selectie-S",
+     "caz": "W04",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J36-r2-selectie-S",
+     "caz": "J36",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W01-r1-selectie-S",
+     "caz": "W01",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W33-r1-selectie-S",
+     "caz": "W33",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W18-r1-selectie-S",
+     "caz": "W18",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W12-r1-selectie-S",
+     "caz": "W12",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J04-r1-selectie-S",
+     "caz": "J04",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J05-r2-selectie-S",
+     "caz": "J05",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W06-r2-selectie-S",
+     "caz": "W06",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W02-r2-selectie-S",
+     "caz": "W02",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W11-r1-selectie-S",
+     "caz": "W11",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J10-r3-selectie-S",
+     "caz": "J10",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J21-r2-selectie-S",
+     "caz": "J21",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J31-r2-selectie-S",
+     "caz": "J31",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J01-r2-selectie-S",
+     "caz": "J01",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W25-r2-selectie-S",
+     "caz": "W25",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J11-r3-selectie-S",
+     "caz": "J11",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W25-r1-selectie-S",
+     "caz": "W25",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W14-r1-selectie-S",
+     "caz": "W14",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W07-r2-selectie-S",
+     "caz": "W07",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J08-r3-selectie-S",
+     "caz": "J08",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J24-r3-selectie-S",
+     "caz": "J24",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J04-r3-selectie-S",
+     "caz": "J04",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J19-r1-selectie-S",
+     "caz": "J19",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W31-r3-selectie-S",
+     "caz": "W31",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J20-r1-selectie-S",
+     "caz": "J20",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J32-r3-selectie-S",
+     "caz": "J32",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W05-r2-selectie-S",
+     "caz": "W05",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W33-r3-selectie-S",
+     "caz": "W33",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J26-r1-selectie-S",
+     "caz": "J26",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W35-r2-selectie-S",
+     "caz": "W35",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J02-r1-selectie-S",
+     "caz": "J02",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W30-r1-selectie-S",
+     "caz": "W30",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J33-r3-selectie-S",
+     "caz": "J33",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W19-r1-selectie-S",
+     "caz": "W19",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W09-r3-selectie-S",
+     "caz": "W09",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J33-r2-selectie-S",
+     "caz": "J33",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J31-r3-selectie-S",
+     "caz": "J31",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W03-r1-selectie-S",
+     "caz": "W03",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W07-r1-selectie-S",
+     "caz": "W07",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J31-r1-selectie-S",
+     "caz": "J31",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W20-r1-selectie-S",
+     "caz": "W20",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J01-r1-selectie-S",
+     "caz": "J01",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J09-r1-selectie-S",
+     "caz": "J09",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W26-r2-selectie-S",
+     "caz": "W26",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W27-r1-selectie-S",
+     "caz": "W27",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W34-r3-selectie-S",
+     "caz": "W34",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W31-r2-selectie-S",
+     "caz": "W31",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J10-r2-selectie-S",
+     "caz": "J10",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W19-r2-selectie-S",
+     "caz": "W19",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J06-r2-selectie-S",
+     "caz": "J06",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J32-r2-selectie-S",
+     "caz": "J32",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W26-r1-selectie-S",
+     "caz": "W26",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W05-r1-selectie-S",
+     "caz": "W05",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W14-r2-selectie-S",
+     "caz": "W14",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J24-r2-selectie-S",
+     "caz": "J24",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J15-r1-selectie-S",
+     "caz": "J15",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W27-r3-selectie-S",
+     "caz": "W27",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J34-r3-selectie-S",
+     "caz": "J34",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J26-r3-selectie-S",
+     "caz": "J26",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W10-r2-selectie-S",
+     "caz": "W10",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W22-r1-selectie-S",
+     "caz": "W22",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W30-r2-selectie-S",
+     "caz": "W30",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J35-r1-selectie-S",
+     "caz": "J35",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W11-r2-selectie-S",
+     "caz": "W11",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J06-r1-selectie-S",
+     "caz": "J06",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J27-r3-selectie-S",
+     "caz": "J27",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W34-r1-selectie-S",
+     "caz": "W34",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J11-r1-selectie-S",
+     "caz": "J11",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W01-r2-selectie-S",
+     "caz": "W01",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J35-r2-selectie-S",
+     "caz": "J35",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W12-r2-selectie-S",
+     "caz": "W12",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J34-r2-selectie-S",
+     "caz": "J34",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J06-r3-selectie-S",
+     "caz": "J06",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W13-r1-selectie-S",
+     "caz": "W13",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W16-r3-selectie-S",
+     "caz": "W16",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W35-r3-selectie-S",
+     "caz": "W35",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W15-r1-selectie-S",
+     "caz": "W15",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J35-r3-selectie-S",
+     "caz": "J35",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W24-r2-selectie-S",
+     "caz": "W24",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J21-r3-selectie-S",
+     "caz": "J21",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W36-r3-selectie-S",
+     "caz": "W36",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W32-r2-selectie-S",
+     "caz": "W32",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W20-r3-selectie-S",
+     "caz": "W20",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W36-r1-selectie-S",
+     "caz": "W36",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W10-r1-selectie-S",
+     "caz": "W10",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W32-r3-selectie-S",
+     "caz": "W32",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W09-r1-selectie-S",
+     "caz": "W09",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J13-r1-selectie-S",
+     "caz": "J13",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W07-r3-selectie-S",
+     "caz": "W07",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J20-r2-selectie-S",
+     "caz": "J20",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J25-r1-selectie-S",
+     "caz": "J25",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W16-r1-selectie-S",
+     "caz": "W16",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W32-r1-selectie-S",
+     "caz": "W32",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J02-r3-selectie-S",
+     "caz": "J02",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J17-r1-selectie-S",
+     "caz": "J17",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W05-r3-selectie-S",
+     "caz": "W05",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J04-r2-selectie-S",
+     "caz": "J04",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W18-r2-selectie-S",
+     "caz": "W18",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W02-r1-selectie-S",
+     "caz": "W02",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W29-r2-selectie-S",
+     "caz": "W29",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W02-r3-selectie-S",
+     "caz": "W02",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W13-r3-selectie-S",
+     "caz": "W13",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J26-r2-selectie-S",
+     "caz": "J26",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J11-r2-selectie-S",
+     "caz": "J11",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W36-r2-selectie-S",
+     "caz": "W36",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W08-r2-selectie-S",
+     "caz": "W08",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W23-r3-selectie-S",
+     "caz": "W23",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J13-r2-selectie-S",
+     "caz": "J13",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W09-r2-selectie-S",
+     "caz": "W09",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W06-r3-selectie-S",
+     "caz": "W06",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W10-r3-selectie-S",
+     "caz": "W10",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J12-r3-selectie-S",
+     "caz": "J12",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W04-r3-selectie-S",
+     "caz": "W04",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J27-r2-selectie-S",
+     "caz": "J27",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W22-r2-selectie-S",
+     "caz": "W22",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J12-r2-selectie-S",
+     "caz": "J12",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W18-r3-selectie-S",
+     "caz": "W18",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J28-r2-selectie-S",
+     "caz": "J28",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W28-r2-selectie-S",
+     "caz": "W28",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J27-r1-selectie-S",
+     "caz": "J27",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W31-r1-selectie-S",
+     "caz": "W31",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J08-r2-selectie-S",
+     "caz": "J08",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W23-r1-selectie-S",
+     "caz": "W23",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W12-r3-selectie-S",
+     "caz": "W12",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J19-r3-selectie-S",
+     "caz": "J19",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W28-r3-selectie-S",
+     "caz": "W28",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W26-r3-selectie-S",
+     "caz": "W26",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W17-r3-selectie-S",
+     "caz": "W17",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W24-r3-selectie-S",
+     "caz": "W24",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J18-r3-selectie-S",
+     "caz": "J18",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J03-r2-selectie-S",
+     "caz": "J03",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W19-r3-selectie-S",
+     "caz": "W19",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J08-r1-selectie-S",
+     "caz": "J08",
+     "repetare": 1,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W30-r3-selectie-S",
+     "caz": "W30",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J07-r3-selectie-S",
+     "caz": "J07",
+     "repetare": 3,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "J02-r2-selectie-S",
+     "caz": "J02",
+     "repetare": 2,
+     "sarcina": "selectie"
+    },
+    {
+     "id": "W04-r1-selectie-S",
+     "caz": "W04",
+     "repetare": 1,
+     "sarcina": "selectie"
+    }
+   ]
+  }
+ ]
+}
