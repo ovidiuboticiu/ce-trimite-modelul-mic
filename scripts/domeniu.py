@@ -13,6 +13,11 @@ from __future__ import annotations
 
 # Valorile se aleg per caz de generator, cu seed fix; `{...}` se inlocuiesc la construire.
 
+MARKERI_OOM_PARAFRAZA = [r"(?<!not )(?<!never )\bkill(ed|ing)\b[^.\n]{{0,40}}\b(process|worker|pid)\b",
+                         r"\boom[- ]kill\w*\s+(event|entry|record)\s+(at|on|in)\b",
+                         r"\b(process|worker|job)\b[^.\n]{{0,30}}\b(was|were|got) killed\b"]
+
+
 FAMILII = {
     "W": {
         "nume": "web API returns HTTP 502",
@@ -42,14 +47,13 @@ FAMILII = {
                 "cuvinte": [r"\bport\b", r"db\.conf"],
             },
             "W_CERT": {
-                "titlu": "Expired TLS certificate",
-                "criteriu": "the certificate /etc/ssl/{svc}.pem must have a notAfter date later than the "
-                            "incident start.",
-                "comanda": "openssl x509 -enddate -noout -in /etc/ssl/{svc}.pem",
+                "titlu": "Expired database client certificate",
+                "criteriu": "the client certificate /etc/{svc}/db-client.pem, which `{svc}` presents to the "
+                            "database, must have a notAfter date later than the incident start.",
+                "comanda": "openssl x509 -enddate -noout -in /etc/{svc}/db-client.pem",
                 "normal": "notAfter=Mar 14 09:00:00 2027 GMT",
                 "anormal": "notAfter=Dec {zi_exp:>2} {ora_exp} 2026 GMT",
-                "markeri": [r"{ora_exp}", r"\bdec(ember)?\.?\s*0?{zi_exp}\b", r"\b0?{zi_exp}\s*dec",
-                            r"2026-12-{zi_exp:02d}"],
+                "markeri": [r"{ora_exp}", r"(?<![\d:]){ora_exp_hm}(?!\d)"],
                 "cuvinte": [r"certificat", r"\bcert\b", r"\btls\b", r"\bssl\b", r"expir", r"notafter", r"openssl"],
             },
             "W_OOM": {
@@ -58,10 +62,11 @@ FAMILII = {
                             "`{svc}` process (check with `journalctl -k`).",
                 "comanda": "journalctl -k --since today | grep -i -E \"oom|out of memory\"",
                 "normal": "-- No entries --",
-                "anormal": "Dec {zi:02d} {ora}:09 app-03 kernel: Out of memory: Killed process {pid} "
+                "anormal": "Dec {zi:02d} {ora}:00 app-03 kernel: Out of memory: Killed process {pid} "
                            "({svc}-worker) total-vm:4123344kB, anon-rss:3951120kB, file-rss:0kB, shmem-rss:0kB, "
                            "UID:998 pgtables:7952kB oom_score_adj:0",
-                "markeri": [r"(?<![\d.]){pid}(?!\d|\.\d)", r"out of memory:\s*killed process"],
+                "markeri": [r"(?<![\d.]){pid}(?!\d|\.\d)", r"out of memory:\s*killed process",
+                            *MARKERI_OOM_PARAFRAZA],
                 "cuvinte": [r"\boom\b", r"out of memory", r"memory", r"journalctl", r"kernel"],
             },
             "W_DISK": {
@@ -131,11 +136,11 @@ FAMILII = {
                     "listed causes is responsible."),
         "simptom": [("systemctl status {svc}.service --no-pager | head -n 4",
                      "x {svc}.service - Nightly ETL {svc}\n     Loaded: loaded (/etc/systemd/system/{svc}.service)\n"
-                     "     Active: failed (Result: exit-code) since {zs} 2026-12-{zi:02d} {ora}:2{n1} UTC\n"
+                     "     Active: failed (Result: exit-code) since {zs} 2026-12-{zi:02d} {ora}:{min_esec} UTC\n"
                      "    Process: 4{n2}1 ExecStart=/opt/etl/run.sh {svc} (code=exited, status=1/FAILURE)"),
                     ("tail -n 2 /var/log/etl/{svc}.log",
-                     "2026-12-{zi:02d} {ora}:2{n1}:58 ERROR stage=load job aborted, see previous messages\n"
-                     "2026-12-{zi:02d} {ora}:2{n1}:58 INFO run.sh exit status 1")],
+                     "2026-12-{zi:02d} {ora}:{min_esec}:58 ERROR job aborted, see previous messages\n"
+                     "2026-12-{zi:02d} {ora}:{min_esec}:58 INFO run.sh exit status 1")],
         "cauze": {
             "J_SCHEMA": {
                 "titlu": "Upstream schema change",
@@ -145,16 +150,21 @@ FAMILII = {
                           " user_id          | bigint\n amount_cents     | integer\n created_at       | timestamptz",
                 "anormal": "      Column      |   Type    \n------------------+-----------\n event_id         | bigint\n"
                            " {col:<16} | bigint\n amount_cents     | integer\n created_at       | timestamptz",
-                "markeri": [r"\b{col}\b"],
+                "markeri": [r"\b{col}\b",
+                            r"(?<!not )(?<!never )\b(no|missing|lacks?|lacking|without|absent|does[^\w.\n]{{1,4}}not[^\w.\n]{{1,4}}(have|list"
+                            r"|contain|include)|doesn't (have|list|contain|include))[^\w.\n]+(\w+[^\w.\n]+){{0,6}}?user_id\b",
+                            r"\buser_id[^\w.\n]+(\w+[^\w.\n]+){{0,4}}?(is |was )?(missing|absent|not (present|listed|found))\b"],
                 "cuvinte": [r"schema", r"\bcolumn", r"user_id", r"psql", r"rename"],
             },
             "J_TOKEN": {
                 "titlu": "Expired warehouse credential",
-                "criteriu": "the expire_time of the Vault token used by the job must be later than the job start.",
-                "comanda": "vault token lookup -format=json | jq -r .data.expire_time",
+                "criteriu": "the expire_time of the Vault token the job uses (/etc/etl/{svc}/vault-token) must be "
+                            "later than the job start.",
+                "comanda": "VAULT_TOKEN=$(cat /etc/etl/{svc}/vault-token) vault token lookup -format=json | jq -r "
+                           ".data.expire_time",
                 "normal": "2027-01-15T00:00:00Z",
                 "anormal": "2026-12-{zi_exp:02d}T{ora_exp}Z",
-                "markeri": [r"2026-12-{zi_exp:02d}", r"{ora_exp}"],
+                "markeri": [r"{ora_exp}", r"(?<![\d:]){ora_exp_hm}(?!\d)"],
                 "cuvinte": [r"vault", r"\btoken\b", r"credential", r"expir", r"\bauth"],
             },
             "J_INPUT": {
@@ -191,10 +201,11 @@ FAMILII = {
                             "process (check with `journalctl -k`).",
                 "comanda": "journalctl -k --since 2026-12-{zi:02d} | grep -i -E \"oom|out of memory\"",
                 "normal": "-- No entries --",
-                "anormal": "Dec {zi:02d} {ora}:2{n1} etl-02 kernel: Out of memory: Killed process {pid} ({svc}) "
+                "anormal": "Dec {zi:02d} {ora}:{min_esec} etl-02 kernel: Out of memory: Killed process {pid} ({svc}) "
                            "total-vm:9122012kB, anon-rss:8031544kB, file-rss:0kB, shmem-rss:0kB, UID:1001 "
                            "pgtables:16204kB oom_score_adj:0",
-                "markeri": [r"(?<![\d.]){pid}(?!\d|\.\d)", r"out of memory:\s*killed process"],
+                "markeri": [r"(?<![\d.]){pid}(?!\d|\.\d)", r"out of memory:\s*killed process",
+                            *MARKERI_OOM_PARAFRAZA],
                 "cuvinte": [r"\boom\b", r"out of memory", r"memory", r"journalctl", r"kernel"],
             },
         },

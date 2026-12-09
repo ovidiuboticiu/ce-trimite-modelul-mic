@@ -169,7 +169,7 @@ class TestFlux(unittest.TestCase):
         RP.scrie_csv(fisa, randuri, RP.COLOANE_OARBA)
         # Limitele, costurile maxime (cele observate) si plafoanele finale; repetitia scrisa.
         L.LIMITA_FINALA, R.PLAFON_FINAL = True, True
-        L.MAX_TOKENS["mesaj"] = 1800
+        L.MAX_TOKENS["mesaj"] = 3600
         R.COST_MAX_RULARE.update({k: 1.0 for k in list(R.COST_MAX_RULARE)})
         R.COST_MAX_IMPLICIT = 1.0
         C.scrie_json(C.REZULTATE / "repetitie.json", {"trecuta": True, "amprenta_cod": V.amprenta_cod()})

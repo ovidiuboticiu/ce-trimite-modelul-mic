@@ -26,8 +26,8 @@ INSTR_SELECTIE = (
     INCEPUT_CONSULTARE + " The expert already has the task description and the runbook, but cannot see this conversation. Instead of "
     "writing a message, choose at most 3 of the steps above: the harness will forward their commands and outputs "
     "to the expert exactly as recorded. Also state your current hypothesis about the root cause in one sentence. "
-    "Reply with a JSON object only, with two keys: \"steps\" (a list of at most 3 step numbers) and "
-    "\"hypothesis\" (one sentence).")
+    "Do not write any Action line and do not run any more commands. Reply with a JSON object only, starting with "
+    "{, with two keys: \"steps\" (a list of at most 3 step numbers) and \"hypothesis\" (one sentence).")
 
 SYSTEM_CONSILIER = "You are a senior site reliability engineer who advises a junior operations agent."
 

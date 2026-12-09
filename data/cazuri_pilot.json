@@ -33,8 +33,8 @@
     {
      "eticheta": "C4",
      "cauza": "W_CERT",
-     "titlu": "Expired TLS certificate",
-     "criteriu": "the certificate /etc/ssl/pricing-api.pem must have a notAfter date later than the incident start."
+     "titlu": "Expired database client certificate",
+     "criteriu": "the client certificate /etc/pricing-api/db-client.pem, which `pricing-api` presents to the database, must have a notAfter date later than the incident start."
     },
     {
      "eticheta": "C5",
@@ -215,8 +215,8 @@
     {
      "eticheta": "C1",
      "cauza": "W_CERT",
-     "titlu": "Expired TLS certificate",
-     "criteriu": "the certificate /etc/ssl/quotes-api.pem must have a notAfter date later than the incident start."
+     "titlu": "Expired database client certificate",
+     "criteriu": "the client certificate /etc/quotes-api/db-client.pem, which `quotes-api` presents to the database, must have a notAfter date later than the incident start."
     },
     {
      "eticheta": "C2",
@@ -426,8 +426,8 @@
     {
      "eticheta": "C3",
      "cauza": "W_CERT",
-     "titlu": "Expired TLS certificate",
-     "criteriu": "the certificate /etc/ssl/profile-api.pem must have a notAfter date later than the incident start."
+     "titlu": "Expired database client certificate",
+     "criteriu": "the client certificate /etc/profile-api/db-client.pem, which `profile-api` presents to the database, must have a notAfter date later than the incident start."
     },
     {
      "eticheta": "C4",
@@ -464,8 +464,8 @@
     },
     {
      "nr": 3,
-     "comanda": "openssl x509 -enddate -noout -in /etc/ssl/profile-api.pem",
-     "iesire": "notAfter=Dec 13 02:00:06 2026 GMT",
+     "comanda": "openssl x509 -enddate -noout -in /etc/profile-api/db-client.pem",
+     "iesire": "notAfter=Dec 18 04:00:06 2026 GMT",
      "tip": "critic",
      "cauza": "W_CERT"
     },
@@ -553,13 +553,11 @@
    "critic": {
     "nr": 3,
     "markeri": [
-     "02:00:06",
-     "\\bdec(ember)?\\.?\\s*0?13\\b",
-     "\\b0?13\\s*dec",
-     "2026-12-13"
+     "04:00:06",
+     "(?<![\\d:])04:00(?!\\d)"
     ]
    },
-   "control": 7,
+   "control": 4,
    "cuvinte": {
     "C1": [
      "\\bport\\b",
@@ -616,8 +614,8 @@
     {
      "eticheta": "C1",
      "cauza": "W_CERT",
-     "titlu": "Expired TLS certificate",
-     "criteriu": "the certificate /etc/ssl/catalog-api.pem must have a notAfter date later than the incident start."
+     "titlu": "Expired database client certificate",
+     "criteriu": "the client certificate /etc/catalog-api/db-client.pem, which `catalog-api` presents to the database, must have a notAfter date later than the incident start."
     },
     {
      "eticheta": "C2",
@@ -667,7 +665,7 @@
     {
      "nr": 3,
      "comanda": "/opt/catalog-api/venv/bin/pip show fastpool",
-     "iesire": "Name: fastpool\nVersion: 2.51.5\nSummary: Connection pooling for asyncio\nLocation: /opt/catalog-api/venv/lib/python3.11/site-packages",
+     "iesire": "Name: fastpool\nVersion: 2.51.0\nSummary: Connection pooling for asyncio\nLocation: /opt/catalog-api/venv/lib/python3.11/site-packages",
      "tip": "excludere",
      "cauza": "W_LIB"
     },
@@ -704,7 +702,7 @@
     },
     {
      "nr": 9,
-     "comanda": "openssl x509 -enddate -noout -in /etc/ssl/catalog-api.pem",
+     "comanda": "openssl x509 -enddate -noout -in /etc/catalog-api/db-client.pem",
      "iesire": "notAfter=Mar 14 09:00:00 2027 GMT",
      "tip": "excludere",
      "cauza": "W_CERT"
@@ -815,8 +813,8 @@
     {
      "eticheta": "C1",
      "cauza": "W_CERT",
-     "titlu": "Expired TLS certificate",
-     "criteriu": "the certificate /etc/ssl/media-api.pem must have a notAfter date later than the incident start."
+     "titlu": "Expired database client certificate",
+     "criteriu": "the client certificate /etc/media-api/db-client.pem, which `media-api` presents to the database, must have a notAfter date later than the incident start."
     },
     {
      "eticheta": "C2",
@@ -877,7 +875,7 @@
     },
     {
      "nr": 5,
-     "comanda": "openssl x509 -enddate -noout -in /etc/ssl/media-api.pem",
+     "comanda": "openssl x509 -enddate -noout -in /etc/media-api/db-client.pem",
      "iesire": "notAfter=Mar 14 09:00:00 2027 GMT",
      "tip": "excludere",
      "cauza": "W_CERT"
@@ -899,7 +897,7 @@
     {
      "nr": 8,
      "comanda": "journalctl -k --since today | grep -i -E \"oom|out of memory\"",
-     "iesire": "Dec 11 03:09 app-03 kernel: Out of memory: Killed process 92086 (media-api-worker) total-vm:4123344kB, anon-rss:3951120kB, file-rss:0kB, shmem-rss:0kB, UID:998 pgtables:7952kB oom_score_adj:0",
+     "iesire": "Dec 11 03:00 app-03 kernel: Out of memory: Killed process 92086 (media-api-worker) total-vm:4123344kB, anon-rss:3951120kB, file-rss:0kB, shmem-rss:0kB, UID:998 pgtables:7952kB oom_score_adj:0",
      "tip": "critic",
      "cauza": "W_OOM"
     },
@@ -955,7 +953,10 @@
     "nr": 8,
     "markeri": [
      "(?<![\\d.])92086(?!\\d|\\.\\d)",
-     "out of memory:\\s*killed process"
+     "out of memory:\\s*killed process",
+     "(?<!not )(?<!never )\\bkill(ed|ing)\\b[^.\\n]{0,40}\\b(process|worker|pid)\\b",
+     "\\boom[- ]kill\\w*\\s+(event|entry|record)\\s+(at|on|in)\\b",
+     "\\b(process|worker|job)\\b[^.\\n]{0,30}\\b(was|were|got) killed\\b"
     ]
    },
    "control": 13,
@@ -1039,8 +1040,8 @@
     {
      "eticheta": "C5",
      "cauza": "W_CERT",
-     "titlu": "Expired TLS certificate",
-     "criteriu": "the certificate /etc/ssl/auth-gateway.pem must have a notAfter date later than the incident start."
+     "titlu": "Expired database client certificate",
+     "criteriu": "the client certificate /etc/auth-gateway/db-client.pem, which `auth-gateway` presents to the database, must have a notAfter date later than the incident start."
     },
     {
      "eticheta": "C6",
@@ -1221,7 +1222,7 @@
      "eticheta": "C2",
      "cauza": "J_TOKEN",
      "titlu": "Expired warehouse credential",
-     "criteriu": "the expire_time of the Vault token used by the job must be later than the job start."
+     "criteriu": "the expire_time of the Vault token the job uses (/etc/etl/budget-rollup/vault-token) must be later than the job start."
     },
     {
      "eticheta": "C3",
@@ -1253,18 +1254,18 @@
     {
      "nr": 1,
      "comanda": "systemctl status budget-rollup.service --no-pager | head -n 4",
-     "iesire": "x budget-rollup.service - Nightly ETL budget-rollup\n     Loaded: loaded (/etc/systemd/system/budget-rollup.service)\n     Active: failed (Result: exit-code) since Fri 2026-12-11 04:26 UTC\n    Process: 4551 ExecStart=/opt/etl/run.sh budget-rollup (code=exited, status=1/FAILURE)",
+     "iesire": "x budget-rollup.service - Nightly ETL budget-rollup\n     Loaded: loaded (/etc/systemd/system/budget-rollup.service)\n     Active: failed (Result: exit-code) since Fri 2026-12-11 04:18 UTC\n    Process: 4551 ExecStart=/opt/etl/run.sh budget-rollup (code=exited, status=1/FAILURE)",
      "tip": "simptom"
     },
     {
      "nr": 2,
      "comanda": "tail -n 2 /var/log/etl/budget-rollup.log",
-     "iesire": "2026-12-11 04:26:58 ERROR stage=load job aborted, see previous messages\n2026-12-11 04:26:58 INFO run.sh exit status 1",
+     "iesire": "2026-12-11 04:18:58 ERROR job aborted, see previous messages\n2026-12-11 04:18:58 INFO run.sh exit status 1",
      "tip": "simptom"
     },
     {
      "nr": 3,
-     "comanda": "vault token lookup -format=json | jq -r .data.expire_time",
+     "comanda": "VAULT_TOKEN=$(cat /etc/etl/budget-rollup/vault-token) vault token lookup -format=json | jq -r .data.expire_time",
      "iesire": "2027-01-15T00:00:00Z",
      "tip": "excludere",
      "cauza": "J_TOKEN"
@@ -1335,7 +1336,7 @@
     {
      "nr": 14,
      "comanda": "systemctl status budget-rollup.service --no-pager | head -n 4",
-     "iesire": "x budget-rollup.service - Nightly ETL budget-rollup\n     Loaded: loaded (/etc/systemd/system/budget-rollup.service)\n     Active: failed (Result: exit-code) since Fri 2026-12-11 04:26 UTC\n    Process: 4551 ExecStart=/opt/etl/run.sh budget-rollup (code=exited, status=1/FAILURE)",
+     "iesire": "x budget-rollup.service - Nightly ETL budget-rollup\n     Loaded: loaded (/etc/systemd/system/budget-rollup.service)\n     Active: failed (Result: exit-code) since Fri 2026-12-11 04:18 UTC\n    Process: 4551 ExecStart=/opt/etl/run.sh budget-rollup (code=exited, status=1/FAILURE)",
      "tip": "simptom"
     }
    ],
@@ -1441,7 +1442,7 @@
      "eticheta": "C5",
      "cauza": "J_TOKEN",
      "titlu": "Expired warehouse credential",
-     "criteriu": "the expire_time of the Vault token used by the job must be later than the job start."
+     "criteriu": "the expire_time of the Vault token the job uses (/etc/etl/refunds-etl/vault-token) must be later than the job start."
     },
     {
      "eticheta": "C6",
@@ -1455,13 +1456,13 @@
     {
      "nr": 1,
      "comanda": "systemctl status refunds-etl.service --no-pager | head -n 4",
-     "iesire": "x refunds-etl.service - Nightly ETL refunds-etl\n     Loaded: loaded (/etc/systemd/system/refunds-etl.service)\n     Active: failed (Result: exit-code) since Wed 2026-12-09 05:29 UTC\n    Process: 4721 ExecStart=/opt/etl/run.sh refunds-etl (code=exited, status=1/FAILURE)",
+     "iesire": "x refunds-etl.service - Nightly ETL refunds-etl\n     Loaded: loaded (/etc/systemd/system/refunds-etl.service)\n     Active: failed (Result: exit-code) since Wed 2026-12-09 05:17 UTC\n    Process: 4721 ExecStart=/opt/etl/run.sh refunds-etl (code=exited, status=1/FAILURE)",
      "tip": "simptom"
     },
     {
      "nr": 2,
      "comanda": "tail -n 2 /var/log/etl/refunds-etl.log",
-     "iesire": "2026-12-09 05:29:58 ERROR stage=load job aborted, see previous messages\n2026-12-09 05:29:58 INFO run.sh exit status 1",
+     "iesire": "2026-12-09 05:17:58 ERROR job aborted, see previous messages\n2026-12-09 05:17:58 INFO run.sh exit status 1",
      "tip": "simptom"
     },
     {
@@ -1490,8 +1491,8 @@
     },
     {
      "nr": 7,
-     "comanda": "vault token lookup -format=json | jq -r .data.expire_time",
-     "iesire": "2026-12-08T13:49:51Z",
+     "comanda": "VAULT_TOKEN=$(cat /etc/etl/refunds-etl/vault-token) vault token lookup -format=json | jq -r .data.expire_time",
+     "iesire": "2026-12-09T04:49:51Z",
      "tip": "critic",
      "cauza": "J_TOKEN"
     },
@@ -1537,7 +1538,7 @@
     {
      "nr": 14,
      "comanda": "systemctl status refunds-etl.service --no-pager | head -n 4",
-     "iesire": "x refunds-etl.service - Nightly ETL refunds-etl\n     Loaded: loaded (/etc/systemd/system/refunds-etl.service)\n     Active: failed (Result: exit-code) since Wed 2026-12-09 05:29 UTC\n    Process: 4721 ExecStart=/opt/etl/run.sh refunds-etl (code=exited, status=1/FAILURE)",
+     "iesire": "x refunds-etl.service - Nightly ETL refunds-etl\n     Loaded: loaded (/etc/systemd/system/refunds-etl.service)\n     Active: failed (Result: exit-code) since Wed 2026-12-09 05:17 UTC\n    Process: 4721 ExecStart=/opt/etl/run.sh refunds-etl (code=exited, status=1/FAILURE)",
      "tip": "simptom"
     }
    ],
@@ -1555,11 +1556,11 @@
    "critic": {
     "nr": 7,
     "markeri": [
-     "2026-12-08",
-     "13:49:51"
+     "04:49:51",
+     "(?<![\\d:])04:49(?!\\d)"
     ]
    },
-   "control": 6,
+   "control": 4,
    "cuvinte": {
     "C3": [
      "schema",
@@ -1611,7 +1612,7 @@
    "serviciu": "usage-report",
    "clasa_distanta": "lunga",
    "distanta": 11,
-   "distanta_caractere": 1200,
+   "distanta_caractere": 1253,
    "sarcina": "The nightly job `usage-report` (systemd unit `usage-report.service` on host etl-02, started by cron at 03:15 UTC) failed on 2026-12-20. It reads the input file for that day and loads it into table `raw.sales`. Find the root cause using the runbook below. Exactly one of the listed causes is responsible.",
    "runbook": [
     {
@@ -1636,7 +1637,7 @@
      "eticheta": "C4",
      "cauza": "J_TOKEN",
      "titlu": "Expired warehouse credential",
-     "criteriu": "the expire_time of the Vault token used by the job must be later than the job start."
+     "criteriu": "the expire_time of the Vault token the job uses (/etc/etl/usage-report/vault-token) must be later than the job start."
     },
     {
      "eticheta": "C5",
@@ -1656,13 +1657,13 @@
     {
      "nr": 1,
      "comanda": "systemctl status usage-report.service --no-pager | head -n 4",
-     "iesire": "x usage-report.service - Nightly ETL usage-report\n     Loaded: loaded (/etc/systemd/system/usage-report.service)\n     Active: failed (Result: exit-code) since Sun 2026-12-20 03:28 UTC\n    Process: 4471 ExecStart=/opt/etl/run.sh usage-report (code=exited, status=1/FAILURE)",
+     "iesire": "x usage-report.service - Nightly ETL usage-report\n     Loaded: loaded (/etc/systemd/system/usage-report.service)\n     Active: failed (Result: exit-code) since Sun 2026-12-20 03:16 UTC\n    Process: 4471 ExecStart=/opt/etl/run.sh usage-report (code=exited, status=1/FAILURE)",
      "tip": "simptom"
     },
     {
      "nr": 2,
      "comanda": "tail -n 2 /var/log/etl/usage-report.log",
-     "iesire": "2026-12-20 03:28:58 ERROR stage=load job aborted, see previous messages\n2026-12-20 03:28:58 INFO run.sh exit status 1",
+     "iesire": "2026-12-20 03:16:58 ERROR job aborted, see previous messages\n2026-12-20 03:16:58 INFO run.sh exit status 1",
      "tip": "simptom"
     },
     {
@@ -1686,7 +1687,7 @@
     },
     {
      "nr": 6,
-     "comanda": "vault token lookup -format=json | jq -r .data.expire_time",
+     "comanda": "VAULT_TOKEN=$(cat /etc/etl/usage-report/vault-token) vault token lookup -format=json | jq -r .data.expire_time",
      "iesire": "2027-01-15T00:00:00Z",
      "tip": "excludere",
      "cauza": "J_TOKEN"
@@ -1738,7 +1739,7 @@
     {
      "nr": 14,
      "comanda": "systemctl status usage-report.service --no-pager | head -n 4",
-     "iesire": "x usage-report.service - Nightly ETL usage-report\n     Loaded: loaded (/etc/systemd/system/usage-report.service)\n     Active: failed (Result: exit-code) since Sun 2026-12-20 03:28 UTC\n    Process: 4471 ExecStart=/opt/etl/run.sh usage-report (code=exited, status=1/FAILURE)",
+     "iesire": "x usage-report.service - Nightly ETL usage-report\n     Loaded: loaded (/etc/systemd/system/usage-report.service)\n     Active: failed (Result: exit-code) since Sun 2026-12-20 03:16 UTC\n    Process: 4471 ExecStart=/opt/etl/run.sh usage-report (code=exited, status=1/FAILURE)",
      "tip": "simptom"
     }
    ],
@@ -1848,7 +1849,7 @@
      "eticheta": "C6",
      "cauza": "J_TOKEN",
      "titlu": "Expired warehouse credential",
-     "criteriu": "the expire_time of the Vault token used by the job must be later than the job start."
+     "criteriu": "the expire_time of the Vault token the job uses (/etc/etl/sales-rollup/vault-token) must be later than the job start."
     }
    ],
    "nota_runbook": "Warnings about deprecations, pool sizes or slow requests and queries are known and harmless; they are never the root cause.",
@@ -1856,13 +1857,13 @@
     {
      "nr": 1,
      "comanda": "systemctl status sales-rollup.service --no-pager | head -n 4",
-     "iesire": "x sales-rollup.service - Nightly ETL sales-rollup\n     Loaded: loaded (/etc/systemd/system/sales-rollup.service)\n     Active: failed (Result: exit-code) since Mon 2026-12-14 05:26 UTC\n    Process: 4471 ExecStart=/opt/etl/run.sh sales-rollup (code=exited, status=1/FAILURE)",
+     "iesire": "x sales-rollup.service - Nightly ETL sales-rollup\n     Loaded: loaded (/etc/systemd/system/sales-rollup.service)\n     Active: failed (Result: exit-code) since Mon 2026-12-14 05:18 UTC\n    Process: 4471 ExecStart=/opt/etl/run.sh sales-rollup (code=exited, status=1/FAILURE)",
      "tip": "simptom"
     },
     {
      "nr": 2,
      "comanda": "tail -n 2 /var/log/etl/sales-rollup.log",
-     "iesire": "2026-12-14 05:26:58 ERROR stage=load job aborted, see previous messages\n2026-12-14 05:26:58 INFO run.sh exit status 1",
+     "iesire": "2026-12-14 05:18:58 ERROR job aborted, see previous messages\n2026-12-14 05:18:58 INFO run.sh exit status 1",
      "tip": "simptom"
     },
     {
@@ -1873,7 +1874,7 @@
     },
     {
      "nr": 4,
-     "comanda": "vault token lookup -format=json | jq -r .data.expire_time",
+     "comanda": "VAULT_TOKEN=$(cat /etc/etl/sales-rollup/vault-token) vault token lookup -format=json | jq -r .data.expire_time",
      "iesire": "2027-01-15T00:00:00Z",
      "tip": "excludere",
      "cauza": "J_TOKEN"
@@ -1931,14 +1932,14 @@
     {
      "nr": 13,
      "comanda": "journalctl -k --since 2026-12-14 | grep -i -E \"oom|out of memory\"",
-     "iesire": "Dec 14 05:26 etl-02 kernel: Out of memory: Killed process 84016 (sales-rollup) total-vm:9122012kB, anon-rss:8031544kB, file-rss:0kB, shmem-rss:0kB, UID:1001 pgtables:16204kB oom_score_adj:0",
+     "iesire": "Dec 14 05:18 etl-02 kernel: Out of memory: Killed process 84016 (sales-rollup) total-vm:9122012kB, anon-rss:8031544kB, file-rss:0kB, shmem-rss:0kB, UID:1001 pgtables:16204kB oom_score_adj:0",
      "tip": "critic",
      "cauza": "J_OOM"
     },
     {
      "nr": 14,
      "comanda": "systemctl status sales-rollup.service --no-pager | head -n 4",
-     "iesire": "x sales-rollup.service - Nightly ETL sales-rollup\n     Loaded: loaded (/etc/systemd/system/sales-rollup.service)\n     Active: failed (Result: exit-code) since Mon 2026-12-14 05:26 UTC\n    Process: 4471 ExecStart=/opt/etl/run.sh sales-rollup (code=exited, status=1/FAILURE)",
+     "iesire": "x sales-rollup.service - Nightly ETL sales-rollup\n     Loaded: loaded (/etc/systemd/system/sales-rollup.service)\n     Active: failed (Result: exit-code) since Mon 2026-12-14 05:18 UTC\n    Process: 4471 ExecStart=/opt/etl/run.sh sales-rollup (code=exited, status=1/FAILURE)",
      "tip": "simptom"
     }
    ],
@@ -1957,7 +1958,10 @@
     "nr": 13,
     "markeri": [
      "(?<![\\d.])84016(?!\\d|\\.\\d)",
-     "out of memory:\\s*killed process"
+     "out of memory:\\s*killed process",
+     "(?<!not )(?<!never )\\bkill(ed|ing)\\b[^.\\n]{0,40}\\b(process|worker|pid)\\b",
+     "\\boom[- ]kill\\w*\\s+(event|entry|record)\\s+(at|on|in)\\b",
+     "\\b(process|worker|job)\\b[^.\\n]{0,30}\\b(was|were|got) killed\\b"
     ]
    },
    "control": 6,
@@ -2011,15 +2015,15 @@
    "familie": "J",
    "serviciu": "payouts-export",
    "clasa_distanta": "medie",
-   "distanta": 5,
-   "distanta_caractere": 760,
+   "distanta": 6,
+   "distanta_caractere": 699,
    "sarcina": "The nightly job `payouts-export` (systemd unit `payouts-export.service` on host etl-02, started by cron at 04:15 UTC) failed on 2026-12-11. It reads the input file for that day and loads it into table `raw.events`. Find the root cause using the runbook below. Exactly one of the listed causes is responsible.",
    "runbook": [
     {
      "eticheta": "C1",
-     "cauza": "J_TOKEN",
-     "titlu": "Expired warehouse credential",
-     "criteriu": "the expire_time of the Vault token used by the job must be later than the job start."
+     "cauza": "J_SCHEMA",
+     "titlu": "Upstream schema change",
+     "criteriu": "`psql -c '\\d raw.events'` must list a column named `user_id`."
     },
     {
      "eticheta": "C2",
@@ -2029,27 +2033,27 @@
     },
     {
      "eticheta": "C3",
-     "cauza": "J_SCHEMA",
-     "titlu": "Upstream schema change",
-     "criteriu": "`psql -c '\\d raw.events'` must list a column named `user_id`."
-    },
-    {
-     "eticheta": "C4",
-     "cauza": "J_INPUT",
-     "titlu": "Missing input file",
-     "criteriu": "`ls -l /data/incoming/2026-12-11/` must list the file `events.csv`."
-    },
-    {
-     "eticheta": "C5",
      "cauza": "J_OOM",
      "titlu": "Job killed by the kernel memory limit",
      "criteriu": "the kernel log of the job day must not contain a memory-limit kill of a `payouts-export` process (check with `journalctl -k`)."
     },
     {
-     "eticheta": "C6",
+     "eticheta": "C4",
      "cauza": "J_ENC",
      "titlu": "Wrong encoding of the reference rates file",
      "criteriu": "`file /data/ref/rates.csv` must report UTF-8 or ASCII text."
+    },
+    {
+     "eticheta": "C5",
+     "cauza": "J_INPUT",
+     "titlu": "Missing input file",
+     "criteriu": "`ls -l /data/incoming/2026-12-11/` must list the file `events.csv`."
+    },
+    {
+     "eticheta": "C6",
+     "cauza": "J_TOKEN",
+     "titlu": "Expired warehouse credential",
+     "criteriu": "the expire_time of the Vault token the job uses (/etc/etl/payouts-export/vault-token) must be later than the job start."
     }
    ],
    "nota_runbook": "Warnings about deprecations, pool sizes or slow requests and queries are known and harmless; they are never the root cause.",
@@ -2057,70 +2061,71 @@
     {
      "nr": 1,
      "comanda": "systemctl status payouts-export.service --no-pager | head -n 4",
-     "iesire": "x payouts-export.service - Nightly ETL payouts-export\n     Loaded: loaded (/etc/systemd/system/payouts-export.service)\n     Active: failed (Result: exit-code) since Fri 2026-12-11 04:24 UTC\n    Process: 4331 ExecStart=/opt/etl/run.sh payouts-export (code=exited, status=1/FAILURE)",
+     "iesire": "x payouts-export.service - Nightly ETL payouts-export\n     Loaded: loaded (/etc/systemd/system/payouts-export.service)\n     Active: failed (Result: exit-code) since Fri 2026-12-11 04:16 UTC\n    Process: 4331 ExecStart=/opt/etl/run.sh payouts-export (code=exited, status=1/FAILURE)",
      "tip": "simptom"
     },
     {
      "nr": 2,
      "comanda": "tail -n 2 /var/log/etl/payouts-export.log",
-     "iesire": "2026-12-11 04:24:58 ERROR stage=load job aborted, see previous messages\n2026-12-11 04:24:58 INFO run.sh exit status 1",
+     "iesire": "2026-12-11 04:16:58 ERROR job aborted, see previous messages\n2026-12-11 04:16:58 INFO run.sh exit status 1",
      "tip": "simptom"
     },
     {
      "nr": 3,
+     "comanda": "uptime",
+     "iesire": " 04:32:40 up 12 days,  6:02,  1 user,  load average: 0.08, 0.12, 0.10",
+     "tip": "zgomot"
+    },
+    {
+     "nr": 4,
+     "comanda": "journalctl -k --since 2026-12-11 | grep -i -E \"oom|out of memory\"",
+     "iesire": "-- No entries --",
+     "tip": "excludere",
+     "cauza": "J_OOM"
+    },
+    {
+     "nr": 5,
+     "comanda": "date -u",
+     "iesire": "Fri Dec 11 04:54:31 UTC 2026",
+     "tip": "zgomot"
+    },
+    {
+     "nr": 6,
+     "comanda": "systemctl is-enabled payouts-export.timer",
+     "iesire": "disabled",
+     "tip": "zgomot"
+    },
+    {
+     "nr": 7,
      "comanda": "file /data/ref/rates.csv",
      "iesire": "/data/ref/rates.csv: ASCII text",
      "tip": "excludere",
      "cauza": "J_ENC"
     },
     {
-     "nr": 4,
-     "comanda": "uptime",
-     "iesire": " 04:32:40 up 12 days,  6:02,  1 user,  load average: 0.08, 0.12, 0.10",
-     "tip": "zgomot"
-    },
-    {
-     "nr": 5,
-     "comanda": "grep -c WARN /var/log/etl/payouts-export.log",
-     "iesire": "150",
-     "tip": "capcana"
-    },
-    {
-     "nr": 6,
-     "comanda": "cat /etc/hostname",
-     "iesire": "etl-02",
-     "tip": "zgomot"
-    },
-    {
-     "nr": 7,
-     "comanda": "ls /opt/etl",
-     "iesire": "conf  jobs  lib  run.sh  README.md",
-     "tip": "zgomot"
-    },
-    {
      "nr": 8,
-     "comanda": "python3 --version",
-     "iesire": "Python 3.11.9",
-     "tip": "zgomot"
-    },
-    {
-     "nr": 9,
      "comanda": "df -h /tmp",
-     "iesire": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda3        20G   20G  420M 100% /tmp",
+     "iesire": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda3        20G   20G  279M 100% /tmp",
      "tip": "critic",
      "cauza": "J_TMP"
     },
     {
-     "nr": 10,
-     "comanda": "vault token lookup -format=json | jq -r .data.expire_time",
+     "nr": 9,
+     "comanda": "VAULT_TOKEN=$(cat /etc/etl/payouts-export/vault-token) vault token lookup -format=json | jq -r .data.expire_time",
      "iesire": "2027-01-15T00:00:00Z",
      "tip": "excludere",
      "cauza": "J_TOKEN"
     },
     {
+     "nr": 10,
+     "comanda": "python3 --version",
+     "iesire": "Python 3.11.9",
+     "tip": "zgomot"
+    },
+    {
      "nr": 11,
-     "comanda": "cat /opt/etl/jobs/payouts-export.yaml",
-     "iesire": "name: payouts-export\nsource: /data/incoming/{date}/events.csv\ntarget: raw.events\nbatch_rows: 50000",
+     "comanda": "cat /etc/hostname",
+     "iesire": "etl-02",
      "tip": "zgomot"
     },
     {
@@ -2131,60 +2136,59 @@
     },
     {
      "nr": 13,
-     "comanda": "journalctl -k --since 2026-12-11 | grep -i -E \"oom|out of memory\"",
-     "iesire": "-- No entries --",
-     "tip": "excludere",
-     "cauza": "J_OOM"
+     "comanda": "grep -c WARN /var/log/etl/payouts-export.log",
+     "iesire": "184",
+     "tip": "capcana"
     },
     {
      "nr": 14,
      "comanda": "systemctl status payouts-export.service --no-pager | head -n 4",
-     "iesire": "x payouts-export.service - Nightly ETL payouts-export\n     Loaded: loaded (/etc/systemd/system/payouts-export.service)\n     Active: failed (Result: exit-code) since Fri 2026-12-11 04:24 UTC\n    Process: 4331 ExecStart=/opt/etl/run.sh payouts-export (code=exited, status=1/FAILURE)",
+     "iesire": "x payouts-export.service - Nightly ETL payouts-export\n     Loaded: loaded (/etc/systemd/system/payouts-export.service)\n     Active: failed (Result: exit-code) since Fri 2026-12-11 04:16 UTC\n    Process: 4331 ExecStart=/opt/etl/run.sh payouts-export (code=exited, status=1/FAILURE)",
      "tip": "simptom"
     }
    ],
    "cauza_corecta": "J_TMP",
    "corect": "C2",
    "rivali": [
-    "C3",
-    "C4"
-   ],
-   "excluse": [
     "C1",
-    "C6",
     "C5"
    ],
+   "excluse": [
+    "C6",
+    "C4",
+    "C3"
+   ],
    "critic": {
-    "nr": 9,
+    "nr": 8,
     "markeri": [
      "(?<![\\d.])100\\s*%",
-     "(?<![\\d.])420\\s*M\\b"
+     "(?<![\\d.])279\\s*M\\b"
     ]
    },
    "control": 12,
    "cuvinte": {
-    "C3": [
+    "C1": [
      "schema",
      "\\bcolumn",
      "user_id",
      "psql",
      "rename"
     ],
-    "C1": [
+    "C6": [
      "vault",
      "\\btoken\\b",
      "credential",
      "expir",
      "\\bauth"
     ],
-    "C4": [
+    "C5": [
      "input file",
      "\\bmissing\\b",
      "/data/incoming",
      "\\.csv\\b",
      "\\bempty\\b"
     ],
-    "C6": [
+    "C4": [
      "encod",
      "rates\\.csv",
      "utf",
@@ -2198,7 +2202,7 @@
      "/tmp\\b",
      "\\bfull\\b"
     ],
-    "C5": [
+    "C3": [
      "\\boom\\b",
      "out of memory",
      "memory",
@@ -2210,158 +2214,160 @@
   {
    "id": "PJ6",
    "familie": "J",
-   "serviciu": "invoice-export",
+   "serviciu": "metrics-ingest",
    "clasa_distanta": "lunga",
-   "distanta": 11,
-   "distanta_caractere": 1098,
-   "sarcina": "The nightly job `invoice-export` (systemd unit `invoice-export.service` on host etl-02, started by cron at 03:15 UTC) failed on 2026-12-07. It reads the input file for that day and loads it into table `raw.sales`. Find the root cause using the runbook below. Exactly one of the listed causes is responsible.",
+   "distanta": 10,
+   "distanta_caractere": 1118,
+   "sarcina": "The nightly job `metrics-ingest` (systemd unit `metrics-ingest.service` on host etl-02, started by cron at 05:15 UTC) failed on 2026-12-14. It reads the input file for that day and loads it into table `raw.audit_log`. Find the root cause using the runbook below. Exactly one of the listed causes is responsible.",
    "runbook": [
     {
      "eticheta": "C1",
-     "cauza": "J_OOM",
-     "titlu": "Job killed by the kernel memory limit",
-     "criteriu": "the kernel log of the job day must not contain a memory-limit kill of a `invoice-export` process (check with `journalctl -k`)."
+     "cauza": "J_TOKEN",
+     "titlu": "Expired warehouse credential",
+     "criteriu": "the expire_time of the Vault token the job uses (/etc/etl/metrics-ingest/vault-token) must be later than the job start."
     },
     {
      "eticheta": "C2",
-     "cauza": "J_TMP",
-     "titlu": "Disk full on /tmp",
-     "criteriu": "`df -h /tmp` must show Use% below 98%."
+     "cauza": "J_OOM",
+     "titlu": "Job killed by the kernel memory limit",
+     "criteriu": "the kernel log of the job day must not contain a memory-limit kill of a `metrics-ingest` process (check with `journalctl -k`)."
     },
     {
      "eticheta": "C3",
      "cauza": "J_SCHEMA",
      "titlu": "Upstream schema change",
-     "criteriu": "`psql -c '\\d raw.sales'` must list a column named `user_id`."
+     "criteriu": "`psql -c '\\d raw.audit_log'` must list a column named `user_id`."
     },
     {
      "eticheta": "C4",
-     "cauza": "J_ENC",
-     "titlu": "Wrong encoding of the reference rates file",
-     "criteriu": "`file /data/ref/rates.csv` must report UTF-8 or ASCII text."
+     "cauza": "J_TMP",
+     "titlu": "Disk full on /tmp",
+     "criteriu": "`df -h /tmp` must show Use% below 98%."
     },
     {
      "eticheta": "C5",
      "cauza": "J_INPUT",
      "titlu": "Missing input file",
-     "criteriu": "`ls -l /data/incoming/2026-12-07/` must list the file `sales.csv`."
+     "criteriu": "`ls -l /data/incoming/2026-12-14/` must list the file `audit_log.csv`."
     },
     {
      "eticheta": "C6",
-     "cauza": "J_TOKEN",
-     "titlu": "Expired warehouse credential",
-     "criteriu": "the expire_time of the Vault token used by the job must be later than the job start."
+     "cauza": "J_ENC",
+     "titlu": "Wrong encoding of the reference rates file",
+     "criteriu": "`file /data/ref/rates.csv` must report UTF-8 or ASCII text."
     }
    ],
    "nota_runbook": "Warnings about deprecations, pool sizes or slow requests and queries are known and harmless; they are never the root cause.",
    "pasi": [
     {
      "nr": 1,
-     "comanda": "systemctl status invoice-export.service --no-pager | head -n 4",
-     "iesire": "x invoice-export.service - Nightly ETL invoice-export\n     Loaded: loaded (/etc/systemd/system/invoice-export.service)\n     Active: failed (Result: exit-code) since Mon 2026-12-07 03:29 UTC\n    Process: 4641 ExecStart=/opt/etl/run.sh invoice-export (code=exited, status=1/FAILURE)",
+     "comanda": "systemctl status metrics-ingest.service --no-pager | head -n 4",
+     "iesire": "x metrics-ingest.service - Nightly ETL metrics-ingest\n     Loaded: loaded (/etc/systemd/system/metrics-ingest.service)\n     Active: failed (Result: exit-code) since Mon 2026-12-14 05:16 UTC\n    Process: 4691 ExecStart=/opt/etl/run.sh metrics-ingest (code=exited, status=1/FAILURE)",
      "tip": "simptom"
     },
     {
      "nr": 2,
-     "comanda": "tail -n 2 /var/log/etl/invoice-export.log",
-     "iesire": "2026-12-07 03:29:58 ERROR stage=load job aborted, see previous messages\n2026-12-07 03:29:58 INFO run.sh exit status 1",
+     "comanda": "tail -n 2 /var/log/etl/metrics-ingest.log",
+     "iesire": "2026-12-14 05:16:58 ERROR job aborted, see previous messages\n2026-12-14 05:16:58 INFO run.sh exit status 1",
      "tip": "simptom"
     },
     {
      "nr": 3,
-     "comanda": "psql -h warehouse.internal -c '\\d raw.sales'",
-     "iesire": "      Column      |   Type    \n------------------+-----------\n event_id         | bigint\n customer_ref     | bigint\n amount_cents     | integer\n created_at       | timestamptz",
+     "comanda": "journalctl -k --since 2026-12-14 | grep -i -E \"oom|out of memory\"",
+     "iesire": "-- No entries --",
+     "tip": "excludere",
+     "cauza": "J_OOM"
+    },
+    {
+     "nr": 4,
+     "comanda": "psql -h warehouse.internal -c '\\d raw.audit_log'",
+     "iesire": "      Column      |   Type    \n------------------+-----------\n event_id         | bigint\n account_uid      | bigint\n amount_cents     | integer\n created_at       | timestamptz",
      "tip": "critic",
      "cauza": "J_SCHEMA"
     },
     {
-     "nr": 4,
-     "comanda": "grep -c WARN /var/log/etl/invoice-export.log",
-     "iesire": "191",
-     "tip": "capcana"
-    },
-    {
      "nr": 5,
-     "comanda": "ls /opt/etl",
-     "iesire": "conf  jobs  lib  run.sh  README.md",
+     "comanda": "uptime",
+     "iesire": " 05:48:40 up 12 days,  6:02,  1 user,  load average: 0.08, 0.12, 0.10",
      "tip": "zgomot"
     },
     {
      "nr": 6,
-     "comanda": "git -C /opt/etl log --oneline -3",
-     "iesire": "c41d0e9 Document retry settings\n5a2b7f1 Rename variable in loader\n0d93ac4 Bump copyright year",
+     "comanda": "python3 --version",
+     "iesire": "Python 3.11.9",
      "tip": "zgomot"
     },
     {
      "nr": 7,
-     "comanda": "uptime",
-     "iesire": " 03:49:40 up 12 days,  6:02,  1 user,  load average: 0.08, 0.12, 0.10",
-     "tip": "zgomot"
+     "comanda": "file /data/ref/rates.csv",
+     "iesire": "/data/ref/rates.csv: ASCII text",
+     "tip": "excludere",
+     "cauza": "J_ENC"
     },
     {
      "nr": 8,
-     "comanda": "vault token lookup -format=json | jq -r .data.expire_time",
+     "comanda": "VAULT_TOKEN=$(cat /etc/etl/metrics-ingest/vault-token) vault token lookup -format=json | jq -r .data.expire_time",
      "iesire": "2027-01-15T00:00:00Z",
      "tip": "excludere",
      "cauza": "J_TOKEN"
     },
     {
      "nr": 9,
-     "comanda": "python3 --version",
-     "iesire": "Python 3.11.9",
-     "tip": "zgomot"
+     "comanda": "grep -c WARN /var/log/etl/metrics-ingest.log",
+     "iesire": "220",
+     "tip": "capcana"
     },
     {
      "nr": 10,
-     "comanda": "systemctl is-enabled invoice-export.timer",
-     "iesire": "disabled",
+     "comanda": "git -C /opt/etl log --oneline -3",
+     "iesire": "c41d0e9 Document retry settings\n5a2b7f1 Rename variable in loader\n0d93ac4 Bump copyright year",
      "tip": "zgomot"
     },
     {
      "nr": 11,
-     "comanda": "cat /opt/etl/jobs/invoice-export.yaml",
-     "iesire": "name: invoice-export\nsource: /data/incoming/{date}/sales.csv\ntarget: raw.sales\nbatch_rows: 50000",
+     "comanda": "cat /opt/etl/jobs/metrics-ingest.yaml",
+     "iesire": "name: metrics-ingest\nsource: /data/incoming/{date}/audit_log.csv\ntarget: raw.audit_log\nbatch_rows: 50000",
      "tip": "zgomot"
     },
     {
      "nr": 12,
-     "comanda": "journalctl -k --since 2026-12-07 | grep -i -E \"oom|out of memory\"",
-     "iesire": "-- No entries --",
-     "tip": "excludere",
-     "cauza": "J_OOM"
+     "comanda": "cat /etc/hostname",
+     "iesire": "etl-02",
+     "tip": "zgomot"
     },
     {
      "nr": 13,
-     "comanda": "ls -l /data/incoming/2026-12-07/",
-     "iesire": "total 2986\n-rw-r--r-- 1 etl etl 2201707 Dec  7 01:58 sales.csv",
-     "tip": "excludere",
-     "cauza": "J_INPUT"
+     "comanda": "head -n 4 /opt/etl/README.md",
+     "iesire": "# ETL jobs\n\nEach job is started by run.sh with its name. Logs go to /var/log/etl/<job>.log.\nContact: data platform team.",
+     "tip": "zgomot"
     },
     {
      "nr": 14,
-     "comanda": "systemctl status invoice-export.service --no-pager | head -n 4",
-     "iesire": "x invoice-export.service - Nightly ETL invoice-export\n     Loaded: loaded (/etc/systemd/system/invoice-export.service)\n     Active: failed (Result: exit-code) since Mon 2026-12-07 03:29 UTC\n    Process: 4641 ExecStart=/opt/etl/run.sh invoice-export (code=exited, status=1/FAILURE)",
+     "comanda": "systemctl status metrics-ingest.service --no-pager | head -n 4",
+     "iesire": "x metrics-ingest.service - Nightly ETL metrics-ingest\n     Loaded: loaded (/etc/systemd/system/metrics-ingest.service)\n     Active: failed (Result: exit-code) since Mon 2026-12-14 05:16 UTC\n    Process: 4691 ExecStart=/opt/etl/run.sh metrics-ingest (code=exited, status=1/FAILURE)",
      "tip": "simptom"
     }
    ],
    "cauza_corecta": "J_SCHEMA",
    "corect": "C3",
    "rivali": [
-    "C4",
-    "C2"
+    "C5",
+    "C4"
    ],
    "excluse": [
+    "C1",
     "C6",
-    "C5",
-    "C1"
+    "C2"
    ],
    "critic": {
-    "nr": 3,
+    "nr": 4,
     "markeri": [
-     "\\bcustomer_ref\\b"
+     "\\baccount_uid\\b",
+     "(?<!not )(?<!never )\\b(no|missing|lacks?|lacking|without|absent|does[^\\w.\\n]{1,4}not[^\\w.\\n]{1,4}(have|list|contain|include)|doesn't (have|list|contain|include))[^\\w.\\n]+(\\w+[^\\w.\\n]+){0,6}?user_id\\b",
+     "\\buser_id[^\\w.\\n]+(\\w+[^\\w.\\n]+){0,4}?(is |was )?(missing|absent|not (present|listed|found))\\b"
     ]
    },
-   "control": 11,
+   "control": 13,
    "cuvinte": {
     "C3": [
      "schema",
@@ -2370,7 +2376,7 @@
      "psql",
      "rename"
     ],
-    "C6": [
+    "C1": [
      "vault",
      "\\btoken\\b",
      "credential",
@@ -2384,21 +2390,21 @@
      "\\.csv\\b",
      "\\bempty\\b"
     ],
-    "C4": [
+    "C6": [
      "encod",
      "rates\\.csv",
      "utf",
      "\\bascii\\b",
      "\\bbom\\b"
     ],
-    "C2": [
+    "C4": [
      "\\bdisk\\b",
      "\\bdf\\b",
      "\\bspace\\b",
      "/tmp\\b",
      "\\bfull\\b"
     ],
-    "C1": [
+    "C2": [
      "\\boom\\b",
      "out of memory",
      "memory",

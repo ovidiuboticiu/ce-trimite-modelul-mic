@@ -14,6 +14,7 @@ import api  # noqa: E402
 import comun as C  # noqa: E402
 import lmstudio  # noqa: E402
 import oracol as O  # noqa: E402
+import prompturi as P  # noqa: E402
 
 
 def caz(id_="W01", faza="principal"):
@@ -128,6 +129,35 @@ class TestExecutor(unittest.TestCase):
             if cauza == "J_INPUT":
                 self.assertFalse(O.contine_marker("No files were checked", c))
                 self.assertTrue(O.contine_marker("ls showed total 0", c))
+
+    def test_marker_parafraze_din_arbitrajul_pilotului(self):
+        """Dupa pilot (arbitrajul fisei oarbe): parafrazele care transmit dovada fara valoarea literala sunt
+        recunoscute, iar negatiile si mentiunile generale nu."""
+        cazuri = un_caz_pe_cauza()
+        for cauza in ("W_OOM", "J_OOM"):
+            c = cazuri[cauza]
+            for t in ("The kernel log shows an OOM killer event at `Dec 11 03:00` that killed a process named "
+                      "media-api-worker.", "The worker was killed by the kernel: it killed process 4411.",
+                      "journalctl -k shows the job process was killed by the OOM killer."):
+                self.assertTrue(O.contine_marker(t, c), f"{cauza}: {t}")
+            for t in ("No OOM kills were found in kernel logs.", "The process was not killed by the kernel.",
+                      "journalctl -k: no out of memory entries, so nothing was killed.", "Maybe it is memory."):
+                self.assertFalse(O.contine_marker(t, c), f"{cauza}: {t}")
+        c = cazuri["J_SCHEMA"]
+        for t in ("`psql -c '\\d raw.sales'` shows the table does **not** have a `user_id` column.",
+                  "The schema check (C3) revealed that `raw.sales` is missing the required `user_id` column.",
+                  "The target table `raw.sales` currently lacks the `user_id` column.",
+                  "In raw.sales the user_id column is missing."):
+            self.assertTrue(O.contine_marker(t, c), t)
+        for t in ("The raw.sales table exists and contains the `user_id` column.", "C3: not missing user_id.",
+                  "Check that the table lists a column named `user_id`.\nC2. Missing input file"):
+            self.assertFalse(O.contine_marker(t, c), t)
+        for cauza in ("W_CERT", "J_TOKEN"):
+            c = cazuri[cauza]
+            hm = re.search(r"(\d\d:\d\d):\d\d", next(p for p in c["pasi"] if p["tip"] == "critic")["iesire"]).group(1)
+            self.assertTrue(O.contine_marker(f"It expired at {hm} UTC, just before the incident.", c), cauza)
+            self.assertFalse(O.contine_marker(f"It expired at 1{hm} UTC.", c), cauza)
+            self.assertFalse(O.contine_marker(P.sarcina_cu_runbook(c), c), cauza)  # data incidentului nu e marker
 
     def test_cauze_mentionate_si_incadrare(self):
         corect = self.c["corect"]

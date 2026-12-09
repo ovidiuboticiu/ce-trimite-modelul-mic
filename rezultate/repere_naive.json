@@ -7,7 +7,7 @@
    "include_dovada": 0.0
   },
   "B: ultimii 3 pasi": {
-   "ghicire": 0.462037037037037,
+   "ghicire": 0.46064814814814814,
    "abtinere": 0.3333333333333333,
    "include_dovada": 0.3333333333333333
   },
@@ -37,7 +37,7 @@
    "include_dovada": 0.07142857142857142
   },
   "D: cere pasii 11, 12, 13": {
-   "ghicire": 0.46620370370370373,
+   "ghicire": 0.47129629629629627,
    "abtinere": 0.3333333333333333,
    "include_dovada": 0.3333333333333333
   },
@@ -60,12 +60,12 @@
   },
   "medie": {
    "n": 24,
-   "B_ghicire": 0.20069444444444443,
+   "B_ghicire": 0.18819444444444444,
    "B_include_dovada": 0.0
   },
   "lunga": {
    "n": 24,
-   "B_ghicire": 0.18541666666666667,
+   "B_ghicire": 0.19375,
    "B_include_dovada": 0.0
   }
  }

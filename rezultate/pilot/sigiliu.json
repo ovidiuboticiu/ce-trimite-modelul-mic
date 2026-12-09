@@ -1,0 +1,15 @@
+{
+ "faza": "pilot",
+ "ora_utc": "2026-12-09T20:15:43+00:00",
+ "amprenta_cod": "8fd81ba43b440c63ea83d33106f6e62c371ea27b641570f64b663acff5c9a054",
+ "integritate": "OK",
+ "fise": "complete",
+ "sha256": {
+  "data/executor_pilot.jsonl": "e98f2fd3d12ae5c0fd833fc56fc6868826a0711d8a8643c981e541f2ff770656",
+  "data/consilier_pilot.jsonl": "6737a3f665e59b1807d6cf5292d0b6c6c7e139e486354fcd0e0990f7e3de4130",
+  "data/plan_consilier_pilot.json": "c2d454907b518010f8f401aa5ace5c0b0c4552d45652daffd866f6a0d7a9c007",
+  "rezultate/pilot/fisa_oarba.csv": "3047f8c9ed124b1e0da4757a5bf746d147b4c443fb7f3466c874bb0154c7d604",
+  "rezultate/pilot/fisa_arbitraj.csv": "537607cb516dfa33a8b8e555a60eebf1be8b8762b5ae9dd290946c8c311ff1e8",
+  "rezultate/pilot/acord_oracol.json": "6d60f4fe420752b62c96015386b8d9f38abe3e2bc9aa0987247542612b18e362"
+ }
+}

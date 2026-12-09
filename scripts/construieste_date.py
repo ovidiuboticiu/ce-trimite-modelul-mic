@@ -36,12 +36,18 @@ def _valori(rng: random.Random, fam: str, svc: str, tabel: str) -> dict:
     v = {"zs": zs, "svc": svc, "tabel": tabel, "zi": zi, "ora": f"{rng.randint(2, 5):02d}",
          "n1": rng.randint(1, 9), "n2": rng.randint(10, 99), "n3": rng.randint(10, 99),
          "min": rng.randint(20, 59), "min2": rng.randint(20, 59),
-         "port": rng.choice(D.PORTURI_GRESITE), "zi_exp": zi - rng.randint(1, 5),
-         "ora_exp": f"{rng.randint(0, 23):02d}:{rng.randint(0, 59):02d}:{rng.randint(0, 59):02d}",
+         "port": rng.choice(D.PORTURI_GRESITE), "zi_exp": zi, "_rezerva": rng.randint(1, 5),
+         # dupa pilot: certificatul si tokenul expira in ultima ora dinaintea incidentului (sau a pornirii jobului),
+         # deci dupa rularea precedenta; numarul de extrageri din rng ramane acelasi
+         "ora_exp": f"{rng.randint(2, 5) - 1:02d}:{rng.randint(0, 59):02d}:{rng.randint(0, 59):02d}",
          "pid": rng.randint(11000, 98000), "avail": rng.randint(11, 480), "pat": rng.randint(1, 9),
          "min_lib": rng.randint(3, 9), "pat2": rng.randint(0, 9), "ip3": rng.choice([7, 9, 12, 44, 61]),
          "ip4": rng.randint(20, 240), "col": rng.choice(D.COLOANE_REDENUMITE), "kb": rng.randint(900, 9000),
          "octeti": rng.randint(900_000, 9_000_000), "nwarn": rng.randint(40, 400)}
+    del v["_rezerva"]
+    v["ora_exp"] = f"{int(v['ora']) - 1:02d}" + v["ora_exp"][2:]     # ora dinaintea incidentului
+    v["ora_exp_hm"] = v["ora_exp"][:5]
+    v["min_esec"] = f"{16 + v['n1'] % 4:02d}"                            # jobul esueaza la 1-4 minute dupa pornire
     return v
 
 

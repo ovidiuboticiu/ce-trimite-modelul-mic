@@ -39,7 +39,8 @@ def _reguli(criteriu: str, sarcina: str):
             v = re.search(r"^port = (\d+)$", out, re.M)
             return None if not v else v.group(1) == port
         return f"cat {fis}", f
-    if m := re.search(r"certificate (\S+) must have a notAfter date later than the incident start", criteriu):
+    if m := re.search(r"certificate (\S+?),?(?: which [^,]+,)? must have a notAfter date later than the incident "
+                      r"start", criteriu):
         pem = m.group(1)
 
         def f(out):
@@ -87,7 +88,8 @@ def _reguli(criteriu: str, sarcina: str):
                 return None
             return re.search(r"^\s*" + re.escape(col) + r"\s*\|", out, re.M) is not None
         return f"\\d {tabel}", f
-    if re.search(r"expire_time of the Vault token used by the job must be later than the job start", criteriu):
+    if re.search(r"expire_time of the Vault token (used by the job|the job uses \(\S+\)) must be later than the "
+                 r"job start", criteriu):
         def f(out):
             v = re.search(r"(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d):(\d\d)Z", out)
             if not v or t0 is None:

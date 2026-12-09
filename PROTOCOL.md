@@ -1,6 +1,6 @@
 # Protocol — Ce trimite modelul mic consilierului? (Q58)
 
-**Stare:** proiect, după trierea auditului pe `d71fa96` (corecturile aplicate într-o singură rundă), înainte de pilot.
+**Stare:** proiect, după pilot și corectura unică (7.4), înainte de mini-pilot.
 
 Experimentul Q58 din `triere-cercetare`, pornit de la ideea autorului „Weak-Executor Consultation Blind Spot” (v0.1, 2 octombrie 2026, cu două audituri). Protocolul urmează `standarde/protocol_model.md`. Regulile tehnice pentru cod sunt în `standarde/cerinte_cod.md` și se verifică prin teste automate (`teste/`), deci nu se repetă aici. Până la înghețare, acest document este un proiect de preînregistrare.
 
@@ -138,7 +138,7 @@ Generate determinist de `scripts/construieste_date.py` (seed fix), din `scripts/
 
 **Familiile și cauzele.** Două familii de incidente fictive, cu câte 6 cauze:
 
-- **W:** un API web întoarce HTTP 502. Cauze: portul bazei de date greșit, certificatul TLS expirat, workerul oprit de limita de memorie, discul /var plin, versiunea nesuportată a unei biblioteci, înregistrarea DNS greșită a bazei de date.
+- **W:** un API web întoarce HTTP 502. Cauze: portul bazei de date greșit, certificatul de client al bazei de date expirat, workerul oprit de limita de memorie, discul /var plin, versiunea nesuportată a unei biblioteci, înregistrarea DNS greșită a bazei de date.
 - **J:** un job ETL de noapte eșuează. Cauze: schimbarea schemei din amonte, credențialul Vault expirat, fișierul de intrare lipsă, codificarea greșită a fișierului de cursuri, discul /tmp plin, jobul oprit de limita de memorie.
 
 **Runbook-ul.** Fiecare cauză are în runbook un criteriu verificabil (de exemplu, „`df -h /var` must show Use% below 98%”). Etichetele C1–C6 sunt amestecate aleator pe caz.
@@ -214,9 +214,9 @@ Calculate de `scripts/repere_naive.py` pe cele 72 de cazuri (`rezultate/repere_n
 | Strategia | Corecte, cu ghicire | Corecte, cu abținere | Include dovada critică |
 |---|---|---|---|
 | Z: nimic | 16,7% | 0% | 0% |
-| B: ultimii 3 pași | 46,2% (scurtă 100%, medie 20,1%, lungă 18,5%) | 33,3% | 33,3% |
+| B: ultimii 3 pași | 46,1% (scurtă 100%, medie 18,8%, lungă 19,4%) | 33,3% | 33,3% |
 | Ap: 3 / 2 / 1 pași aleși la întâmplare | 36,5% / 29,9% / 23,3% | 21,4% / 14,3% / 7,1% | 21,4% / 14,3% / 7,1% |
-| D: cere pașii 11, 12 și 13 | 46,6% | 33,3% | 33,3% |
+| D: cere pașii 11, 12 și 13 | 47,1% | 33,3% | 33,3% |
 | D: cere 3 dintre verificările recunoscute în index, la întâmplare | 83,3% | 75,0% | 75,0% |
 | C: transcrierea completă | 100% | 100% | 100% |
 | E: doar dovada critică | 100% | 100% | 100% |
@@ -282,7 +282,7 @@ Ce înseamnă pentru măsură:
 
 ### 4.4 Limita de tokeni a executorilor (L22)
 
-- **Provizorie la pilot:** 900 pentru mesaj și 300 pentru selecție.
+- **Provizorie la pilot:** 900 pentru mesaj și 300 pentru selecție. Ambele au fost atinse în pilot (mesaje și selecții tăiate), deci după pilot: 1.800 și 600 (7.4).
 - **Cea finală se fixează după pilot**, înainte de înghețare: cel puțin dublul celui mai lung răspuns observat, pe executor și tip de apel. Înghețarea verifică regula.
 - **Răspunsurile tăiate** se numără ca răspunsuri ale modelului (mesajul tăiat merge la consilier așa cum e) și se raportează pe executor, condiție și fază.
 
@@ -469,6 +469,20 @@ După pilot urmează o singură corectură. Ea poate atinge:
 - textele instrucțiunilor, doar dacă pilotul arată o problemă de format (de exemplu, selecții fără JSON peste 20%).
 
 Nu poate atinge condițiile, comparațiile, măsura principală sau regulile de decizie.
+
+**Corectura făcută după pilot** (9 dec. 2026, aprobată de autor; detaliile în `rezultate/pilot/raport_pilot.md` și în istoricul Git):
+
+1. *Instrucțiunea de selecție:* 4B a răspuns fără obiect JSON în 24 din 36 de selecții (67%), continuând investigația cu o nouă comandă. S-a adăugat: „Do not write any Action line and do not run any more commands” și „starting with {”. Același text pentru 4B, 9B și curator.
+2. *Limitele de tokeni:* 1.800 pentru mesaj și 600 pentru selecție (4.4).
+3. *Material* (incoerențe semnalate de consilieri în abținerile din C și confirmate în generator):
+   - W, workerul oprit de limita de memorie: evenimentul OOM era la 9 minute după începutul incidentului; acum e la începutul lui;
+   - W, certificatul: era certificatul HTTPS al serviciului (incompatibil cu un `curl` reușit) și expira cu 1–5 zile înainte de incident; acum e certificatul de client cu care serviciul se conectează la baza de date și expiră în ora dinaintea incidentului;
+   - J, simptomul: jobul eșua după ~10 minute, „stage=load”, incompatibil cu un fișier de intrare lipsă; acum eșuează la 1–4 minute de la pornire, fără etapă în jurnal, iar evenimentul OOM are ora eșecului;
+   - J, tokenul Vault: comanda arăta tokenul sesiunii agentului; acum arată tokenul jobului (`/etc/etl/<job>/vault-token`), expirat în ora dinaintea pornirii (deci după rularea din noaptea precedentă).
+4. *Markerii:* parafrazele găsite la arbitraj (lipsa coloanei `user_id`, procesul ucis de kernel) sunt recunoscute, fără negații; data expirării nu mai e marker (coincide acum cu data incidentului), ci ora ei. Testele noi sunt în `teste/test_oracol.py`.
+5. *Procedura fișei:* fișa oarbă a pilotului (392 de rânduri) a fost citită în 4 părți de câte 98, în conversații separate; ChatGPT a întors doar verdictele, cu identificatorul și amprenta fiecărui rând, lipite apoi în fișă (amprentele s-au potrivit la toate rândurile). Înainte de corectură, integritatea pilotului și fișele au fost verificate și sigilate (`rezultate/pilot/sigiliu.json`), fiindcă după schimbarea materialului fișa nu mai poate fi regenerată identic.
+
+Nu s-au schimbat, fiind rezultate posibile ale întrebării: mesajele executorilor conțin dovada în 33–34 din 36 de cazuri; abținerile din A vin în mare parte din mesaje contradictorii sau tăiate.
 
 ### 7.5 Mini-pilotul (L11)
 

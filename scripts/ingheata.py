@@ -77,14 +77,18 @@ def probleme_inghetare() -> list[str]:
             sem = RP.raport("minipilot")["porti"]["validitate"]
             pb += [f"mini-pilot: semnal de validitate ramas: {m}" for m in sem]
     faze = ("pilot",) + (("minipilot",) if minipilot_rulat else ())
+    sigilat = (C.REZULTATE / "pilot" / "sigiliu.json").exists()
     for f in faze:
+        if f == "pilot" and sigilat:
+            continue                       # verificat la sigiliu, pe codul si materialul cu care a rulat
         if not V.faza_incheiata(f):
             ok, probleme, _ = V.integritate(f)
             if not ok:
                 pb.append(f"integritatea fazei {f}: " + "; ".join(probleme[:5]))
-    # Fisa oarba si arbitrajul (L35; decizia autorului dupa audit).
+    # Fisa oarba si arbitrajul (L35; decizia autorului dupa audit). Dupa corectura unica, cazurile si markerii
+    # s-au schimbat: fisa pilotului se verifica prin sigiliul scris inainte de corectura.
     if pilot_ok:
-        pb += RP.probleme_fise("pilot", "pilot")
+        pb += RP.verifica_sigiliu("pilot") if sigilat else RP.probleme_fise("pilot", "pilot")
     # Limitele de tokeni (L22): marcate finale si cel putin dublul celui mai lung raspuns observat.
     if not lmstudio.LIMITA_FINALA:
         pb.append("lmstudio.LIMITA_FINALA este False: fixeaza limitele de tokeni dupa pilot")

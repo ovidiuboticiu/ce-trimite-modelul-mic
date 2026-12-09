@@ -366,6 +366,34 @@ def verifica_arbitraj(cale: Path) -> list[str]:
     return pb
 
 
+FISIERE_SIGILIU = ("data/executor_{f}.jsonl", "data/consilier_{f}.jsonl", "data/plan_consilier_{f}.json",
+                   "rezultate/{f}/fisa_oarba.csv", "rezultate/{f}/fisa_arbitraj.csv", "rezultate/{f}/acord_oracol.json")
+
+
+def sigileaza(faza: str) -> list[str]:
+    """Dupa citirea oarba si arbitraj, INAINTE de corectura unica: verifica integritatea fazei si fisele pe codul si
+    materialul cu care faza a rulat, apoi scrie sigiliul (amprentele fisierelor). Dupa corectura, cazurile si
+    markerii se schimba, deci fisa nu mai poate fi regenerata identic; inghetarea verifica atunci sigiliul."""
+    ok, probleme, _ = V.integritate(faza)
+    pb = ([] if ok else ["integritate: " + "; ".join(probleme[:5])]) + probleme_fise(faza, "pilot")
+    if pb:
+        return pb
+    C.scrie_json(C.REZULTATE / faza / "sigiliu.json", {
+        "faza": faza, "ora_utc": C.acum(), "amprenta_cod": V.amprenta_cod(), "integritate": "OK", "fise": "complete",
+        "sha256": {f.format(f=faza): C.sha256_bytes((C.ROOT / f.format(f=faza)).read_bytes())
+                   for f in FISIERE_SIGILIU}})
+    return []
+
+
+def verifica_sigiliu(faza: str) -> list[str]:
+    cale = C.REZULTATE / faza / "sigiliu.json"
+    if not cale.exists():
+        return [f"lipseste sigiliul fazei {faza} (raport_pilot.py --sigileaza, inainte de corectura)"]
+    s = C.citeste_json(cale)
+    return [f"{f} s-a schimbat dupa sigiliu" for f, h in s["sha256"].items()
+            if not (C.ROOT / f).exists() or C.sha256_bytes((C.ROOT / f).read_bytes()) != h]
+
+
 def probleme_fise(faza: str, esantion: str) -> list[str]:
     dosar = C.REZULTATE / faza
     asteptat, _ = randuri_fisa(faza, esantion)
@@ -423,12 +451,17 @@ def main(argv=None) -> int:
     ap.add_argument("--faza", choices=("pilot", "minipilot"), default="pilot")
     ap.add_argument("--validare", action="store_true", help="fisa de validare a rularii principale (PROTOCOL 9)")
     ap.add_argument("--compara", action="store_true", help="dupa fisa oarba completata: acordul si arbitrajul")
+    ap.add_argument("--sigileaza", action="store_true", help="dupa arbitraj, inainte de corectura: sigiliul fazei")
     a = ap.parse_args(argv)
     with C.Rezervare("raport pilot") as rz:
         if rz is None:
             print(C.MESAJ_REZERVAT)
             return 2
         faza, esantion = ("principal", "validare") if a.validare else (a.faza, "pilot")
+        if a.sigileaza:
+            pb = sigileaza(faza)
+            print(("OPRIT: " + "; ".join(pb)) if pb else f"Sigiliul fazei {faza} scris (rezultate/{faza}/sigiliu.json).")
+            return 2 if pb else 0
         if a.validare and not (C.REZULTATE / "principal" / "analiza_incheiata.json").exists():
             print("OPRIT: fisa de validare se scrie dupa analiza unica a rularii principale.")
             return 2
