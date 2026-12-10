@@ -37,11 +37,29 @@ MESAJ_INCALZIRE = [{"role": "user", "content": "Reply only with: OK"}]
 # finale se fixeaza dupa pilot, din cea mai scumpa rulare observata (L42), inainte de inghetare. PLAFON_FINAL
 # devine True la corectura de dupa pilot.
 PLAFON_USD = {"pilot": 15.0, "minipilot": 8.0, "principal": 60.0}   # L47: 60 doar pentru principal (exceptie, PROTOCOL 12)
-PLAFON_FINAL = False
+PLAFON_FINAL = True
 MARJA_PROIECTIE = 1.5
-COST_MAX_RULARE = {("sonnet", "C"): 0.012, ("sonnet", "D"): 0.04, ("opus", "A"): 0.03, ("opus", "C"): 0.04,
-                   ("S", "selectie"): 0.012}
-COST_MAX_IMPLICIT = 0.008         # celelalte conditii Sonnet (antet + mesaj scurt)
+# Fixate la inghetare (10 dec. 2026): cea mai scumpa rulare valida din pilot si mini-pilot, rotunjita in sus; la A,
+# A9, AD si AK, plus costul a 1.800 de tokeni de intrare in plus (limita mesajului creste de la 1.800 la 3.600).
+COST_MAX_RULARE = {
+    ('S', 'selectie'): 0.0057,
+    ('opus', 'A'): 0.0274,
+    ('opus', 'C'): 0.0246,
+    ('sonnet', 'A'): 0.0113,
+    ('sonnet', 'A9'): 0.0114,
+    ('sonnet', 'AD'): 0.0074,
+    ('sonnet', 'AK'): 0.0082,
+    ('sonnet', 'Ap'): 0.0043,
+    ('sonnet', 'Ap9'): 0.0039,
+    ('sonnet', 'ApF'): 0.0045,
+    ('sonnet', 'ApS'): 0.0039,
+    ('sonnet', 'B'): 0.0046,
+    ('sonnet', 'C'): 0.0061,
+    ('sonnet', 'D'): 0.0099,
+    ('sonnet', 'E'): 0.0033,
+    ('sonnet', 'Z'): 0.0037,
+}
+COST_MAX_IMPLICIT = 0.01           # nu se foloseste: toate conditiile au valoare proprie
 
 # Mediul declarat de autor la fiecare sesiune locala (PROTOCOL 4.1): (cheie, intrebare, valoarea din protocol).
 # Runtime-ul NU se declara: se citeste din `lms runtime ls` si din fiecare raspuns (L32).

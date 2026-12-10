@@ -1,6 +1,6 @@
 # Protocol — Ce trimite modelul mic consilierului? (Q58)
 
-**Stare:** proiect, după pilot și corectura unică (7.4), înainte de mini-pilot.
+**Stare:** înghețat, tag `v1.0-inghetat` (manifestul în `scripts/SHA256SUMS`).
 
 Experimentul Q58 din `triere-cercetare`, pornit de la ideea autorului „Weak-Executor Consultation Blind Spot” (v0.1, 2 octombrie 2026, cu două audituri). Protocolul urmează `standarde/protocol_model.md`. Regulile tehnice pentru cod sunt în `standarde/cerinte_cod.md` și se verifică prin teste automate (`teste/`), deci nu se repetă aici. Până la înghețare, acest document este un proiect de preînregistrare.
 
@@ -282,7 +282,7 @@ Ce înseamnă pentru măsură:
 
 ### 4.4 Limita de tokeni a executorilor (L22)
 
-- **Provizorie la pilot:** 900 pentru mesaj și 300 pentru selecție. Ambele au fost atinse în pilot (mesaje și selecții tăiate), deci după pilot: 1.800 și 600 (7.4).
+- **Provizorie la pilot:** 900 pentru mesaj și 300 pentru selecție. Ambele au fost atinse în pilot (mesaje și selecții tăiate), deci după pilot: 1.800 și 600 (7.4). **Finale (după mini-pilot):** 3.600 pentru mesaj (patru mesaje au atins 1.800: unul de la 4B, trei de la 9B) și 600 pentru selecție (cel mai lung: 111 tokeni).
 - **Cea finală se fixează după pilot**, înainte de înghețare: cel puțin dublul celui mai lung răspuns observat, pe executor și tip de apel. Înghețarea verifică regula.
 - **Răspunsurile tăiate** se numără ca răspunsuri ale modelului (mesajul tăiat merge la consilier așa cum e) și se raportează pe executor, condiție și fază.
 
@@ -500,6 +500,10 @@ La schimbare mare, autorul decide, cu motivarea consemnată în secțiunea 12, d
 - revine la textul din pilot.
 
 Nu urmează o a doua corectură.
+
+**Rezultatul mini-pilotului (10 dec. 2026, descriptiv):** niciun semnal de validitate (E 36/36, C 35/36 la Sonnet și 36/36 la Opus, Z 0/36). Diferențe de cel puțin 20 pp față de pilot: Ap și ApF +50 pp (instrucțiunea de selecție corectată), Ap9 −28 pp (selecțiile 9B cu JSON invalid, regula strictă păstrată), A9 −22 pp (fără cauză identificată; pe 12 cazuri, compatibilă cu variația de eșantionare și cu materialul corectat). Pe selecțiile cu obiect valid, Ap are 29/31 și Ap9 22/23; fără obiect valid, 0 corecte. **Decizia autorului:** corectura se păstrează.
+
+**Costurile finale (4.8):** cea mai scumpă rulare validă din pilot și mini-pilot pe fiecare condiție, rotunjită în sus; la A, A9, AD și AK, plus costul a 1.800 de tokeni de intrare în plus (limita mesajului crește la 3.600). Proiecția rulării principale (marja 1,5, AD/AK la eligibilitatea maximă, Opus cu 3 repetări): 45,4 USD, sub plafonul de 60 USD. Costul real al pilotului: 2,64 USD; al mini-pilotului: 2,67 USD.
 
 ---
 

@@ -267,6 +267,18 @@ def analizeaza(faza: str = "principal", B: int | None = None) -> dict:
     rez["acuratete_dupa_incadrarea_ipotezei"] = [{"conditie": k_[0], "incadrare": k_[1], "rulari": n, "corecte": c_}
                                                   for k_, (n, c_) in sorted(pe_inc.items())]
 
+    # 7b. Selectiile dupa format (decizia din 10 dec. 2026, PROTOCOL 7.5): Ap, Ap9, ApF, ApS separat pe selectiile
+    # cu obiect JSON valid si pe cele fara obiect valid (niciun pas trimis), descriptiv.
+    obiect = {x["id_rulare"]: bool(x["evaluare"]["obiect_gasit"]) for x in ve if x["sarcina"] == "selectie"}
+    pe_fmt = {}
+    for x in vc:
+        if x["consilier"] == "sonnet" and x["conditie"] in ("Ap", "Ap9", "ApF", "ApS") and x["sursa"] in obiect:
+            k_ = (x["conditie"], "obiect valid" if obiect[x["sursa"]] else "fara obiect valid")
+            n, c_ = pe_fmt.get(k_, (0, 0))
+            pe_fmt[k_] = (n + 1, c_ + (1 if x["evaluare"]["corect"] else 0))
+    rez["acuratete_dupa_formatul_selectiei"] = [{"conditie": k_[0], "format": k_[1], "rulari": n, "corecte": c_}
+                                                for k_, (n, c_) in sorted(pe_fmt.items())]
+
     # 8. Infrastructura pe cele trei etape, cu detaliu pe model (PROTOCOL 4.6; Codex 16).
     plan_ex = C.citeste_json(C.cale_plan_executor(faza))
     etape = {"executor_local": [x["id"] for b in plan_ex["blocuri"] if b["tip"] == "local" for x in b["rulari"]],
@@ -381,6 +393,9 @@ def tabele(rez: dict) -> str:
     L += ["", "| Condiția | Încadrarea ipotezei | Rulări | Corecte |", "|---|---|---|---|"]
     for r in rez["acuratete_dupa_incadrarea_ipotezei"]:
         L.append(f"| {r['conditie']} | {r['incadrare']} | {r['rulari']} | {r['corecte']} |")
+    L += ["", "| Condiția | Selecția executorului | Rulări | Corecte |", "|---|---|---|---|"]
+    for r in rez["acuratete_dupa_formatul_selectiei"]:
+        L.append(f"| {r['conditie']} | {r['format']} | {r['rulari']} | {r['corecte']} |")
     L += ["", "## T7. Rulările invalide definitiv, pe etapă (peste 5% = afectat de infrastructură)", "",
           "| Etapa | Rulări | Invalide definitiv | Procent | Afectat |", "|---|---|---|---|---|"]
     for k, v in rez["infrastructura"].items():

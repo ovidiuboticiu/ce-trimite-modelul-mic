@@ -82,6 +82,11 @@ class TestFlux(unittest.TestCase):
     def test_flux_complet(self):
         R, V, A, RP, I, L = (self.m[n] for n in ("ruleaza", "verifica", "api", "raport_pilot", "ingheata",
                                                   "lmstudio"))
+        # Fluxul porneste din starea de dinaintea pilotului: limite si costuri provizorii.
+        L.LIMITA_FINALA, R.PLAFON_FINAL = False, False
+        L.MAX_TOKENS.update({"mesaj": 900, "selectie": 300})
+        R.COST_MAX_RULARE.update({k: 0.04 for k in list(R.COST_MAX_RULARE)})
+        R.COST_MAX_IMPLICIT = 0.04
         # 1. Lansare dubla: a doua pornire refuza (L17).
         with C.Rezervare("alt proces") as r:
             self.assertIsNotNone(r)
@@ -175,6 +180,7 @@ class TestFlux(unittest.TestCase):
         C.scrie_json(C.REZULTATE / "repetitie.json", {"trecuta": True, "amprenta_cod": V.amprenta_cod()})
         self.assertTrue(any("proiectia totala" in p for p in I.probleme_inghetare()))
         R.COST_MAX_RULARE.update({k: 0.03 for k in list(R.COST_MAX_RULARE)})
+        R.COST_MAX_RULARE[("sonnet", "Z")] = 0.0001                            # o conditie sub costul observat
         R.COST_MAX_IMPLICIT = 0.004
         pb = I.probleme_inghetare()
         self.assertTrue(any("e sub cel observat" in p for p in pb), pb)          # costul maxim prea mic

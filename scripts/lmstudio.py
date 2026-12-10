@@ -45,8 +45,8 @@ def esantionare(model_id: str) -> dict:
     raise ValueError(f"model fara setari de esantionare declarate: {model_id!r}")
 # Limita de tokeni pe tipul apelului: PROVIZORIE la pilot; cea finala se fixeaza dupa pilot, cel putin dublul celui
 # mai lung raspuns observat (L22), inainte de inghetare. LIMITA_FINALA devine True la corectura de dupa pilot.
-MAX_TOKENS = {"mesaj": 1800, "selectie": 600}   # dupa pilot: dublul limitei atinse (raport_pilot, L22)
-LIMITA_FINALA = False
+MAX_TOKENS = {"mesaj": 3600, "selectie": 600}   # finale: dublul celui mai lung raspuns (mesaj: 1.800 atins in mini-pilot; selectie: 111)
+LIMITA_FINALA = True
 MOTIVE_OPRIRE = ("stop", "length")
 
 

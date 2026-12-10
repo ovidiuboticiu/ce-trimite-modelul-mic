@@ -52,6 +52,9 @@ PROMISIUNI = [
     ("Ce verifică `scripts/ingheata.py` înainte de înghețare", "ingheata.probleme_inghetare"),
     ("Acordul oracol–citire se consemnează în raport", "raport/schelet_raport.md, sectiunea 5.6 (verificata la pasul 3)"),
     ("o diferență mare între modele se explică înainte de înghețare", "decizia autorului, PROTOCOL 12"),
+    ("**Stare:**", "antetul protocolului, trecut la „inghetat” de ingheata.actualizeaza_antet (L24)"),
+    ("se adaugă o analiză descriptivă a acestor condiții", "analiza.py: acuratete_dupa_formatul_selectiei (T6), "
+                                                          "verificata la pasul 2 al repetitiei"),
 ]
 SECTIUNI_SCHELET = ["## Rezumat", "## Abstract", "## 1. Introducere", "## 2. Întrebarea", "## 3. Context",
                     "## 4. Metodă", "## 5. Desfășurare", "5.6 Validarea oracolului", "5.7 Abateri", "## 6. Rezultate",

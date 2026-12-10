@@ -1,0 +1,91 @@
+{
+ "ora_utc": "2026-12-10T15:21:33+00:00",
+ "teste": [
+  "Ran 31 tests in 139.399s",
+  "",
+  "OK"
+ ],
+ "plafon_artificial": {
+  "plafon_usd": 2.869,
+  "cod": 4,
+  "sold_usd": 2.819163
+ },
+ "cel_mai_rau_caz": {
+  "sold_usd": {
+   "cunoscut": 43.34763,
+   "apeluri_incerte": 1,
+   "rezervat_incert": 0.013693,
+   "total": 43.361323
+  },
+  "plafon_usd": 60.0,
+  "invalide": {
+   "4B": 2,
+   "9B": 1,
+   "S": 2
+  },
+  "selectii_9B_fara_format": 2,
+  "stare": {
+   "executor": {
+    "4B": {
+     "incheiat": true,
+     "valida": 432,
+     "de_reluat": 0,
+     "invalida_definitiv": 0,
+     "neinceputa": 0
+    },
+    "9B": {
+     "incheiat": true,
+     "valida": 432,
+     "de_reluat": 0,
+     "invalida_definitiv": 0,
+     "neinceputa": 0
+    },
+    "S": {
+     "incheiat": true,
+     "valida": 216,
+     "de_reluat": 0,
+     "invalida_definitiv": 0,
+     "neinceputa": 0
+    }
+   },
+   "consilier": {
+    "incheiat": true,
+    "plan": true,
+    "valida": 3026,
+    "de_reluat": 0,
+    "invalida_definitiv": 0,
+    "neinceputa": 0
+   }
+  },
+  "celule": {
+   "opus/A": 216,
+   "sonnet/D": 216,
+   "sonnet/Ap": 216,
+   "sonnet/AK": 109,
+   "sonnet/ApF": 216,
+   "sonnet/A": 216,
+   "sonnet/Z": 216,
+   "sonnet/Ap9": 216,
+   "sonnet/A9": 216,
+   "sonnet/B": 216,
+   "sonnet/ApS": 216,
+   "sonnet/C": 216,
+   "sonnet/E": 216,
+   "opus/C": 216,
+   "sonnet/AD": 109
+  },
+  "rulari_d": 216
+ },
+ "analiza_simulata": {
+  "verdicte": {
+   "A - C": "a doua conditie mai buna",
+   "D - C": "practic echivalente",
+   "Ap - A": "neconcludent"
+  },
+  "valori_lipsa": []
+ },
+ "trecuta": true,
+ "probleme": [],
+ "amprenta_cod": "8800f2de7fa6d13c27c7d4a3fe03ac27d3c9ee7ad55f5a0789809804d9f095d3",
+ "promisiuni": 9
+}
