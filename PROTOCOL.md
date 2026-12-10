@@ -490,6 +490,8 @@ Mini-pilotul e **obligatoriu** dacă corectura atinge un text văzut de modele s
 
 **Consemnare (10 dec. 2026, executorul 4B):** panoul instanței încărcate la prima cerere arăta „Enable Thinking” activ (și temperatura 0,8, „Truncate Middle”), altfel decât setările salvate; autorul l-a oprit la 08:19, în timpul sesiunii, după 25 de rulări. Verificarea pe fiecare apel (câmpuri de raționament, `<think>`, tokeni de raționament) și raportul tokeni/caractere arată că niciun apel n-a avut raționament, nici înainte, nici după; eșantionarea trimisă în cerere a fost cea din protocol, iar promptul plus limita răspunsului încap în context, deci politica de depășire nu s-a aplicat (L49).
 
+**Decizie (10 dec. 2026, după executorii mini-pilotului):** 9B a dat 13 din 36 de selecții fără pași recuperați (pilot: 4 din 36), toate cu aceeași greșeală: ghilimelele lipsă la începutul textului ipotezei, deci obiect JSON invalid. Autorul a ales păstrarea regulii stricte fixate înainte de date (obiect invalid → niciun pas trimis), nu recuperarea pașilor din obiectul stricat, care ar fi fost o a doua corectură, decisă după rezultat. Ap, Ap9 și ApF măsoară deci și disciplina de format a modelului mic; înainte de înghețare se adaugă o analiză descriptivă a acestor condiții separat pe selecțiile valide și pe cele stricate.
+
 **Pragul de „schimbare mare”, fixat dinainte:** o diferență de cel puțin 20 pp față de pilot, în proporția corectă a vreunei condiții sau în proporția mesajelor A cu dovada critică. `raport_pilot.py --faza minipilot` o calculează automat. Pe 12 cazuri, o diferență de 20 pp poate veni și din variația de eșantionare; e un avertisment de citit, nu o dovadă.
 
 La schimbare mare, autorul decide, cu motivarea consemnată în secțiunea 12, dacă:
