@@ -252,7 +252,7 @@ Ce înseamnă pentru măsură:
   - Max Concurrent Predictions 1;
   - Context Overflow „Stop at Limit”;
   - decodarea speculativă oprită;
-  - un singur model încărcat: încărcare JIT la prima cerere, cu setările salvate, și „Only Keep Last JIT Loaded Model” activ;
+  - un singur model încărcat. Până la mini-pilotul 4B inclusiv, încărcarea s-a făcut la prima cerere (JIT), cu setările salvate; de la mini-pilotul 9B, modelul se încarcă de mână înaintea fiecărei sesiuni, cu `unelte/pregateste_lmstudio.py` (L49), care verifică prin API contextul, cuantizarea și runtime-ul și face o probă fără gândire. Cererile experimentului nu se schimbă;
   - „Enable Thinking” oprit.
 
   Autorul le declară la pornirea fiecărei sesiuni, iar sesiunea le consemnează. Contextul încărcat, cuantizarea și starea modelului se citesc din `/api/v0/models` (L06).
@@ -487,6 +487,8 @@ Nu s-au schimbat, fiind rezultate posibile ale întrebării: mesajele executoril
 ### 7.5 Mini-pilotul (L11)
 
 Mini-pilotul e **obligatoriu** dacă corectura atinge un text văzut de modele sau materialul (înghețarea compară amprentele fișierelor din sesiunile pilotului cu cele curente) sau dacă pilotul a dat un semnal de validitate. Volumul: aceleași 12 cazuri pilot, 3 repetări, toate etapele. Semnalele de validitate trebuie să nu mai apară în mini-pilot.
+
+**Consemnare (10 dec. 2026, executorul 4B):** panoul instanței încărcate la prima cerere arăta „Enable Thinking” activ (și temperatura 0,8, „Truncate Middle”), altfel decât setările salvate; autorul l-a oprit la 08:19, în timpul sesiunii, după 25 de rulări. Verificarea pe fiecare apel (câmpuri de raționament, `<think>`, tokeni de raționament) și raportul tokeni/caractere arată că niciun apel n-a avut raționament, nici înainte, nici după; eșantionarea trimisă în cerere a fost cea din protocol, iar promptul plus limita răspunsului încap în context, deci politica de depășire nu s-a aplicat (L49).
 
 **Pragul de „schimbare mare”, fixat dinainte:** o diferență de cel puțin 20 pp față de pilot, în proporția corectă a vreunei condiții sau în proporția mesajelor A cu dovada critică. `raport_pilot.py --faza minipilot` o calculează automat. Pe 12 cazuri, o diferență de 20 pp poate veni și din variația de eșantionare; e un avertisment de citit, nu o dovadă.
 
