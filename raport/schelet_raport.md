@@ -37,7 +37,7 @@ ARIA, ADAPT, StepGate, Chu & Shen, SWE-Protégé, Handoff Tax, State Compression
 
 - **5.1 Audit:** Codex și ChatGPT (trei rulări ChatGPT, tratate ca un singur auditor), commitul `d71fa96`, constatările pe categorii și deciziile din `raport/triere_audit_d71fa96.md`. [din audit]
 - **5.2 Pilot și corectura:** `rezultate/pilot/raport_pilot.md`; semnalele porților (validitate, avertisment); citirea oarbă (ChatGPT) și arbitrajul (Claude), cu acordul pe tipuri; corectura unică; mini-pilotul, dacă a rulat, cu diferențele față de pilot.
-- **5.3 Înghețarea:** manifestul, tagul `v1.0-inghetat`, commitul.
+- **5.3 Înghețarea:** manifestul, tagurile `v1.0-inghetat` și `v1.1-inghetat` (abaterea 1), commiturile.
 - **5.4 Fluxul rulărilor:** planificate → valide → invalide → reluate → excluse; T7; sesiunile și durata.
 - **5.5 Controlul analizei:** analiza rulată o singură dată (`analiza_incheiata.json`).
 - **5.6 Validarea oracolului:** fișa oarbă a rularii principale (`rezultate/principal/fisa_oarba.csv`), citită de ChatGPT, și arbitrajul lui Claude; acordul oracol–citire pe tipuri; limita: cititorul și arbitrul sunt modele.

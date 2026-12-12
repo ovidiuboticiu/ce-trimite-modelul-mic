@@ -1,6 +1,6 @@
 # Protocol — Ce trimite modelul mic consilierului? (Q58)
 
-**Stare:** înghețat, tag `v1.0-inghetat` (manifestul în `scripts/SHA256SUMS`).
+**Stare:** înghețat, tag `v1.1-inghetat` (manifestul în `scripts/SHA256SUMS`; prima înghețare: `v1.0-inghetat`, vezi abaterea din 8).
 
 Experimentul Q58 din `triere-cercetare`, pornit de la ideea autorului „Weak-Executor Consultation Blind Spot” (v0.1, 2 octombrie 2026, cu două audituri). Protocolul urmează `standarde/protocol_model.md`. Regulile tehnice pentru cod sunt în `standarde/cerinte_cod.md` și se verifică prin teste automate (`teste/`), deci nu se repetă aici. Până la înghețare, acest document este un proiect de preînregistrare.
 
@@ -528,6 +528,13 @@ Nu urmează o a doua corectură.
 
 - *dacă invalidează date* (cod, oracol, infrastructură): rularea se oprește, eroarea se documentează și se corectează, se pune un tag nou, iar rulările afectate se refac; totul se raportează ca abatere;
 - *dacă nu invalidează date:* rămâne limită și se raportează.
+
+**Abaterea 1 (12 dec. 2026, în timpul executorului 9B): timpul de așteptare al unui apel local.**
+
+- *Ce s-a întâmplat:* sesiunea 9B s-a oprit după 6 rulări. Mesajul `W16-r2` a depășit timpul de așteptare al scriptului (600 s). LM Studio a continuat generarea după ce scriptul a renunțat, așa că apelul următor (`J27-r3`, 168 de tokeni) a primit răspuns abia după ~10 minute. Apoi două apeluri `W20-r1` au primit HTTP 400 de la motor („terminated”, „Engine protocol predict request failed”), iar scriptul s-a oprit, cum prevede regula pentru două rulări invalide la rând.
+- *Cauza:* la înghețare, limita mesajului a crescut de la 1.800 la 3.600 de tokeni (4.4), dar timpul de așteptare a rămas 600 s, fixat pentru limitele vechi. În mini-pilot, cel mai lung mesaj 9B a durat 312 s la 1.800 de tokeni; la 3.600 de tokeni, 600 s nu ajung. Un mesaj care atinge limita ar fi devenit invalid și la reluare (același seed), deci eroarea ar fi invalidat date.
+- *Corectura:* timpul de așteptare crește la 1.800 s (`scripts/lmstudio.py`). Prompturile, eșantionarea, limitele, evaluarea, cazurile și planurile nu se schimbă. Manifestul se rescrie, repetiția generală se reface pe codul corectat, iar commitul primește tagul `v1.1-inghetat`; rularea principală pornește de acum doar de pe acest tag.
+- *Efectul asupra datelor:* cele 432 de rulări 4B sunt valabile (niciun apel 4B n-a depășit 600 s; cel mai lung: 278 s). Cele 3 rulări 9B invalide se reiau o singură dată la sfârșitul etapei, ca orice rulare invalidă (4.6); cele 3 valide rămân. Abaterea intră în tabelul abaterilor din raport.
 
 ---
 

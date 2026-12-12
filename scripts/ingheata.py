@@ -30,7 +30,7 @@ import raport_pilot as RP  # noqa: E402
 import ruleaza as R  # noqa: E402
 import verifica as V  # noqa: E402
 
-TAG = "v1.0-inghetat"
+TAG = "v1.1-inghetat"
 STARE_INGHETAT = f"**Stare:** înghețat, tag `{TAG}` (manifestul în `scripts/SHA256SUMS`)."
 _RAND_STARE = re.compile(r"^\*\*Stare:\*\*.*$", re.MULTILINE)
 

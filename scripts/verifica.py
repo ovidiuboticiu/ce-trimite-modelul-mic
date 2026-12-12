@@ -163,8 +163,8 @@ def verifica_tag_si_radacina() -> list[str]:
         r = subprocess.run(["git", "-C", str(C.ROOT), "tag", "--points-at", "HEAD"], capture_output=True, text=True,
                            timeout=30)
         taguri = r.stdout.split()
-        if r.returncode != 0 or "v1.0-inghetat" not in taguri:
-            pb.append("commitul curent nu poarta tagul v1.0-inghetat (git tag --points-at HEAD)")
+        if r.returncode != 0 or "v1.1-inghetat" not in taguri:
+            pb.append("commitul curent nu poarta tagul v1.1-inghetat (git tag --points-at HEAD)")
     except (OSError, subprocess.TimeoutExpired) as exc:
         pb.append(f"tagul de inghetare nu poate fi verificat: {exc!r}")
     return pb

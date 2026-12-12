@@ -11,9 +11,9 @@ dovada DA | corecta | 3600 tok | 2 s
 Sesiune incheiata: 118 rulari. Motiv: oprita de utilizator (Ctrl+C)
 Stare: {'executor': {'4B': {'incheiat': False, 'valida': 116, 'de_reluat': 2, 'invalida_definitiv': 0, 'neinceputa': 314}, '9B': {'incheiat': False, 'valida': 0, 'de_reluat': 0, 'invalida_definitiv': 0, 'neinceputa': 432}, 'S': {'incheiat': False, 'valida': 0, 'de_reluat': 0, 'invalida_definitiv': 0, 'neinceputa': 216}}}
 INTEGRITATE OK
-=== Sesiunea S20261210_152353_304305 | faza principal | etapa executor 4B ===
-Folder: /tmp/q58_repetitie_yxxb_0fz
-Model qwen3.5-4b | jurnal /tmp/q58_repetitie_yxxb_0fz/data/executor_principal.jsonl
+=== Sesiunea S20261212_123624_254774 | faza principal | etapa executor 4B ===
+Folder: /tmp/q58_repetitie_mk9szlsr
+Model qwen3.5-4b | jurnal /tmp/q58_repetitie_mk9szlsr/data/executor_principal.jsonl
   W33-r1-selectie-4B: pasi [14, 6, 10] | critic False | 600 tok | 2 s
   W33-r1-mesaj-4B: dovada nu | fara | 3600 tok | 2 s
   W10-r3-mesaj-4B: dovada DA | corecta | 3600 tok | 2 s
@@ -334,9 +334,9 @@ Model qwen3.5-4b | jurnal /tmp/q58_repetitie_yxxb_0fz/data/executor_principal.js
 Sesiune incheiata: 316 rulari. Motiv: etapa este completa
 Stare: {'executor': {'4B': {'incheiat': True, 'valida': 432, 'de_reluat': 0, 'invalida_definitiv': 0, 'neinceputa': 0}, '9B': {'incheiat': False, 'valida': 0, 'de_reluat': 0, 'invalida_definitiv': 0, 'neinceputa': 432}, 'S': {'incheiat': False, 'valida': 0, 'de_reluat': 0, 'invalida_definitiv': 0, 'neinceputa': 216}}}
 INTEGRITATE OK
-=== Sesiunea S20261210_152355_559685 | faza principal | etapa executor 9B ===
-Folder: /tmp/q58_repetitie_yxxb_0fz
-Model qwen3.5-9b | jurnal /tmp/q58_repetitie_yxxb_0fz/data/executor_principal.jsonl
+=== Sesiunea S20261212_123626_213473 | faza principal | etapa executor 9B ===
+Folder: /tmp/q58_repetitie_mk9szlsr
+Model qwen3.5-9b | jurnal /tmp/q58_repetitie_mk9szlsr/data/executor_principal.jsonl
   W16-r2-selectie-9B: pasi [9, 3, 13] | critic True | 16 tok | 2 s
   W16-r2-mesaj-9B: dovada DA | corecta | 37 tok | 2 s
   J27-r3-mesaj-9B: dovada DA | fara | 16 tok | 2 s
@@ -370,9 +370,9 @@ Model qwen3.5-9b | jurnal /tmp/q58_repetitie_yxxb_0fz/data/executor_principal.js
 Sesiune incheiata: 29 rulari. Motiv: runtime/cuantizare diferite sau doua rulari invalide la rand: verifica LM Studio
 Stare: {'executor': {'4B': {'incheiat': True, 'valida': 432, 'de_reluat': 0, 'invalida_definitiv': 0, 'neinceputa': 0}, '9B': {'incheiat': False, 'valida': 28, 'de_reluat': 1, 'invalida_definitiv': 0, 'neinceputa': 403}, 'S': {'incheiat': False, 'valida': 0, 'de_reluat': 0, 'invalida_definitiv': 0, 'neinceputa': 216}}}
 INTEGRITATE OK
-=== Sesiunea S20261210_152357_726115 | faza principal | etapa executor 9B ===
-Folder: /tmp/q58_repetitie_yxxb_0fz
-Model qwen3.5-9b | jurnal /tmp/q58_repetitie_yxxb_0fz/data/executor_principal.jsonl
+=== Sesiunea S20261212_123628_056907 | faza principal | etapa executor 9B ===
+Folder: /tmp/q58_repetitie_mk9szlsr
+Model qwen3.5-9b | jurnal /tmp/q58_repetitie_mk9szlsr/data/executor_principal.jsonl
   J32-r2-mesaj-9B: dovada DA | fara | 20 tok | 2 s
   W36-r1-selectie-9B: pasi [3, 2, 11] | critic True | 16 tok | 2 s
   W36-r1-mesaj-9B: dovada DA | fara | 22 tok | 2 s
@@ -781,8 +781,8 @@ Model qwen3.5-9b | jurnal /tmp/q58_repetitie_yxxb_0fz/data/executor_principal.js
 Sesiune incheiata: 404 rulari. Motiv: etapa este completa
 Stare: {'executor': {'4B': {'incheiat': True, 'valida': 432, 'de_reluat': 0, 'invalida_definitiv': 0, 'neinceputa': 0}, '9B': {'incheiat': True, 'valida': 432, 'de_reluat': 0, 'invalida_definitiv': 0, 'neinceputa': 0}, 'S': {'incheiat': False, 'valida': 0, 'de_reluat': 0, 'invalida_definitiv': 0, 'neinceputa': 216}}}
 INTEGRITATE OK
-=== Sesiunea S20261210_152359_840866 | faza principal | etapa curator  ===
-Folder: /tmp/q58_repetitie_yxxb_0fz
+=== Sesiunea S20261212_123630_130967 | faza principal | etapa curator  ===
+Folder: /tmp/q58_repetitie_mk9szlsr
 Proiectia costului (faza principal, 216 rulari ramase): 1.85 USD; plafon 60.00 USD
   J24-r1-selectie-S: pasi [7, 1, 14] | critic True | 0.0086 USD
   J07-r1-selectie-S: pasi [12, 1, 14] | critic True | 0.0086 USD
@@ -1007,8 +1007,8 @@ Sesiune incheiata: 218 rulari. Motiv: etapa este completa
 Stare: {'executor': {'4B': {'incheiat': True, 'valida': 432, 'de_reluat': 0, 'invalida_definitiv': 0, 'neinceputa': 0}, '9B': {'incheiat': True, 'valida': 432, 'de_reluat': 0, 'invalida_definitiv': 0, 'neinceputa': 0}, 'S': {'incheiat': True, 'valida': 216, 'de_reluat': 0, 'invalida_definitiv': 0, 'neinceputa': 0}}}
 Cost faza principal: {'cunoscut': 1.85535, 'apeluri_incerte': 1, 'rezervat_incert': 0.013693, 'total': 1.869043} (plafon 60.0 USD)
 INTEGRITATE OK
-=== Sesiunea S20261210_152402_617513 | faza principal | etapa consilier  ===
-Folder: /tmp/q58_repetitie_yxxb_0fz
+=== Sesiunea S20261212_123632_519453 | faza principal | etapa consilier  ===
+Folder: /tmp/q58_repetitie_mk9szlsr
 Scris data/plan_consilier_principal.json: 3026 rulari; 0 neaplicabile
   J11-A-opus-r1: gresit (C5) | 0.0411 USD
   W06-D-sonnet-r2: corect (C6) | 0.0149 USD
@@ -1082,8 +1082,8 @@ Sesiune incheiata: 67 rulari. Motiv: plafonul fazei principal (2.869043 USD) ar 
 Stare: {'executor': {'4B': {'incheiat': True, 'valida': 432, 'de_reluat': 0, 'invalida_definitiv': 0, 'neinceputa': 0}, '9B': {'incheiat': True, 'valida': 432, 'de_reluat': 0, 'invalida_definitiv': 0, 'neinceputa': 0}, 'S': {'incheiat': True, 'valida': 216, 'de_reluat': 0, 'invalida_definitiv': 0, 'neinceputa': 0}}, 'consilier': {'incheiat': False, 'plan': True, 'valida': 67, 'de_reluat': 0, 'invalida_definitiv': 0, 'neinceputa': 2959}}
 Cost faza principal: {'cunoscut': 2.80547, 'apeluri_incerte': 1, 'rezervat_incert': 0.013693, 'total': 2.819163} (plafon 2.869043 USD)
 INTEGRITATE OK
-=== Sesiunea S20261210_152405_341543 | faza principal | etapa consilier  ===
-Folder: /tmp/q58_repetitie_yxxb_0fz
+=== Sesiunea S20261212_123634_866285 | faza principal | etapa consilier  ===
+Folder: /tmp/q58_repetitie_mk9szlsr
 Proiectia costului (faza principal, 2959 rulari ramase): 42.95 USD; plafon 60.00 USD
   W02-C-opus-r1: corect (C2) | 0.0369 USD
   W21-E-sonnet-r2: corect (C5) | 0.0049 USD

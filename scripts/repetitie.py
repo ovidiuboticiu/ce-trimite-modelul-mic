@@ -50,6 +50,8 @@ PROMISIUNI = [
     ("simularea se reface înainte de înghețare", "ingheata: simulare_volum.json corespunde planului final"),
     ("Coloana „acord” se completează", "raport_pilot.verifica_fisa, apelata de ingheata (L35)"),
     ("Ce verifică `scripts/ingheata.py` înainte de înghețare", "ingheata.probleme_inghetare"),
+    ("iar commitul primește tagul `v1.1-inghetat`", "verifica.verifica_tag_si_radacina (tagul v1.1-inghetat pe HEAD); "
+                                                     "repetitie.json cu amprenta codului corectat"),
     ("Acordul oracol–citire se consemnează în raport", "raport/schelet_raport.md, sectiunea 5.6 (verificata la pasul 3)"),
     ("o diferență mare între modele se explică înainte de înghețare", "decizia autorului, PROTOCOL 12"),
     ("**Stare:**", "antetul protocolului, trecut la „inghetat” de ingheata.actualizeaza_antet (L24)"),

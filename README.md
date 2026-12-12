@@ -47,7 +47,7 @@ Ordinea etapelor e fixă:
 4. pilot;
 5. o singură corectură (→ mini-pilot);
 6. repetiția generală;
-7. înghețare (tag `v1.0-inghetat`);
+7. înghețare (tag `v1.0-inghetat`; după abaterea din PROTOCOL 8, `v1.1-inghetat`);
 8. rularea principală;
 9. analiza, rulată o singură dată;
 10. citirea răspunsurilor;

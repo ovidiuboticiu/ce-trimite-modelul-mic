@@ -29,7 +29,7 @@ import comun as C
 
 GAZDA = "http://127.0.0.1:1234"
 RUTA_CHAT = "/api/v0/chat/completions"
-TIMEOUT_APEL_S = 600
+TIMEOUT_APEL_S = 1800  # abaterea 1 dupa inghetare (PROTOCOL 8): 600 s nu ajungeau la 3.600 de tokeni pe 9B
 # Esantionarea recomandata de Qwen pentru modul fara rationament (ca in E1 si cuprinsul-memoriei), aceeasi la ambii
 # executori; penalizarea repetitiei oprita (1,0). Toti parametrii se trimit explicit la fiecare apel (L08).
 ESANTIONARE_PE_FAMILIE = {
