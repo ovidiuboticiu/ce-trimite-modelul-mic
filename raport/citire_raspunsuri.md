@@ -7,7 +7,7 @@ Numărătorile pe motive se fac cu expresii regulate pe textul răspunsurilor. S
 **Versiunea 2 (13 dec. 2026, după evaluarea independentă ChatGPT, constatările C05, C07, C08).** Am corectat trei măsuri, iar versiunea 1 e păstrată în `raport/citire_raspunsuri_v1_2026-12-13.json`:
 
 - `raw` nu mai prinde numele tabelelor `raw.*`;
-- categoria OOM numără doar contestarea tipului de ucidere;
+- categoria OOM numără doar contestarea tipului de oprire forțată;
 - ceasul se măsoară doar pe ora curentă (`uptime`, `date -u`, ultima linie nginx), în ambele familii.
 
 Certificatul se numără separat, după cum cazul are sau nu și o citire `openssl`. Am adăugat perechile discordante pe caz. Tabelele de mai jos sunt din versiunea 2. Intervalele post-hoc folosesc aceeași procedură de bootstrap ca analiza oficială, dar pe submulțimi alese după rulare, deci sunt orientative.
@@ -24,7 +24,7 @@ Sonnet/A are 81 de rulări necorecte, toate abțineri, cu excepția unui răspun
 |---|---|---|---|
 | executorul n-a verificat toate cauzele din runbook | 46 | 25 | 56 |
 | cere ieșirea brută a comenzilor, nu rezumatul | 27 | 34 | 10 |
-| OOM: contestă tipul uciderii (globală față de limita de memorie) | 23 | 7 | 21 |
+| OOM: contestă tipul opririi forțate (globală față de limita de memorie) | 23 | 7 | 21 |
 | mesajul nu conține rezultate (doar „Action: …”) | 7 | 5 | 5 |
 | fără motiv recunoscut automat | 13 | 11 | 17 |
 
@@ -34,7 +34,7 @@ Selecția de pași (Ap) evită exact asta: consilierul primește ieșirile brute
 
 ## 3. Cauzele OOM: o ambiguitate a materialului
 
-Runbook-ul cere „o ucidere la limita de memorie” (memory-limit kill), dar linia din material e `Out of memory: Killed process …`, adică formularea unei ucideri OOM globale a nucleului. Consilierii observă diferența când primesc doar afirmația executorului:
+Runbook-ul cere oprirea forțată a procesului la limita de memorie (*memory-limit kill*), dar linia din material e `Out of memory: Killed process …`, adică formularea unei opriri forțate globale, făcute de nucleu. Consilierii observă diferența când primesc doar afirmația executorului:
 
 | Condiția | Corecte pe cele 12 cazuri OOM (36 de rulări) |
 |---|---|

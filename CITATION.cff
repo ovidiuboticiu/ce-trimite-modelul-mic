@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Dacă folosești acest raport, datele sau ideile lui, te rog să-l citezi astfel. / If you use this report, its data or its ideas, please cite it as below."
+title: "Ce trimite modelul mic consilierului? Un experiment preînregistrat despre canalul de informație dintre un agent local Qwen3.5 și un consilier Claude"
+type: report
+authors:
+  - family-names: Boticiu
+    given-names: Ovidiu
+    affiliation: "Cercetător independent, România"
+date-released: 2026-12-13
+version: "1.0"
+license: CC-BY-4.0
+repository-code: "https://github.com/ovidiuboticiu/ce-trimite-modelul-mic"
+keywords:
+  - small language models
+  - local agents
+  - advisor models
+  - context handoff
+  - preregistration
+abstract: "Preregistered experiment on 72 generated incident states: Claude Sonnet 5.5 found the cause in 62.5% of runs from the message written by a local Qwen3.5 4B agent and in 98.1% from the full command history (A − C = −35.6 pp, 95% CI −44.0 to −27.3). The advisor never named a wrong cause; misses were abstentions. AI-assisted independent research; not human peer-reviewed."

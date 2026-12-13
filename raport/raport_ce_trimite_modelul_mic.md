@@ -44,7 +44,7 @@ lang: ro-RO
 
 Un agent care rulează local, pe un model mic, se poate bloca într-o investigație: a rulat comenzi, a strâns ieșiri, dar nu știe sigur ce înseamnă. Un tipar tot mai folosit e consultarea unui model mare din cloud. Rămâne o alegere practică puțin studiată: **ce primește consilierul**. Unele unelte trimit toată conversația; altele lasă executorul să compună singur cererea. Prima variantă costă mai mult și scoate mai multe date locale din mașină. A doua depinde de cât de bine rezumă modelul mic ce a văzut.
 
-Ideea experimentului vine din propunerea autorului „Weak-Executor Consultation Blind Spot” (v0.1, 2 octombrie 2026), auditată atunci de două ori. Întrebarea ei: omite modelul mic tocmai dovada de care consilierul are nevoie? Experimentul de față o transformă într-o comparație controlată: aceleași stări înghețate ale agentului, același consilier, iar canalul de informație variază.
+Ideea experimentului vine din propunerea autorului „Weak-Executor Consultation Blind Spot” (v0.1, 2 octombrie 2026), auditată atunci de două ori; propunerea și cele două audituri sunt păstrate neschimbate în `raport/originea_ideii/`. Întrebarea ei: omite modelul mic tocmai dovada de care consilierul are nevoie? Experimentul de față o transformă într-o comparație controlată: aceleași stări înghețate ale agentului, același consilier, iar canalul de informație variază.
 
 ## 2. Întrebarea
 
@@ -333,14 +333,14 @@ Ramurile verdictelor opuse sunt în 7.5.
 2. **Ce invocă consilierul la A.** În cele 81 de rulări Sonnet/A necorecte, expresiile se potrivesc cu:
    - cauze neverificate de executor, în 46;
    - cererea ieșirilor brute ale comenzilor, în 27;
-   - la cauzele OOM, contestarea tipului de ucidere (globală față de limita de memorie), în 23;
+   - la cauzele OOM, contestarea tipului de oprire forțată a procesului (globală față de limita de memorie), în 23;
    - un mesaj fără rezultate, în 7;
    - niciuna dintre categorii, în 13.
 
    Unele abțineri semnalează și contradicții în mesajul executorului (de exemplu, calcule de timp incompatibile), nu doar forma lui.
 
    Exemplu (Anexa D): la W17, 4B transmite corect versiunea nesuportată a bibliotecii, iar Sonnet se abține și cere verificarea unei cauze sărite și ieșirile brute. Opus acceptă același mesaj.
-3. **Cauzele OOM.** Runbook-ul cere „o ucidere la limita de memorie”, dar linia din material e formularea unei ucideri OOM globale („Out of memory: Killed process”). Pe cele 12 cazuri OOM (36 de rulări), au fost corecte 2 rulări Sonnet/A, 9 Opus/A, 11 Sonnet/D, 26 Sonnet/Ap, 33 Sonnet/C și 36 Opus/C. 80% din avantajul net Ap − A (24 din 30 de diagnostice) și 40% din diferența netă C − A (31 din 77) sunt în aceste cazuri. Fără ele (60 de cazuri):
+3. **Cauzele OOM.** Runbook-ul cere oprirea forțată a procesului la atingerea limitei de memorie (*memory-limit kill*), dar linia din material e formularea unei opriri forțate globale, făcute de nucleul sistemului când rămâne fără memorie (*OOM kill*: „Out of memory: Killed process”). Pe cele 12 cazuri OOM (36 de rulări), au fost corecte 2 rulări Sonnet/A, 9 Opus/A, 11 Sonnet/D, 26 Sonnet/Ap, 33 Sonnet/C și 36 Opus/C. 80% din avantajul net Ap − A (24 din 30 de diagnostice) și 40% din diferența netă C − A (31 din 77) sunt în aceste cazuri. Fără ele (60 de cazuri):
 
    \Needspace{8\baselineskip}
 
@@ -375,12 +375,13 @@ Niciun răspuns al consilierului n-a fost tăiat la limita de tokeni și niciunu
 **Ce aduce nou experimentul.** Partea confirmată, că istoricul complet duce la mai multe diagnostice corecte decât mesajul modelului mic, era rezultatul anticipat: îl preziseseră auditorul ideii și protocolul, iar Chu și Shen [5] găsiseră o pierdere asemănătoare la selecția făcută de model. Experimentul o confirmă, nu o descoperă. Ce e propriu, în lucrările găsite de căutarea țintită (NoveltyGate), sunt:
 
 - *comparația însăși:* aceleași stări înghețate, același consilier, iar canalul variază (mesaj, istoric complet, pași aleși, cereri din index);
-- *forma eșecului:* ipoteza de pornire („Weak-Executor Consultation Blind Spot”: modelul mic omite dovada) nu s-a confirmat ca explicație principală. Markerul dovezii apărea în 96,3% din mesaje, iar consilierii n-au dat nicio etichetă greșită: ratările au fost abțineri. Mecanismul exact n-a fost izolat (7.1, 7.3);
+- *soarta ipotezelor din propunere* (`raport/originea_ideii/`): H1, canalul controlat de executor e mai slab, s-a confirmat ca rezultat (6.2), dar nu prin mecanismul propus, omisiunea dovezii: markerul dovezii apărea în 96,3% din mesaje, iar consilierii n-au dat nicio etichetă greșită, ci s-au abținut. Contaminarea prin încadrare (H4) n-a apărut: ipoteza lui 4B atașată acelorași pași (ApF față de Ap) n-a schimbat nicio rulare. H2, consilierul care cere singur dovezi se apropie de plafon cu mai puțini tokeni decât contextul complet, nu s-a susținut: D a fost sub C și a avut cei mai mulți tokeni. H3, contextul complet nu e neapărat optim, a fost contrazisă pe acest material. Mecanismul exact al abținerilor n-a fost izolat (7.1, 7.3);
+- *predicțiile auditorului*, înregistrate pe 2 octombrie 2026, înaintea oricărei rulări: „A sub C clar când dovada e veche, aproape egal când e recentă” s-a confirmat doar pe jumătate (A a fost sub C la toate distanțele); „pașii aleși (A′) între A și C” s-a confirmat (76,4% față de 62,5% și 98,1%); „D aproape de plafon doar cu index” nu s-a susținut (D cu index: 69,9%);
 - *distanța:* contrar predicției din protocol, deficitul mesajului a fost același la toate distanțele până la dovadă (6.4, descriptiv);
 - *judecata față de format:* în 43 din 46 de selecții 4B fără obiect valid, lista de pași conținea pasul decisiv (6.4, exploratoriu);
 - *mărimea executorului:* mesajele lui 9B n-au fost mai bune decât ale lui 4B (T3, descriptiv).
 
-Doar primul rând de verdicte (6.2, 6.3) e confirmatoriu; celelalte sunt descriptive sau exploratorii și ar trebui confirmate pe material nou.
+Doar verdictele din 6.2 și 6.3 sunt confirmatorii; celelalte sunt descriptive sau exploratorii și ar trebui confirmate pe material nou. Propunerea avea ca măsură principală succesul final al agentului după sfat; la design (protocolul, 3.4), măsura principală a devenit diagnosticul consilierului, înainte de orice rulare, iar executarea sfatului a rămas netestată.
 
 ### 7.2 Ce nu arată rezultatele
 
@@ -393,7 +394,7 @@ Doar primul rând de verdicte (6.2, 6.3) e confirmatoriu; celelalte sunt descrip
 
 ### 7.3 Explicații alternative
 
-- **Formularea dovezii OOM.** Runbook-ul cere o ucidere la limita de memorie, iar linia din material are formularea unei ucideri OOM globale. 80% din avantajul net Ap − A e concentrat în aceste cazuri. Fără ele, A − C = −25,6 pp și rămâne sub −10 pp pe tot intervalul post-hoc, iar Ap − A devine neconcludentă (+3,3 pp [−6,1; +12,8]). **IPOTEZĂ:** ambiguitatea runbook–jurnal explică această concentrare. Pot exista și alte particularități ale cauzelor OOM; doar un material corectat și rulat din nou ar testa-o. Excluderea e post-hoc și nu echivalează cu o rerulare.
+- **Formularea dovezii OOM.** Runbook-ul cere oprirea forțată a procesului la limita de memorie, iar linia din material are formularea unei opriri forțate globale (OOM). 80% din avantajul net Ap − A e concentrat în aceste cazuri. Fără ele, A − C = −25,6 pp și rămâne sub −10 pp pe tot intervalul post-hoc, iar Ap − A devine neconcludentă (+3,3 pp [−6,1; +12,8]). **IPOTEZĂ:** ambiguitatea runbook–jurnal explică această concentrare. Pot exista și alte particularități ale cauzelor OOM; doar un material corectat și rulat din nou ar testa-o. Excluderea e post-hoc și nu echivalează cu o rerulare.
 - **Neconcordanțele materialului** (certificatul nelistat, ceasul care scade). Unele abțineri C, mai ales la Opus, le invocă. **INCERTITUDINE:** dacă ar coborî doar scorul C, avantajul observat al lui C ar fi conservator; efectul lor asupra lui A și efectul total nu sunt identificate, fiindcă nu există un braț cu material reparat. Diferența Opus − Sonnet la C (−3,2 pp [−8,3; +1,9]) poate fi influențată de aceste defecte, dar nu i se poate atribui cauza.
 - **Instrucțiunea permite abținerea.** Un consilier forțat să aleagă ar fi ghicit uneori corect din mesaj. Diferența ar putea fi mai mică sub o altă regulă de răspuns. **INCERTITUDINE:** n-a fost testat; rezultatul e legat de această instrucțiune.
 - **Disciplina de format a lui 4B.** Regula strictă pentru JSON, păstrată de autor înainte de date, a trimis ca „niciun pas” 43 de selecții 4B a căror listă lizibilă conținea pasul critic. Ap măsoară deci și formatul, nu doar alegerea pașilor; efectul unui parser tolerant nu a fost măsurat.
@@ -436,6 +437,15 @@ Pentru fiecare comparație X − Y, regulile din 4.7 se aplică în ordine: nees
 - Ar rămâne rezultatul pe traiectorii produse chiar de modelul mic, cu raționamentele lui? (netestată aici)
 - D fără index (D-orb)? (netestată aici)
 - Cât din diferență rămâne cu material coerent (fără neconcordanțe, cu linia OOM potrivită criteriului) și cu o verificare semantică, umană, a fidelității mesajelor? (netestată aici)
+
+Idei din propunerea originală și din auditurile ei (`raport/originea_ideii/`), netestate aici și lăsate deschise pentru oricine:
+
+- *Selecția fără model* (B-retr, auditul A): o căutare după cuvinte-cheie sau după similaritate de text alege câțiva pași și îi trimite bruți. Se apropie de curatorul Sonnet (ApS: 99,5%) fără niciun model și fără date trimise în cloud?
+- *Executarea sfatului* (propunerea, măsura principală; sfatul-oracol X, auditul A): primind sfatul corect, termină modelul mic sarcina? Separă eșecul canalului de consultație de eșecul execuției.
+- *Datele expuse* (auditul A): câte elemente din starea locală (fișiere, configurații, jurnale) ajung la consilier în fiecare canal; confidențialitatea, nu doar tokenii, e motivul real pentru care cineva n-ar trimite tot istoricul.
+- *Contextul complet cu și fără raționamentele executorului* (C față de C-raw, auditul A): pe traiectorii reale, raționamentele greșite ale modelului mic strică și istoricul complet?
+- *Consilierul fără index* (D-blind, auditul A): cât valorează dreptul de a cere dovezi fără lista comenzilor?
+- *Pachetul structurat fix* (B din propunere: scop, plan, ultimele acțiuni, eroarea curentă), *momentul în care modelul mic decide singur să ceară ajutor* și *replicarea pe altă familie de modele mici*.
 
 ## 8. Limite
 
@@ -624,7 +634,7 @@ Diagnostice corecte din 3 repetări, pe caz (S = Sonnet, O = Opus; distanța D: 
 | Hardware | Ryzen 7 5825U, 32 GB RAM, fără GPU dedicat |
 | Disponibilitate | repo; CC BY 4.0 (conținut), MIT (cod) |
 
-**Reproducere.** Codul înghețat e la tagul `v1.1-inghetat`; datele finale (jurnalele executorilor, curatorului și consilierului, planul consilierului, sesiunile și registrul apelurilor) sunt la commitul `0d5c109`, iar rezultatul oficial la `878ac05`. Pașii: clonează repo-ul la `878ac05` (cod identic cu tagul, plus datele și rezultatul), verifică manifestul cu `scripts/SHA256SUMS`, apoi rulează `python scripts/analiza.py --reproducere DOSAR_NOU`. Comanda refă tabelele și le compară octet cu octet cu rezultatul oficial. Rularea completă urmează comenzile din `README.md`.
+**Reproducere.** Codul înghețat e la tagul `v1.1-inghetat`; datele finale (jurnalele executorilor, curatorului și consilierului, planul consilierului, sesiunile și registrul apelurilor) sunt la commitul `0d5c109`, iar rezultatul oficial la `878ac05`. Pașii: clonează repo-ul la `878ac05` (cod identic cu tagul, plus datele și rezultatul), verifică manifestul cu `scripts/SHA256SUMS`, apoi rulează `python scripts/analiza.py --reproducere DOSAR_NOU`. Comanda reface tabelele și le compară, octet cu octet, cu rezultatul oficial. Rularea completă urmează comenzile din `README.md`.
 
 **Costul pe condiție (T9, USD):** curator 1,09; Sonnet: A 0,83, A9 0,94, Ap 0,66, Ap9 0,65, ApF 0,70, ApS 0,67, B 0,78, C 1,09, D 1,44, E 0,58, Z 0,65, AD 0,02, AK 0,03; Opus: A 2,57, C 2,96.
 

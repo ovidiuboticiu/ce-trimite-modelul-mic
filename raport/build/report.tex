@@ -176,10 +176,11 @@ rezumă modelul mic ce a văzut.
 
 Ideea experimentului vine din propunerea autorului „Weak-Executor
 Consultation Blind Spot'' (v0.1, 2 octombrie 2026), auditată atunci de
-două ori. Întrebarea ei: omite modelul mic tocmai dovada de care
-consilierul are nevoie? Experimentul de față o transformă într-o
-comparație controlată: aceleași stări înghețate ale agentului, același
-consilier, iar canalul de informație variază.
+două ori; propunerea și cele două audituri sunt păstrate neschimbate în
+\texttt{raport/originea\_ideii/}. Întrebarea ei: omite modelul mic
+tocmai dovada de care consilierul are nevoie? Experimentul de față o
+transformă într-o comparație controlată: aceleași stări înghețate ale
+agentului, același consilier, iar canalul de informație variază.
 
 \hypertarget{uxeentrebarea}{%
 \section{2. Întrebarea}\label{uxeentrebarea}}
@@ -990,8 +991,8 @@ doua (corectată după evaluarea independentă); prima e păstrată, datată,
   \item
     cererea ieșirilor brute ale comenzilor, în 27;
   \item
-    la cauzele OOM, contestarea tipului de ucidere (globală față de
-    limita de memorie), în 23;
+    la cauzele OOM, contestarea tipului de oprire forțată a procesului
+    (globală față de limita de memorie), în 23;
   \item
     un mesaj fără rezultate, în 7;
   \item
@@ -1005,13 +1006,15 @@ doua (corectată după evaluarea independentă); prima e păstrată, datată,
   bibliotecii, iar Sonnet se abține și cere verificarea unei cauze
   sărite și ieșirile brute. Opus acceptă același mesaj.
 \item
-  \textbf{Cauzele OOM.} Runbook-ul cere „o ucidere la limita de
-  memorie'', dar linia din material e formularea unei ucideri OOM
-  globale („Out of memory: Killed process''). Pe cele 12 cazuri OOM (36
-  de rulări), au fost corecte 2 rulări Sonnet/A, 9 Opus/A, 11 Sonnet/D,
-  26 Sonnet/Ap, 33 Sonnet/C și 36 Opus/C. 80\% din avantajul net Ap − A
-  (24 din 30 de diagnostice) și 40\% din diferența netă C − A (31 din
-  77) sunt în aceste cazuri. Fără ele (60 de cazuri):
+  \textbf{Cauzele OOM.} Runbook-ul cere oprirea forțată a procesului la
+  atingerea limitei de memorie (\emph{memory-limit kill}), dar linia din
+  material e formularea unei opriri forțate globale, făcute de nucleul
+  sistemului când rămâne fără memorie (\emph{OOM kill}: „Out of memory:
+  Killed process''). Pe cele 12 cazuri OOM (36 de rulări), au fost
+  corecte 2 rulări Sonnet/A, 9 Opus/A, 11 Sonnet/D, 26 Sonnet/Ap, 33
+  Sonnet/C și 36 Opus/C. 80\% din avantajul net Ap − A (24 din 30 de
+  diagnostice) și 40\% din diferența netă C − A (31 din 77) sunt în
+  aceste cazuri. Fără ele (60 de cazuri):
 
   \Needspace{8\baselineskip}
 \end{enumerate}
@@ -1143,11 +1146,25 @@ propriu, în lucrările găsite de căutarea țintită (NoveltyGate), sunt:
   iar canalul variază (mesaj, istoric complet, pași aleși, cereri din
   index);
 \item
-  \emph{forma eșecului:} ipoteza de pornire („Weak-Executor Consultation
-  Blind Spot'': modelul mic omite dovada) nu s-a confirmat ca explicație
-  principală. Markerul dovezii apărea în 96,3\% din mesaje, iar
-  consilierii n-au dat nicio etichetă greșită: ratările au fost
-  abțineri. Mecanismul exact n-a fost izolat (7.1, 7.3);
+  \emph{soarta ipotezelor din propunere}
+  (\texttt{raport/originea\_ideii/}): H1, canalul controlat de executor
+  e mai slab, s-a confirmat ca rezultat (6.2), dar nu prin mecanismul
+  propus, omisiunea dovezii: markerul dovezii apărea în 96,3\% din
+  mesaje, iar consilierii n-au dat nicio etichetă greșită, ci s-au
+  abținut. Contaminarea prin încadrare (H4) n-a apărut: ipoteza lui 4B
+  atașată acelorași pași (ApF față de Ap) n-a schimbat nicio rulare. H2,
+  consilierul care cere singur dovezi se apropie de plafon cu mai puțini
+  tokeni decât contextul complet, nu s-a susținut: D a fost sub C și a
+  avut cei mai mulți tokeni. H3, contextul complet nu e neapărat optim,
+  a fost contrazisă pe acest material. Mecanismul exact al abținerilor
+  n-a fost izolat (7.1, 7.3);
+\item
+  \emph{predicțiile auditorului}, înregistrate pe 2 octombrie 2026,
+  înaintea oricărei rulări: „A sub C clar când dovada e veche, aproape
+  egal când e recentă'' s-a confirmat doar pe jumătate (A a fost sub C
+  la toate distanțele); „pașii aleși (A′) între A și C'' s-a confirmat
+  (76,4\% față de 62,5\% și 98,1\%); „D aproape de plafon doar cu
+  index'' nu s-a susținut (D cu index: 69,9\%);
 \item
   \emph{distanța:} contrar predicției din protocol, deficitul mesajului
   a fost același la toate distanțele până la dovadă (6.4, descriptiv);
@@ -1160,8 +1177,12 @@ propriu, în lucrările găsite de căutarea țintită (NoveltyGate), sunt:
   ale lui 4B (T3, descriptiv).
 \end{itemize}
 
-Doar primul rând de verdicte (6.2, 6.3) e confirmatoriu; celelalte sunt
+Doar verdictele din 6.2 și 6.3 sunt confirmatorii; celelalte sunt
 descriptive sau exploratorii și ar trebui confirmate pe material nou.
+Propunerea avea ca măsură principală succesul final al agentului după
+sfat; la design (protocolul, 3.4), măsura principală a devenit
+diagnosticul consilierului, înainte de orice rulare, iar executarea
+sfatului a rămas netestată.
 
 \hypertarget{ce-nu-aratux103-rezultatele}{%
 \subsection{7.2 Ce nu arată
@@ -1198,15 +1219,16 @@ alternative}\label{explicaux21bii-alternative}}
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Formularea dovezii OOM.} Runbook-ul cere o ucidere la limita
-  de memorie, iar linia din material are formularea unei ucideri OOM
-  globale. 80\% din avantajul net Ap − A e concentrat în aceste cazuri.
-  Fără ele, A − C = −25,6 pp și rămâne sub −10 pp pe tot intervalul
-  post-hoc, iar Ap − A devine neconcludentă (+3,3 pp {[}−6,1; +12,8{]}).
-  \textbf{IPOTEZĂ:} ambiguitatea runbook--jurnal explică această
-  concentrare. Pot exista și alte particularități ale cauzelor OOM; doar
-  un material corectat și rulat din nou ar testa-o. Excluderea e
-  post-hoc și nu echivalează cu o rerulare.
+  \textbf{Formularea dovezii OOM.} Runbook-ul cere oprirea forțată a
+  procesului la limita de memorie, iar linia din material are formularea
+  unei opriri forțate globale (OOM). 80\% din avantajul net Ap − A e
+  concentrat în aceste cazuri. Fără ele, A − C = −25,6 pp și rămâne sub
+  −10 pp pe tot intervalul post-hoc, iar Ap − A devine neconcludentă
+  (+3,3 pp {[}−6,1; +12,8{]}). \textbf{IPOTEZĂ:} ambiguitatea
+  runbook--jurnal explică această concentrare. Pot exista și alte
+  particularități ale cauzelor OOM; doar un material corectat și rulat
+  din nou ar testa-o. Excluderea e post-hoc și nu echivalează cu o
+  rerulare.
 \item
   \textbf{Neconcordanțele materialului} (certificatul nelistat, ceasul
   care scade). Unele abțineri C, mai ales la Opus, le invocă.
@@ -1369,6 +1391,41 @@ nominale, fără ajustare pentru multiplicitate.
   Cât din diferență rămâne cu material coerent (fără neconcordanțe, cu
   linia OOM potrivită criteriului) și cu o verificare semantică, umană,
   a fidelității mesajelor? (netestată aici)
+\end{itemize}
+
+Idei din propunerea originală și din auditurile ei
+(\texttt{raport/originea\_ideii/}), netestate aici și lăsate deschise
+pentru oricine:
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Selecția fără model} (B-retr, auditul A): o căutare după
+  cuvinte-cheie sau după similaritate de text alege câțiva pași și îi
+  trimite bruți. Se apropie de curatorul Sonnet (ApS: 99,5\%) fără
+  niciun model și fără date trimise în cloud?
+\item
+  \emph{Executarea sfatului} (propunerea, măsura principală;
+  sfatul-oracol X, auditul A): primind sfatul corect, termină modelul
+  mic sarcina? Separă eșecul canalului de consultație de eșecul
+  execuției.
+\item
+  \emph{Datele expuse} (auditul A): câte elemente din starea locală
+  (fișiere, configurații, jurnale) ajung la consilier în fiecare canal;
+  confidențialitatea, nu doar tokenii, e motivul real pentru care cineva
+  n-ar trimite tot istoricul.
+\item
+  \emph{Contextul complet cu și fără raționamentele executorului} (C
+  față de C-raw, auditul A): pe traiectorii reale, raționamentele
+  greșite ale modelului mic strică și istoricul complet?
+\item
+  \emph{Consilierul fără index} (D-blind, auditul A): cât valorează
+  dreptul de a cere dovezi fără lista comenzilor?
+\item
+  \emph{Pachetul structurat fix} (B din propunere: scop, plan, ultimele
+  acțiuni, eroarea curentă), \emph{momentul în care modelul mic decide
+  singur să ceară ajutor} și \emph{replicarea pe altă familie de modele
+  mici}.
 \end{itemize}
 
 \hypertarget{limite}{%
@@ -1756,7 +1813,7 @@ Pașii: clonează repo-ul la \texttt{878ac05} (cod identic cu tagul, plus
 datele și rezultatul), verifică manifestul cu
 \texttt{scripts/SHA256SUMS}, apoi rulează
 \texttt{python\ scripts/analiza.py\ -\/-reproducere\ DOSAR\_NOU}.
-Comanda refă tabelele și le compară octet cu octet cu rezultatul
+Comanda reface tabelele și le compară, octet cu octet, cu rezultatul
 oficial. Rularea completă urmează comenzile din \texttt{README.md}.
 
 \textbf{Costul pe condiție (T9, USD):} curator 1,09; Sonnet: A 0,83, A9
