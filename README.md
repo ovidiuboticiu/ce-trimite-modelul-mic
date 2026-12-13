@@ -1,24 +1,13 @@
 # Ce trimite modelul mic consilierului?
 
-**Summary (English, AI-assisted translation; the Romanian text is authoritative).** When a small local agent (Qwen3.5 4B) gets stuck and consults a large model (Claude Sonnet 5.5), how good is the advice if the small model writes the message itself, compared with automatically forwarding the whole transcript? On 72 generated incident-diagnosis cases (two families, six causes each, one decisive observation placed 1–11 steps before the consultation), the advisor receives the same task and runbook in every condition. Only the evidence channel changes:
+**Summary (English, AI-assisted translation; the Romanian text is authoritative).** When a small local agent (Qwen3.5 4B) consults a large cloud model, what should the advisor receive? On 72 generated incident states (two families, six-cause runbooks, one decisive step at controlled distance), Claude Sonnet 5.5 diagnosed from the 4B agent's own message, the full transcript, steps chosen by the agent, or a command index with on-demand outputs; Qwen3.5 9B, a Sonnet curator and Claude Opus 5.5 were descriptive variants. Preregistered and frozen (Git tag, SHA-256), audited once by separate AI tools (not human peer review), pilot data excluded; 3,904 valid runs.
 
-- the message written by 4B (A);
-- the full transcript (C);
-- the last 3 steps (B);
-- an interactive channel where the advisor may request up to 3 recorded steps from an index of commands (D);
-- steps selected by 4B and forwarded verbatim (Ap);
-- the decisive step alone (E);
-- nothing (Z).
+- Full transcript vs 4B message: 98.1% vs 62.5% correct, A − C = −35.6 pp (95% CI −44.0 to −27.3), **transcript better**.
+- Command index with requests vs transcript: −28.2 pp (95% CI −37.0 to −19.9), **transcript better**.
+- Steps chosen by 4B vs its message: +13.9 pp (95% CI +4.2 to +23.6), **selected steps better**, but post hoc this depends on the memory-kill cases, and most losses came from invalid JSON.
+- The advisors never named a wrong cause; every miss was an abstention. The 4B message contained the decisive value in 96% of cases.
 
-Exploratory arms:
-
-- a strong curator (Sonnet selects the steps);
-- the same steps with and without 4B's hypothesis;
-- a second executor (Qwen3.5 9B);
-- Opus 5.5 as a second advisor;
-- an intervention adding the decisive step, or a control step, to messages that omitted it.
-
-The main comparison is A − C on the proportion of correct diagnoses, with a symmetric ±10 percentage-point rule. Scoring is deterministic. The design is preregistered: audited once by two separate AI tools (not human peer review), piloted, and frozen by a Git tag before the main run. *Status: protocol draft, audit corrections applied, before the pilot.*
+Limits: synthetic English material with two residual inconsistencies, generated transcripts, one small-model family, two Claude advisors. Report: [`raport/raport_ce_trimite_modelul_mic.pdf`](raport/raport_ce_trimite_modelul_mic.pdf). *Status: completed.*
 
 ---
 
