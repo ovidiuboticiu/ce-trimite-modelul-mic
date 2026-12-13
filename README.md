@@ -1,5 +1,7 @@
 # Ce trimite modelul mic consilierului?
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25166753.svg)](https://doi.org/10.5281/zenodo.25166753)
+
 **Summary (English, AI-assisted translation; the Romanian text is authoritative).** When a small local agent (Qwen3.5 4B) consults a large cloud model, what should the advisor receive? On 72 generated incident states (two families, six-cause runbooks, one decisive step at controlled distance), Claude Sonnet 5.5 diagnosed from the 4B agent's own message, the full transcript, steps chosen by the agent, or a command index with on-demand outputs; Qwen3.5 9B, a Sonnet curator and Claude Opus 5.5 were descriptive variants. Preregistered and frozen (Git tag, SHA-256), audited once by separate AI tools (not human peer review), pilot data excluded; 3,904 final valid runs; the report was revised once after an independent AI evaluation.
 
 - Full transcript vs 4B message: 98.1% vs 62.5% correct, A − C = −35.6 pp (95% CI −44.0 to −27.3), **transcript better**.
@@ -9,13 +11,15 @@
 
 **In practice:** in a similar setup, send the advisor the raw command outputs, not the small model's summary; if the history is too long, send a few relevant steps, still raw.
 
-Limits: synthetic English material with two residual inconsistencies, generated transcripts, one small-model family, two Claude advisors. Report: [`raport/raport_ce_trimite_modelul_mic.pdf`](raport/raport_ce_trimite_modelul_mic.pdf). *Status: completed.*
+Limits: synthetic English material with two residual inconsistencies, generated transcripts, one small-model family, two Claude advisors. Report: [`raport/raport_ce_trimite_modelul_mic.pdf`](raport/raport_ce_trimite_modelul_mic.pdf). Archived on Zenodo: [10.5281/zenodo.25166753](https://doi.org/10.5281/zenodo.25166753). *Status: completed.*
 
 ---
 
 Când un agent local mic se blochează și cere sfat unui model mare, ce trebuie să primească modelul mare: mesajul scris chiar de modelul mic sau toată transcrierea? Experimentul măsoară cât de des pune consilierul diagnosticul corect, pe aceleași stări înghețate ale agentului, în funcție de canalul prin care ajung dovezile. Măsoară diagnosticul consilierului (ca aproximare a calității sfatului), nu executarea lui.
 
 **Stare:** încheiat. Rularea principală, analiza (o singură dată) și raportul sunt gata: [`raport/raport_ce_trimite_modelul_mic.pdf`](raport/raport_ce_trimite_modelul_mic.pdf); raportul a fost revizuit o singură dată după evaluarea independentă (`raport/evaluare_independenta_chatgpt.md`, `raport/triere_evaluare_independenta.md`). După revizie, Rezumatul și Abstractul au fost reformulate pe înțelesul cititorului care citește doar prima pagină (13 dec. 2026), fără schimbarea cifrelor, a verdictelor sau a limitelor; tot atunci s-a adăugat în 7.1 o sinteză a contribuției proprii, fără conținut nou, formulată impersonal („căutarea țintită”, nu „căutarea noastră”). Apoi (13 dec. 2026, seara), tot editorial: terminologie („oprire forțată” în loc de „ucidere”, „reface”), propunerea originală și auditurile ei în `raport/originea_ideii/`, soarta ipotezelor din propunere și predicțiile auditorului în 7.1, ideile netestate în 7.7, fișierul `CITATION.cff`. Întrebarea, designul, regulile de decizie și limitele sunt în [PROTOCOL.md](PROTOCOL.md).
+
+**Citare:** Boticiu, O. (2026). *Ce trimite modelul mic consilierului?* (v1.0). Zenodo. https://doi.org/10.5281/zenodo.25166753 (vezi și `CITATION.cff`).
 
 Cercetare independentă, asistată de AI: întrebarea, designul, deciziile, rularea și interpretarea aparțin autorului.
 

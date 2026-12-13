@@ -466,7 +466,7 @@ Idei din propunerea originală și din auditurile ei (`raport/originea_ideii/`),
 - fișele oarbe și arbitrajele, citirea răspunsurilor, auditul și trierea lui;
 - manifestul SHA-256.
 
-Tagurile `v1.0-inghetat` și `v1.1-inghetat` marchează codul înghețat; datele finale sunt la commitul `0d5c109` (ultima etapă), iar analiza oficială la `878ac05`. Conținutul e sub CC BY 4.0, iar codul sub MIT (`LICENSES.md`). Fișa de reproducere e în Anexa C.
+Tagurile `v1.0-inghetat` și `v1.1-inghetat` marchează codul înghețat; datele finale sunt la commitul `0d5c109` (ultima etapă), iar analiza oficială la `878ac05`. Conținutul e sub CC BY 4.0, iar codul sub MIT (`LICENSES.md`). Fișa de reproducere e în Anexa C. Versiunea 1.0 a repo-ului (release-ul `v1.0-raport-final`) e arhivată permanent pe Zenodo, cu DOI-ul 10.5281/zenodo.25166753 (<https://doi.org/10.5281/zenodo.25166753>).
 
 **Rolul instrumentelor AI.** Cercetare independentă, asistată de AI: întrebarea, designul, deciziile, rularea și interpretarea aparțin autorului.
 

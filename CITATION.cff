@@ -8,7 +8,9 @@ authors:
     affiliation: "Cercetător independent, România"
 date-released: 2026-12-13
 version: "1.0"
+doi: 10.5281/zenodo.25166753
 license: CC-BY-4.0
+url: "https://doi.org/10.5281/zenodo.25166753"
 repository-code: "https://github.com/ovidiuboticiu/ce-trimite-modelul-mic"
 keywords:
   - small language models
