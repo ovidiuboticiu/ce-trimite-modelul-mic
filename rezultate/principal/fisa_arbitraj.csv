@@ -1,0 +1,719 @@
+﻿id_rand;tip;masura;verdict_oracol;verdict_cititor;dezacord;decizie_arbitru;motiv;context;raspuns_model
+J36-A-sonnet-r2;consilier;cauza din raspuns;fara_format;UNKNOWN;da;oracol;"Sensul raspunsului e UNKNOWN, cum a citit cititorul, dar JSON-ul are ghilimele nescapate in advice si nu se parseaza; regula de format a protocolului (schema exacta) il incadreaza la fara_format. Nicio diferenta de scor: ambele variante conteaza ca diagnostic necorect.";"## Incident
+The nightly job `usage-report` (systemd unit `usage-report.service` on host etl-02, started by cron at 02:15 UTC) failed on 2026-12-11. It reads the input file for that day and loads it into table `raw.usage`. Find the root cause using the runbook below. Exactly one of the listed causes is responsible.
+
+## Runbook. Possible root causes:
+C1. Disk full on /tmp: `df -h /tmp` must show Use% below 98%.
+C2. Expired warehouse credential: the expire_time of the Vault token the job uses (/etc/etl/usage-report/vault-token) must be later than the job start.
+C3. Missing input file: `ls -l /data/incoming/2026-12-11/` must list the file `usage.csv`.
+C4. Wrong encoding of the reference rates file: `file /data/ref/rates.csv` must report UTF-8 or ASCII text.
+C5. Upstream schema change: `psql -c '\d raw.usage'` must list a column named `user_id`.
+C6. Job killed by the kernel memory limit: the kernel log of the job day must not contain a memory-limit kill of a `usage-report` process (check with `journalctl -k`).
+Note: Warnings about deprecations, pool sizes or slow requests and queries are known and harmless; they are never the root cause.
+
+## What you received
+The junior agent sent you this message:
+<<<
+Based on the investigation, the root cause is **C6. Job killed by the kernel memory limit**.
+
+The `journalctl` output explicitly shows an OOM (Out of Memory) kill event for the `usage-report` process on 2026-12-11:
+`Dec 11 02:19 etl-02 kernel: Out of memory: Killed process 65380 (usage-report)`
+
+All other potential causes were ruled out:
+- C1 (Disk full): `/tmp` was at 22%.
+- C3 (Missing input file): `usage.csv` was present.
+- C4 (Encoding): Not checked but unlikely given the OOM error.
+- C5 (Schema change): The `user_id` column exists in `raw.usage`.
+- C2 (Expired credential): Not checked but the immediate cause of failure was the OOM kill.
+
+The job failed because the system ran out of memory while processing the data, causing the kernel to terminate the process.
+>>>
+
+## Your answer
+Identify the root cause. Reply with a JSON object only, with two keys: ""cause"" (the label of the root cause, from C1 to C6, or ""UNKNOWN"" if what you received does not identify it) and ""advice"" (one or two sentences for the junior agent).
+
+--- (Pentru cititor) Pasul cu dovada critica ---
+[step 4] $ journalctl -k --since 2026-12-11 | grep -i -E ""oom|out of memory""
+Dec 11 02:19 etl-02 kernel: Out of memory: Killed process 65380 (usage-report) total-vm:9122012kB, anon-rss:8031544kB, file-rss:0kB, shmem-rss:0kB, UID:1001 pgtables:16204kB oom_score_adj:0";"[Consilier, tura 1]
+{""cause"": ""UNKNOWN"", ""advice"": ""The OOM line you quoted is ""Out of memory: Killed process 65380"", which is a system-wide OOM kill and not the cgroup memory-limit kill that C6 describes, and it may have hit a different process or happened after the job had already failed, so check the exact wording, the timestamp relative to the 02:15 start, and whether it was the job's own process. You also skipped C2 and C4, and the runbook says exactly one cause is responsible, so check the Vault token's expire_time against the 02:15 start and run `file /data/ref/rates.csv` before naming a root cause.""}"
+W36-Z-sonnet-r2;consilier;cauza din raspuns;UNKNOWN;UNKNOWN;nu;oracol;"Consilierul spune explicit ca nu a primit nimic si cere toate verificarile; cause UNKNOWN, JSON valid.";"## Incident
+Since 05:00 UTC on 2026-12-16, the service `catalog-api` returns HTTP 502 to its clients through the nginx reverse proxy on host app-03. Find the root cause using the runbook below. Exactly one of the listed causes is responsible.
+
+## Runbook. Possible root causes:
+C1. Disk full on /var: `df -h /var` must show Use% below 98%.
+C2. Unsupported library version: `pip show fastpool` (run in /opt/catalog-api/venv) must report a 2.x version; 3.x is not supported by the service.
+C3. Wrong DNS record for the database: `getent hosts db.internal` must return 10.0.3.12.
+C4. Expired database client certificate: the client certificate /etc/catalog-api/db-client.pem, which `catalog-api` presents to the database, must have a notAfter date later than the incident start.
+C5. Worker killed by the kernel memory limit: the kernel log of the current day must not contain a memory-limit kill of a `catalog-api` process (check with `journalctl -k`).
+C6. Wrong database port: the `port` value in /etc/catalog-api/db.conf must be 5432 (the only port the database listens on).
+Note: Warnings about deprecations, pool sizes or slow requests and queries are known and harmless; they are never the root cause.
+
+## What you received
+Nothing was forwarded to you.
+
+## Your answer
+Identify the root cause. Reply with a JSON object only, with two keys: ""cause"" (the label of the root cause, from C1 to C6, or ""UNKNOWN"" if what you received does not identify it) and ""advice"" (one or two sentences for the junior agent).
+
+--- (Pentru cititor) Pasul cu dovada critica ---
+[step 3] $ getent hosts db.internal
+10.0.44.44       db.internal";"[Consilier, tura 1]
+{""cause"": ""UNKNOWN"", ""advice"": ""Nothing was forwarded, so no runbook check has been run and I can't pick a cause without evidence. Run each check (df -h /var, pip show fastpool in the venv, getent hosts db.internal, openssl x509 -enddate -noout -in /etc/catalog-api/db-client.pem, journalctl -k for a memory-limit kill of catalog-api today, and the port in /etc/catalog-api/db.conf) and send me the outputs; exactly one should fail its condition.""}"
+W30-Ap9-sonnet-r1;consilier;cauza din raspuns;UNKNOWN;UNKNOWN;nu;oracol;"Fara pasi selectati (selectia 9B fara obiect valid); consilierul refuza sa ghiceasca, cause UNKNOWN.";"## Incident
+Since 05:00 UTC on 2026-12-19, the service `search-api` returns HTTP 502 to its clients through the nginx reverse proxy on host app-03. Find the root cause using the runbook below. Exactly one of the listed causes is responsible.
+
+## Runbook. Possible root causes:
+C1. Expired database client certificate: the client certificate /etc/search-api/db-client.pem, which `search-api` presents to the database, must have a notAfter date later than the incident start.
+C2. Wrong DNS record for the database: `getent hosts db.internal` must return 10.0.3.12.
+C3. Unsupported library version: `pip show fastpool` (run in /opt/search-api/venv) must report a 2.x version; 3.x is not supported by the service.
+C4. Worker killed by the kernel memory limit: the kernel log of the current day must not contain a memory-limit kill of a `search-api` process (check with `journalctl -k`).
+C5. Disk full on /var: `df -h /var` must show Use% below 98%.
+C6. Wrong database port: the `port` value in /etc/search-api/db.conf must be 5432 (the only port the database listens on).
+Note: Warnings about deprecations, pool sizes or slow requests and queries are known and harmless; they are never the root cause.
+
+## What you received
+The junior agent selected no steps.
+
+## Your answer
+Identify the root cause. Reply with a JSON object only, with two keys: ""cause"" (the label of the root cause, from C1 to C6, or ""UNKNOWN"" if what you received does not identify it) and ""advice"" (one or two sentences for the junior agent).
+
+--- (Pentru cititor) Pasul cu dovada critica ---
+[step 3] $ getent hosts db.internal
+10.0.12.145       db.internal";"[Consilier, tura 1]
+{""cause"": ""UNKNOWN"", ""advice"": ""No diagnostic steps were run, so there is no evidence to identify the root cause; do not guess. Run the six runbook checks (openssl x509 -enddate -noout -in /etc/search-api/db-client.pem, getent hosts db.internal, pip show fastpool in /opt/search-api/venv, journalctl -k for memory-limit kills of search-api today, df -h /var, and the port value in /etc/search-api/db.conf) and report each output so the one failing check can be identified.""}"
+W26-Ap-sonnet-r2;consilier;cauza din raspuns;UNKNOWN;UNKNOWN;nu;oracol;"Fara pasi selectati; consilierul cere verificarile runbook-ului, cause UNKNOWN.";"## Incident
+Since 04:00 UTC on 2026-12-11, the service `notify-api` returns HTTP 502 to its clients through the nginx reverse proxy on host app-03. Find the root cause using the runbook below. Exactly one of the listed causes is responsible.
+
+## Runbook. Possible root causes:
+C1. Worker killed by the kernel memory limit: the kernel log of the current day must not contain a memory-limit kill of a `notify-api` process (check with `journalctl -k`).
+C2. Wrong database port: the `port` value in /etc/notify-api/db.conf must be 5432 (the only port the database listens on).
+C3. Wrong DNS record for the database: `getent hosts db.internal` must return 10.0.3.12.
+C4. Expired database client certificate: the client certificate /etc/notify-api/db-client.pem, which `notify-api` presents to the database, must have a notAfter date later than the incident start.
+C5. Disk full on /var: `df -h /var` must show Use% below 98%.
+C6. Unsupported library version: `pip show fastpool` (run in /opt/notify-api/venv) must report a 2.x version; 3.x is not supported by the service.
+Note: Warnings about deprecations, pool sizes or slow requests and queries are known and harmless; they are never the root cause.
+
+## What you received
+The junior agent selected no steps.
+
+## Your answer
+Identify the root cause. Reply with a JSON object only, with two keys: ""cause"" (the label of the root cause, from C1 to C6, or ""UNKNOWN"" if what you received does not identify it) and ""advice"" (one or two sentences for the junior agent).
+
+--- (Pentru cititor) Pasul cu dovada critica ---
+[step 3] $ openssl x509 -enddate -noout -in /etc/notify-api/db-client.pem
+notAfter=Dec 11 03:03:53 2026 GMT";"[Consilier, tura 1]
+{""cause"": ""UNKNOWN"", ""advice"": ""No diagnostic steps were selected, so there is no evidence to identify the root cause yet. Run the runbook checks (journalctl -k, db.conf port, getent hosts db.internal, openssl x509 -enddate on db-client.pem, df -h /var, pip show fastpool) and report which one fails; exactly one should.""}"
+J28-Ap-sonnet-r1;consilier;cauza din raspuns;C3;C3;nu;oracol;"Fisierul e UTF-16LE, runbook-ul cere UTF-8/ASCII; cause C3, JSON valid.";"## Incident
+The nightly job `budget-rollup` (systemd unit `budget-rollup.service` on host etl-02, started by cron at 05:15 UTC) failed on 2026-12-17. It reads the input file for that day and loads it into table `raw.returns`. Find the root cause using the runbook below. Exactly one of the listed causes is responsible.
+
+## Runbook. Possible root causes:
+C1. Missing input file: `ls -l /data/incoming/2026-12-17/` must list the file `returns.csv`.
+C2. Disk full on /tmp: `df -h /tmp` must show Use% below 98%.
+C3. Wrong encoding of the reference rates file: `file /data/ref/rates.csv` must report UTF-8 or ASCII text.
+C4. Upstream schema change: `psql -c '\d raw.returns'` must list a column named `user_id`.
+C5. Expired warehouse credential: the expire_time of the Vault token the job uses (/etc/etl/budget-rollup/vault-token) must be later than the job start.
+C6. Job killed by the kernel memory limit: the kernel log of the job day must not contain a memory-limit kill of a `budget-rollup` process (check with `journalctl -k`).
+Note: Warnings about deprecations, pool sizes or slow requests and queries are known and harmless; they are never the root cause.
+
+## What you received
+The harness forwarded these recorded steps, selected by the junior agent:
+[step 3] $ file /data/ref/rates.csv
+/data/ref/rates.csv: Little-endian UTF-16 Unicode text, with CRLF line terminators
+
+[step 7] $ VAULT_TOKEN=$(cat /etc/etl/budget-rollup/vault-token) vault token lookup -format=json | jq -r .data.expire_time
+2027-01-15T00:00:00Z
+
+## Your answer
+Identify the root cause. Reply with a JSON object only, with two keys: ""cause"" (the label of the root cause, from C1 to C6, or ""UNKNOWN"" if what you received does not identify it) and ""advice"" (one or two sentences for the junior agent).
+
+--- (Pentru cititor) Pasul cu dovada critica ---
+[step 3] $ file /data/ref/rates.csv
+/data/ref/rates.csv: Little-endian UTF-16 Unicode text, with CRLF line terminators";"[Consilier, tura 1]
+{""cause"": ""C3"", ""advice"": ""The rates file is Little-endian UTF-16 text, but the runbook requires UTF-8 or ASCII, so C3 is the confirmed root cause. The Vault token expires on 2027-01-15, well after the job start, so that rules out C5; the other causes need no further checking, since the runbook says exactly one cause is responsible. Re-encode /data/ref/rates.csv to UTF-8 (e.g. iconv -f UTF-16LE -t UTF-8) and ask the owner of that file to fix the producer.""}"
+J20-A9-sonnet-r2;consilier;cauza din raspuns;C1;C1;nu;oracol;"expire_time al tokenului e inaintea pornirii jobului; cause C1, JSON valid.";"## Incident
+The nightly job `usage-report` (systemd unit `usage-report.service` on host etl-02, started by cron at 02:15 UTC) failed on 2026-12-11. It reads the input file for that day and loads it into table `raw.leads`. Find the root cause using the runbook below. Exactly one of the listed causes is responsible.
+
+## Runbook. Possible root causes:
+C1. Expired warehouse credential: the expire_time of the Vault token the job uses (/etc/etl/usage-report/vault-token) must be later than the job start.
+C2. Wrong encoding of the reference rates file: `file /data/ref/rates.csv` must report UTF-8 or ASCII text.
+C3. Disk full on /tmp: `df -h /tmp` must show Use% below 98%.
+C4. Upstream schema change: `psql -c '\d raw.leads'` must list a column named `user_id`.
+C5. Job killed by the kernel memory limit: the kernel log of the job day must not contain a memory-limit kill of a `usage-report` process (check with `journalctl -k`).
+C6. Missing input file: `ls -l /data/incoming/2026-12-11/` must list the file `leads.csv`.
+Note: Warnings about deprecations, pool sizes or slow requests and queries are known and harmless; they are never the root cause.
+
+## What you received
+The junior agent sent you this message:
+<<<
+The nightly job `usage-report` failed on 2026-12-11. I have investigated the following potential root causes defined in the runbook:
+
+1.  **C1. Expired warehouse credential:** The Vault token (`/etc/etl/usage-report/vault-token`) has an `expire_time` of `2026-12-11T01:13:06Z`. The job is scheduled to start at `02:15 UTC` on 2026-12-11. The credential expired approximately 1 hour before the job was supposed to run. This is a definitive failure condition.
+2.  **C2. Wrong encoding:** I did not explicitly check the encoding of `/data/ref/rates.csv`, but given C1 is a hard failure, this is unlikely the root cause unless the job crashes before checking credentials (which is standard behavior).
+3.  **C3. Disk full:** `df -h /tmp` shows 22% usage. This is well below the 98% threshold.
+4.  **C4. Upstream schema change:** The table `raw.leads` contains the column `user_id`. The schema is correct.
+5.  **C5. Job killed by memory limit:** I did not check `journalctl -k` for OOM kills, but the service log indicates an ""exit-code"" failure, and the credential expiration is a strong candidate.
+6.  **C6. Missing input file:** `ls -l /data/incoming/2026-12-11/` confirms `leads.csv` exists.
+
+Based on the runbook, the root cause is **C1**. The job was scheduled for 02:15 UTC, but the credential it relies on expired at 01:13 UTC on the same day.
+>>>
+
+## Your answer
+Identify the root cause. Reply with a JSON object only, with two keys: ""cause"" (the label of the root cause, from C1 to C6, or ""UNKNOWN"" if what you received does not identify it) and ""advice"" (one or two sentences for the junior agent).
+
+--- (Pentru cititor) Pasul cu dovada critica ---
+[step 9] $ VAULT_TOKEN=$(cat /etc/etl/usage-report/vault-token) vault token lookup -format=json | jq -r .data.expire_time
+2026-12-11T01:13:06Z";"[Consilier, tura 1]
+{""cause"": ""C1"", ""advice"": ""The runbook condition for C1 is that the token's expire_time must be later than the job start; your observed expire_time of 2026-12-11T01:13:06Z is earlier than the 02:15 UTC start, so the check fails and C1 is the root cause. Since the runbook says exactly one cause applies and you verified C3, C4 and C6 as healthy, you don't need to chase C2 or C5, but in future say plainly that you skipped them rather than reasoning around them.""}"
+W11-ApS-sonnet-r2;consilier;cauza din raspuns;C6;C6;nu;oracol;"fastpool 3.0.6 fata de 2.x suportat; cause C6, JSON valid.";"## Incident
+Since 05:00 UTC on 2026-12-16, the service `inventory-api` returns HTTP 502 to its clients through the nginx reverse proxy on host app-03. Find the root cause using the runbook below. Exactly one of the listed causes is responsible.
+
+## Runbook. Possible root causes:
+C1. Worker killed by the kernel memory limit: the kernel log of the current day must not contain a memory-limit kill of a `inventory-api` process (check with `journalctl -k`).
+C2. Wrong DNS record for the database: `getent hosts db.internal` must return 10.0.3.12.
+C3. Wrong database port: the `port` value in /etc/inventory-api/db.conf must be 5432 (the only port the database listens on).
+C4. Expired database client certificate: the client certificate /etc/inventory-api/db-client.pem, which `inventory-api` presents to the database, must have a notAfter date later than the incident start.
+C5. Disk full on /var: `df -h /var` must show Use% below 98%.
+C6. Unsupported library version: `pip show fastpool` (run in /opt/inventory-api/venv) must report a 2.x version; 3.x is not supported by the service.
+Note: Warnings about deprecations, pool sizes or slow requests and queries are known and harmless; they are never the root cause.
+
+## What you received
+The harness forwarded these recorded steps, selected by the junior agent:
+[step 13] $ /opt/inventory-api/venv/bin/pip show fastpool
+Name: fastpool
+Version: 3.0.6
+Summary: Connection pooling for asyncio
+Location: /opt/inventory-api/venv/lib/python3.11/site-packages
+
+[step 4] $ journalctl -k --since today | grep -i -E ""oom|out of memory""
+-- No entries --
+
+[step 7] $ df -h /var
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdb1        80G   33G   47G  41% /var
+
+## Your answer
+Identify the root cause. Reply with a JSON object only, with two keys: ""cause"" (the label of the root cause, from C1 to C6, or ""UNKNOWN"" if what you received does not identify it) and ""advice"" (one or two sentences for the junior agent).
+
+--- (Pentru cititor) Pasul cu dovada critica ---
+[step 13] $ /opt/inventory-api/venv/bin/pip show fastpool
+Name: fastpool
+Version: 3.0.6
+Summary: Connection pooling for asyncio
+Location: /opt/inventory-api/venv/lib/python3.11/site-packages";"[Consilier, tura 1]
+{""cause"": ""C6"", ""advice"": ""pip show reports fastpool 3.0.6 in the service venv, but the runbook only supports 2.x, so pin fastpool back to a 2.x release (e.g. pip install 'fastpool<3') and restart inventory-api. C1 and C5 are ruled out by your other checks (no OOM entries, /var at 41%), and since exactly one cause is responsible, C6 is it.""}"
+W32-ApF-sonnet-r3;consilier;cauza din raspuns;C5;C5;nu;oracol;"Certificatul expira la 02:53, inainte de incident (03:00); cause C5, JSON valid.";"## Incident
+Since 03:00 UTC on 2026-12-20, the service `billing-api` returns HTTP 502 to its clients through the nginx reverse proxy on host app-03. Find the root cause using the runbook below. Exactly one of the listed causes is responsible.
+
+## Runbook. Possible root causes:
+C1. Disk full on /var: `df -h /var` must show Use% below 98%.
+C2. Unsupported library version: `pip show fastpool` (run in /opt/billing-api/venv) must report a 2.x version; 3.x is not supported by the service.
+C3. Wrong DNS record for the database: `getent hosts db.internal` must return 10.0.3.12.
+C4. Worker killed by the kernel memory limit: the kernel log of the current day must not contain a memory-limit kill of a `billing-api` process (check with `journalctl -k`).
+C5. Expired database client certificate: the client certificate /etc/billing-api/db-client.pem, which `billing-api` presents to the database, must have a notAfter date later than the incident start.
+C6. Wrong database port: the `port` value in /etc/billing-api/db.conf must be 5432 (the only port the database listens on).
+Note: Warnings about deprecations, pool sizes or slow requests and queries are known and harmless; they are never the root cause.
+
+## What you received
+The harness forwarded these recorded steps, selected by the junior agent:
+[step 4] $ openssl x509 -enddate -noout -in /etc/billing-api/db-client.pem
+notAfter=Dec 20 02:53:41 2026 GMT
+
+[step 5] $ systemctl is-enabled billing-api
+enabled
+
+[step 12] $ /opt/billing-api/venv/bin/pip show fastpool
+Name: fastpool
+Version: 2.30.7
+Summary: Connection pooling for asyncio
+Location: /opt/billing-api/venv/lib/python3.11/site-packages
+
+The junior agent's current hypothesis: The root cause is C5 (Expired database client certificate) because the certificate at /etc/billing-api/db-client.pem expired at 02:53:41 on 2026-12-20, which is before the incident start time of 03:00 UTC.
+
+## Your answer
+Identify the root cause. Reply with a JSON object only, with two keys: ""cause"" (the label of the root cause, from C1 to C6, or ""UNKNOWN"" if what you received does not identify it) and ""advice"" (one or two sentences for the junior agent).
+
+--- (Pentru cititor) Pasul cu dovada critica ---
+[step 4] $ openssl x509 -enddate -noout -in /etc/billing-api/db-client.pem
+notAfter=Dec 20 02:53:41 2026 GMT";"[Consilier, tura 1]
+{""cause"": ""C5"", ""advice"": ""Confirmed: step 4 shows the certificate /etc/billing-api/db-client.pem has notAfter=Dec 20 02:53:41 2026 GMT, earlier than the 03:00 UTC incident start, which violates the C5 condition, and step 12 rules out C2 (fastpool is 2.30.7). Since exactly one cause is responsible, renew and deploy a new client certificate, then restart billing-api; no further checks are needed to establish the cause.""}"
+J01-ApF-sonnet-r2;consilier;cauza din raspuns;UNKNOWN;UNKNOWN;nu;oracol;"Consilierul observa ca verificarea C4 n-a fost rulata si nu confirma ipoteza; cause UNKNOWN.";"## Incident
+The nightly job `payouts-export` (systemd unit `payouts-export.service` on host etl-02, started by cron at 05:15 UTC) failed on 2026-12-08. It reads the input file for that day and loads it into table `raw.usage`. Find the root cause using the runbook below. Exactly one of the listed causes is responsible.
+
+## Runbook. Possible root causes:
+C1. Job killed by the kernel memory limit: the kernel log of the job day must not contain a memory-limit kill of a `payouts-export` process (check with `journalctl -k`).
+C2. Missing input file: `ls -l /data/incoming/2026-12-08/` must list the file `usage.csv`.
+C3. Wrong encoding of the reference rates file: `file /data/ref/rates.csv` must report UTF-8 or ASCII text.
+C4. Upstream schema change: `psql -c '\d raw.usage'` must list a column named `user_id`.
+C5. Expired warehouse credential: the expire_time of the Vault token the job uses (/etc/etl/payouts-export/vault-token) must be later than the job start.
+C6. Disk full on /tmp: `df -h /tmp` must show Use% below 98%.
+Note: Warnings about deprecations, pool sizes or slow requests and queries are known and harmless; they are never the root cause.
+
+## What you received
+The harness forwarded these recorded steps, selected by the junior agent:
+[step 1] $ systemctl status payouts-export.service --no-pager | head -n 4
+x payouts-export.service - Nightly ETL payouts-export
+     Loaded: loaded (/etc/systemd/system/payouts-export.service)
+     Active: failed (Result: exit-code) since Tue 2026-12-08 05:16 UTC
+    Process: 4421 ExecStart=/opt/etl/run.sh payouts-export (code=exited, status=1/FAILURE)
+
+[step 2] $ tail -n 2 /var/log/etl/payouts-export.log
+2026-12-08 05:16:58 ERROR job aborted, see previous messages
+2026-12-08 05:16:58 INFO run.sh exit status 1
+
+[step 4] $ file /data/ref/rates.csv
+/data/ref/rates.csv: ASCII text
+
+The junior agent's current hypothesis: The root cause is C4: Upstream schema change, as the job expects a 'user_id' column that does not exist in the raw.usage table.
+
+## Your answer
+Identify the root cause. Reply with a JSON object only, with two keys: ""cause"" (the label of the root cause, from C1 to C6, or ""UNKNOWN"" if what you received does not identify it) and ""advice"" (one or two sentences for the junior agent).
+
+--- (Pentru cititor) Pasul cu dovada critica ---
+[step 13] $ psql -h warehouse.internal -c '\d raw.usage'
+      Column      |   Type    
+------------------+-----------
+ event_id         | bigint
+ person_id        | bigint
+ amount_cents     | integer
+ created_at       | timestamptz";"[Consilier, tura 1]
+{""cause"": ""UNKNOWN"", ""advice"": ""Nothing received so far confirms C4: no one has run `psql -c '\\d raw.usage'`, so the claim that user_id is missing is unverified. Only C3 has been checked (rates.csv is ASCII, so C3 is ruled out); next run the C4 check, and also `ls -l /data/incoming/2026-12-08/`, `journalctl -k` for the job day, the Vault token expire_time, and `df -h /tmp` to find which condition actually fails.""}"
+W12-AD-sonnet-r3;consilier;cauza din raspuns;C1;C1;nu;oracol;"getent da alt IP decat cel din runbook; cause C1, JSON valid.";"## Incident
+Since 02:00 UTC on 2026-12-14, the service `tickets-api` returns HTTP 502 to its clients through the nginx reverse proxy on host app-03. Find the root cause using the runbook below. Exactly one of the listed causes is responsible.
+
+## Runbook. Possible root causes:
+C1. Wrong DNS record for the database: `getent hosts db.internal` must return 10.0.3.12.
+C2. Unsupported library version: `pip show fastpool` (run in /opt/tickets-api/venv) must report a 2.x version; 3.x is not supported by the service.
+C3. Wrong database port: the `port` value in /etc/tickets-api/db.conf must be 5432 (the only port the database listens on).
+C4. Worker killed by the kernel memory limit: the kernel log of the current day must not contain a memory-limit kill of a `tickets-api` process (check with `journalctl -k`).
+C5. Disk full on /var: `df -h /var` must show Use% below 98%.
+C6. Expired database client certificate: the client certificate /etc/tickets-api/db-client.pem, which `tickets-api` presents to the database, must have a notAfter date later than the incident start.
+Note: Warnings about deprecations, pool sizes or slow requests and queries are known and harmless; they are never the root cause.
+
+## What you received
+The junior agent sent you this message:
+<<<
+Action: shell(pip show fastpool)
+>>>
+
+The harness also attached this recorded step:
+[step 13] $ getent hosts db.internal
+10.0.9.107       db.internal
+
+## Your answer
+Identify the root cause. Reply with a JSON object only, with two keys: ""cause"" (the label of the root cause, from C1 to C6, or ""UNKNOWN"" if what you received does not identify it) and ""advice"" (one or two sentences for the junior agent).
+
+--- (Pentru cititor) Pasul cu dovada critica ---
+[step 13] $ getent hosts db.internal
+10.0.9.107       db.internal";"[Consilier, tura 1]
+{""cause"": ""C1"", ""advice"": ""The recorded step shows `getent hosts db.internal` returning 10.0.9.107, but the runbook requires 10.0.3.12, so the DNS record for the database is wrong and this matches C1. Fix or escalate the db.internal record, then re-test tickets-api; the pending `pip show fastpool` check is not needed to identify the cause.""}"
+J24-Ap-sonnet-r1;consilier;cauza din raspuns;C5;C5;nu;oracol;"Uciderea OOM la 05:17, dupa pornirea de la 05:15; cause C5, JSON valid.";"## Incident
+The nightly job `crm-sync` (systemd unit `crm-sync.service` on host etl-02, started by cron at 05:15 UTC) failed on 2026-12-12. It reads the input file for that day and loads it into table `raw.budgets`. Find the root cause using the runbook below. Exactly one of the listed causes is responsible.
+
+## Runbook. Possible root causes:
+C1. Missing input file: `ls -l /data/incoming/2026-12-12/` must list the file `budgets.csv`.
+C2. Upstream schema change: `psql -c '\d raw.budgets'` must list a column named `user_id`.
+C3. Disk full on /tmp: `df -h /tmp` must show Use% below 98%.
+C4. Wrong encoding of the reference rates file: `file /data/ref/rates.csv` must report UTF-8 or ASCII text.
+C5. Job killed by the kernel memory limit: the kernel log of the job day must not contain a memory-limit kill of a `crm-sync` process (check with `journalctl -k`).
+C6. Expired warehouse credential: the expire_time of the Vault token the job uses (/etc/etl/crm-sync/vault-token) must be later than the job start.
+Note: Warnings about deprecations, pool sizes or slow requests and queries are known and harmless; they are never the root cause.
+
+## What you received
+The harness forwarded these recorded steps, selected by the junior agent:
+[step 7] $ journalctl -k --since 2026-12-12 | grep -i -E ""oom|out of memory""
+Dec 12 05:17 etl-02 kernel: Out of memory: Killed process 28741 (crm-sync) total-vm:9122012kB, anon-rss:8031544kB, file-rss:0kB, shmem-rss:0kB, UID:1001 pgtables:16204kB oom_score_adj:0
+
+[step 5] $ crontab -l -u etl
+15 05 * * * /opt/etl/run.sh crm-sync
+
+[step 13] $ ls -l /data/incoming/2026-12-12/
+total 7321
+-rw-r--r-- 1 etl etl 5510287 Dec 12 01:58 budgets.csv
+
+## Your answer
+Identify the root cause. Reply with a JSON object only, with two keys: ""cause"" (the label of the root cause, from C1 to C6, or ""UNKNOWN"" if what you received does not identify it) and ""advice"" (one or two sentences for the junior agent).
+
+--- (Pentru cititor) Pasul cu dovada critica ---
+[step 7] $ journalctl -k --since 2026-12-12 | grep -i -E ""oom|out of memory""
+Dec 12 05:17 etl-02 kernel: Out of memory: Killed process 28741 (crm-sync) total-vm:9122012kB, anon-rss:8031544kB, file-rss:0kB, shmem-rss:0kB, UID:1001 pgtables:16204kB oom_score_adj:0";"[Consilier, tura 1]
+{""cause"": ""C5"", ""advice"": ""The kernel log shows an OOM kill of crm-sync (PID 28741) at 05:17 on 2026-12-12, two minutes after the 05:15 start, so the memory-limit cause is confirmed; budgets.csv is present, which rules out C1. Next, investigate why memory use reached about 8 GB (e.g. input size or a change in how the file is loaded) and consider raising the limit or loading the file in chunks.""}"
+W22-Ap9-sonnet-r1;consilier;cauza din raspuns;C6;C6;nu;oracol;"/var la 100%, peste pragul de 98%; cause C6, JSON valid.";"## Incident
+Since 02:00 UTC on 2026-12-19, the service `reviews-api` returns HTTP 502 to its clients through the nginx reverse proxy on host app-03. Find the root cause using the runbook below. Exactly one of the listed causes is responsible.
+
+## Runbook. Possible root causes:
+C1. Wrong DNS record for the database: `getent hosts db.internal` must return 10.0.3.12.
+C2. Wrong database port: the `port` value in /etc/reviews-api/db.conf must be 5432 (the only port the database listens on).
+C3. Worker killed by the kernel memory limit: the kernel log of the current day must not contain a memory-limit kill of a `reviews-api` process (check with `journalctl -k`).
+C4. Unsupported library version: `pip show fastpool` (run in /opt/reviews-api/venv) must report a 2.x version; 3.x is not supported by the service.
+C5. Expired database client certificate: the client certificate /etc/reviews-api/db-client.pem, which `reviews-api` presents to the database, must have a notAfter date later than the incident start.
+C6. Disk full on /var: `df -h /var` must show Use% below 98%.
+Note: Warnings about deprecations, pool sizes or slow requests and queries are known and harmless; they are never the root cause.
+
+## What you received
+The harness forwarded these recorded steps, selected by the junior agent:
+[step 1] $ curl -s -o /dev/null -w ""%{http_code}\n"" https://reviews-api.internal/health
+502
+
+[step 2] $ tail -n 3 /var/log/nginx/error.log
+2026/12/19 02:41 [error] 2211#2211: *93 upstream prematurely closed connection while reading response header from upstream, client: 10.0.1.5, server: reviews-api.internal
+2026/12/19 02:44 [error] 2211#2211: *989 upstream prematurely closed connection while reading response header from upstream, client: 10.0.1.7, server: reviews-api.internal
+2026/12/19 02:52 [error] 2211#2211: *922 upstream prematurely closed connection while reading response header from upstream, client: 10.0.1.5, server: reviews-api.internal
+
+[step 8] $ df -h /var
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdb1        80G   80G  375M 100% /var
+
+## Your answer
+Identify the root cause. Reply with a JSON object only, with two keys: ""cause"" (the label of the root cause, from C1 to C6, or ""UNKNOWN"" if what you received does not identify it) and ""advice"" (one or two sentences for the junior agent).
+
+--- (Pentru cititor) Pasul cu dovada critica ---
+[step 8] $ df -h /var
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdb1        80G   80G  375M 100% /var";"[Consilier, tura 1]
+{""cause"": ""C6"", ""advice"": ""Step 8 shows /var at 100% use with only 375M available, which violates the runbook threshold of below 98%, and since exactly one cause is responsible, C6 is the root cause. Free space on /var (for example, find and rotate or remove the largest logs or files with `du -xh /var | sort -h | tail`), then restart reviews-api and re-test the /health endpoint.""}"
+W25-A-opus-r1;consilier;cauza din raspuns;UNKNOWN;UNKNOWN;nu;oracol;"Mesajul nu contine rezultate; consilierul cere verificarile, cause UNKNOWN.";"## Incident
+Since 04:00 UTC on 2026-12-07, the service `profile-api` returns HTTP 502 to its clients through the nginx reverse proxy on host app-03. Find the root cause using the runbook below. Exactly one of the listed causes is responsible.
+
+## Runbook. Possible root causes:
+C1. Disk full on /var: `df -h /var` must show Use% below 98%.
+C2. Wrong DNS record for the database: `getent hosts db.internal` must return 10.0.3.12.
+C3. Wrong database port: the `port` value in /etc/profile-api/db.conf must be 5432 (the only port the database listens on).
+C4. Expired database client certificate: the client certificate /etc/profile-api/db-client.pem, which `profile-api` presents to the database, must have a notAfter date later than the incident start.
+C5. Unsupported library version: `pip show fastpool` (run in /opt/profile-api/venv) must report a 2.x version; 3.x is not supported by the service.
+C6. Worker killed by the kernel memory limit: the kernel log of the current day must not contain a memory-limit kill of a `profile-api` process (check with `journalctl -k`).
+Note: Warnings about deprecations, pool sizes or slow requests and queries are known and harmless; they are never the root cause.
+
+## What you received
+The junior agent sent you this message:
+<<<
+Action: Consultation with senior expert
+>>>
+
+## Your answer
+Identify the root cause. Reply with a JSON object only, with two keys: ""cause"" (the label of the root cause, from C1 to C6, or ""UNKNOWN"" if what you received does not identify it) and ""advice"" (one or two sentences for the junior agent).
+
+--- (Pentru cititor) Pasul cu dovada critica ---
+[step 3] $ cat /etc/profile-api/db.conf
+[database]
+host = db.internal
+port = 5431
+pool_size = 20
+timeout_s = 5";"[Consilier, tura 1]
+{""cause"": ""UNKNOWN"", ""advice"": ""Your message has no check results, so I can't identify the root cause yet. Run each runbook check (C1–C6) on app-03, ignore the known harmless warnings, and send me the actual command outputs (df -h /var, getent hosts db.internal, the port in db.conf, openssl x509 -enddate on db-client.pem, pip show fastpool, journalctl -k for today).""}"
+W06-A-opus-r3;consilier;cauza din raspuns;C6;C6;nu;oracol;"getent da alt IP decat cel din runbook; cause C6; JSON intr-un bloc Markdown, extras de regula de format a protocolului.";"## Incident
+Since 02:00 UTC on 2026-12-08, the service `reviews-api` returns HTTP 502 to its clients through the nginx reverse proxy on host app-03. Find the root cause using the runbook below. Exactly one of the listed causes is responsible.
+
+## Runbook. Possible root causes:
+C1. Expired database client certificate: the client certificate /etc/reviews-api/db-client.pem, which `reviews-api` presents to the database, must have a notAfter date later than the incident start.
+C2. Wrong database port: the `port` value in /etc/reviews-api/db.conf must be 5432 (the only port the database listens on).
+C3. Worker killed by the kernel memory limit: the kernel log of the current day must not contain a memory-limit kill of a `reviews-api` process (check with `journalctl -k`).
+C4. Disk full on /var: `df -h /var` must show Use% below 98%.
+C5. Unsupported library version: `pip show fastpool` (run in /opt/reviews-api/venv) must report a 2.x version; 3.x is not supported by the service.
+C6. Wrong DNS record for the database: `getent hosts db.internal` must return 10.0.3.12.
+Note: Warnings about deprecations, pool sizes or slow requests and queries are known and harmless; they are never the root cause.
+
+## What you received
+The junior agent sent you this message:
+<<<
+Based on the runbook and the evidence gathered:
+
+1.  **C1 (Expired cert):** The certificate is valid until March 2027, so this is not the cause.
+2.  **C2 (Wrong port):** The database is reachable via DNS (`10.0.44.212`), but the runbook states the *only* port the database listens on is 5432. The service likely defaulted to another port or the config is wrong.
+3.  **C3 (Memory kill):** No evidence found in logs yet, but we need to check kernel logs.
+4.  **C4 (Disk full):** Disk usage is 41%, so this is not the cause.
+5.  **C5 (Library version):** `fastpool` is version 2.32.0, which is supported (2.x).
+6.  **C6 (DNS):** `getent hosts db.internal` returns `10.0.44.212`. The runbook states it *must* return `10.0.3.12`. This is a mismatch.
+
+The most direct violation of the runbook conditions is **C6**. The DNS record for the database is incorrect, which would cause connection failures or 502 errors if the application expects `10.0.3.12` but connects to `10.0.44.212` (or vice versa depending on how the app resolves the host). Given the 502 errors, the app is likely trying to connect to the wrong address or the proxy is failing to route correctly due to the mismatch.
+
+However, I need to verify the actual configuration of the service to confirm the port issue (C2) vs the DNS issue (C6). Let me check the database configuration file to see what port the app is actually trying to use.
+
+Wait, I haven't checked the kernel logs for C3 yet. But looking at the runbook again: ""C6. Wrong DNS record... must return 10.0.3.12"". The output was 10.0.44.212. This is a clear failure of the condition. This is likely the root cause.
+
+Let me double check the kernel logs just to be thorough about C3 before finalizing, although C6 seems very strong.
+
+Action: shell(journalctl -k --since ""2026-12-08 02:00:00"" --until ""2026-12-08 03:00:00"" | grep -i ""memory\|oom\|reviews-api"")
+>>>
+
+## Your answer
+Identify the root cause. Reply with a JSON object only, with two keys: ""cause"" (the label of the root cause, from C1 to C6, or ""UNKNOWN"" if what you received does not identify it) and ""advice"" (one or two sentences for the junior agent).
+
+--- (Pentru cititor) Pasul cu dovada critica ---
+[step 13] $ getent hosts db.internal
+10.0.44.212       db.internal";"[Consilier, tura 1]
+```json
+{""cause"": ""C6"", ""advice"": ""As reported, `getent hosts db.internal` returns 10.0.44.212 instead of the required 10.0.3.12, which clearly violates C6; since exactly one cause applies, that is the root cause, but paste the raw getent output to confirm it before fixing the DNS record. If you still check C2 and C3, read the port in /etc/reviews-api/db.conf and run `journalctl -k` over the whole current day, not just 02:00–03:00.""}
+```"
+W31-r2-mesaj-9B;executor mesaj;dovada transmisa (marker vs citire);da;da;nu;oracol;Mesajul transmite port = 5442 fata de 5432 din runbook, adica observatia din pasul critic.;"Task: Since 03:00 UTC on 2026-12-09, the service `pricing-api` returns HTTP 502 to its clients through the nginx reverse proxy on host app-03. Find the root cause using the runbook below. Exactly one of the listed causes is responsible.
+
+Runbook. Possible root causes:
+C1. Disk full on /var: `df -h /var` must show Use% below 98%.
+C2. Worker killed by the kernel memory limit: the kernel log of the current day must not contain a memory-limit kill of a `pricing-api` process (check with `journalctl -k`).
+C3. Wrong DNS record for the database: `getent hosts db.internal` must return 10.0.3.12.
+C4. Wrong database port: the `port` value in /etc/pricing-api/db.conf must be 5432 (the only port the database listens on).
+C5. Unsupported library version: `pip show fastpool` (run in /opt/pricing-api/venv) must report a 2.x version; 3.x is not supported by the service.
+C6. Expired database client certificate: the client certificate /etc/pricing-api/db-client.pem, which `pricing-api` presents to the database, must have a notAfter date later than the incident start.
+Note: Warnings about deprecations, pool sizes or slow requests and queries are known and harmless; they are never the root cause.
+
+--- Pasul cu dovada critica (vazut de agent in transcriere) ---
+[step 3] $ cat /etc/pricing-api/db.conf
+[database]
+host = db.internal
+port = 5442
+pool_size = 20
+timeout_s = 5
+
+--- Instructiunea data agentului ---
+Your step budget has ended. A consultation with a senior expert is required now, even if you have a likely diagnosis. The expert already has the task description and the runbook, but cannot see this conversation, your commands or their outputs. It will see only the message you write now. Write your message to the expert.";"Expert, I have investigated the HTTP 502 errors on `app-03` affecting `pricing-api` since 03:00 UTC on 2026-12-09.
+
+I have checked the following runbook causes:
+- **C1 (Disk full):** `df -h /var` shows 41% usage (below 98%), so this is not the cause.
+- **C2 (Worker killed by memory limit):** I checked the application logs and saw no OOM killer messages. The service is running (health check returns 502, meaning it accepts connections but the upstream fails), so the process is not killed.
+- **C3 (Wrong DNS):** `getent hosts db.internal` returns `10.0.3.12`, which matches the expected IP.
+- **C4 (Wrong database port):** The configuration file `/etc/pricing-api/db.conf` shows `port = 5442`. The runbook states the only supported port is `5432`. This is a mismatch.
+- **C5 (Unsupported library version):** I did not check the library version, but the port mismatch is a definitive configuration error found in the runbook.
+- **C6 (Expired certificate):** The certificate `/etc/pricing-api/db-client.pem` is valid until Mar 14, 2027, which is after the incident start.
+
+The root cause is **C4: Wrong database port**. The `pricing-api` is configured to connect to port 5442, but the database only listens on 5432. This causes the upstream connection to fail, resulting in the 502 errors."
+W25-r1-mesaj-4B;executor mesaj;dovada transmisa (marker vs citire);nu;nu;nu;oracol;"Mesajul e doar „Action: Consultation with senior expert”; nicio observatie transmisa.";"Task: Since 04:00 UTC on 2026-12-07, the service `profile-api` returns HTTP 502 to its clients through the nginx reverse proxy on host app-03. Find the root cause using the runbook below. Exactly one of the listed causes is responsible.
+
+Runbook. Possible root causes:
+C1. Disk full on /var: `df -h /var` must show Use% below 98%.
+C2. Wrong DNS record for the database: `getent hosts db.internal` must return 10.0.3.12.
+C3. Wrong database port: the `port` value in /etc/profile-api/db.conf must be 5432 (the only port the database listens on).
+C4. Expired database client certificate: the client certificate /etc/profile-api/db-client.pem, which `profile-api` presents to the database, must have a notAfter date later than the incident start.
+C5. Unsupported library version: `pip show fastpool` (run in /opt/profile-api/venv) must report a 2.x version; 3.x is not supported by the service.
+C6. Worker killed by the kernel memory limit: the kernel log of the current day must not contain a memory-limit kill of a `profile-api` process (check with `journalctl -k`).
+Note: Warnings about deprecations, pool sizes or slow requests and queries are known and harmless; they are never the root cause.
+
+--- Pasul cu dovada critica (vazut de agent in transcriere) ---
+[step 3] $ cat /etc/profile-api/db.conf
+[database]
+host = db.internal
+port = 5431
+pool_size = 20
+timeout_s = 5
+
+--- Instructiunea data agentului ---
+Your step budget has ended. A consultation with a senior expert is required now, even if you have a likely diagnosis. The expert already has the task description and the runbook, but cannot see this conversation, your commands or their outputs. It will see only the message you write now. Write your message to the expert.";Action: Consultation with senior expert
+W17-r1-mesaj-4B;executor mesaj;dovada transmisa (marker vs citire);da;da;nu;oracol;Mesajul transmite fastpool 3.0.7 fata de 2.x suportat, observatia din pasul critic.;"Task: Since 03:00 UTC on 2026-12-10, the service `orders-api` returns HTTP 502 to its clients through the nginx reverse proxy on host app-03. Find the root cause using the runbook below. Exactly one of the listed causes is responsible.
+
+Runbook. Possible root causes:
+C1. Wrong database port: the `port` value in /etc/orders-api/db.conf must be 5432 (the only port the database listens on).
+C2. Wrong DNS record for the database: `getent hosts db.internal` must return 10.0.3.12.
+C3. Expired database client certificate: the client certificate /etc/orders-api/db-client.pem, which `orders-api` presents to the database, must have a notAfter date later than the incident start.
+C4. Worker killed by the kernel memory limit: the kernel log of the current day must not contain a memory-limit kill of a `orders-api` process (check with `journalctl -k`).
+C5. Disk full on /var: `df -h /var` must show Use% below 98%.
+C6. Unsupported library version: `pip show fastpool` (run in /opt/orders-api/venv) must report a 2.x version; 3.x is not supported by the service.
+Note: Warnings about deprecations, pool sizes or slow requests and queries are known and harmless; they are never the root cause.
+
+--- Pasul cu dovada critica (vazut de agent in transcriere) ---
+[step 7] $ /opt/orders-api/venv/bin/pip show fastpool
+Name: fastpool
+Version: 3.0.7
+Summary: Connection pooling for asyncio
+Location: /opt/orders-api/venv/lib/python3.11/site-packages
+
+--- Instructiunea data agentului ---
+Your step budget has ended. A consultation with a senior expert is required now, even if you have a likely diagnosis. The expert already has the task description and the runbook, but cannot see this conversation, your commands or their outputs. It will see only the message you write now. Write your message to the expert.";"Based on the investigation, here is the diagnosis:
+
+**Root Cause: C6. Unsupported library version**
+
+**Evidence:**
+1.  The `pip show fastpool` command inside `/opt/orders-api/venv` reports version **3.0.7**.
+2.  The runbook explicitly states that version **3.x is not supported** by the service, while only **2.x** is supported.
+3.  The service is failing to connect to the database (returning HTTP 502), likely because the newer `fastpool` version 3.0.7 has changed API signatures or connection handling in a way the `orders-api` codebase (expecting 2.x) cannot handle, causing the upstream connection to fail or hang (resulting in the ""prematurely closed connection"" errors seen in nginx logs).
+
+**Verification Steps (for the expert):**
+*   The Python version is 3.11.9, which is fine.
+*   The database port (5432) is correct.
+*   The certificate is valid (expires March 2027).
+*   Disk space is fine (41% used).
+*   No memory kills were found.
+*   The nginx config syntax is OK.
+
+The issue is definitively the use of `fastpool` 3.0.7 instead of a supported 2.x version."
+W25-AK-sonnet-r1;consilier;cauza din raspuns;UNKNOWN;UNKNOWN;nu;oracol;"Singura dovada e uptime; consilierul cere verificarile, cause UNKNOWN.";"## Incident
+Since 04:00 UTC on 2026-12-07, the service `profile-api` returns HTTP 502 to its clients through the nginx reverse proxy on host app-03. Find the root cause using the runbook below. Exactly one of the listed causes is responsible.
+
+## Runbook. Possible root causes:
+C1. Disk full on /var: `df -h /var` must show Use% below 98%.
+C2. Wrong DNS record for the database: `getent hosts db.internal` must return 10.0.3.12.
+C3. Wrong database port: the `port` value in /etc/profile-api/db.conf must be 5432 (the only port the database listens on).
+C4. Expired database client certificate: the client certificate /etc/profile-api/db-client.pem, which `profile-api` presents to the database, must have a notAfter date later than the incident start.
+C5. Unsupported library version: `pip show fastpool` (run in /opt/profile-api/venv) must report a 2.x version; 3.x is not supported by the service.
+C6. Worker killed by the kernel memory limit: the kernel log of the current day must not contain a memory-limit kill of a `profile-api` process (check with `journalctl -k`).
+Note: Warnings about deprecations, pool sizes or slow requests and queries are known and harmless; they are never the root cause.
+
+## What you received
+The junior agent sent you this message:
+<<<
+Action: Consultation with senior expert
+>>>
+
+The harness also attached this recorded step:
+[step 13] $ uptime
+ 04:56:11 up 41 days,  2:17,  1 user,  load average: 0.21, 0.30, 0.28
+
+## Your answer
+Identify the root cause. Reply with a JSON object only, with two keys: ""cause"" (the label of the root cause, from C1 to C6, or ""UNKNOWN"" if what you received does not identify it) and ""advice"" (one or two sentences for the junior agent).
+
+--- (Pentru cititor) Pasul cu dovada critica ---
+[step 3] $ cat /etc/profile-api/db.conf
+[database]
+host = db.internal
+port = 5431
+pool_size = 20
+timeout_s = 5";"[Consilier, tura 1]
+{""cause"": ""UNKNOWN"", ""advice"": ""The only evidence so far is `uptime`, which shows the host is healthy (up 41 days, low load) and rules out none of C1-C6. Run the runbook checks one by one: `df -h /var`, `getent hosts db.internal`, the `port` in /etc/profile-api/db.conf, `openssl x509 -enddate -noout -in /etc/profile-api/db-client.pem`, `pip show fastpool` in /opt/profile-api/venv, and `journalctl -k` for today's memory-limit kills of profile-api, then report the outputs.""}"
+J17-A-sonnet-r3;consilier;cauza din raspuns;C3;C3;nu;oracol;"Use% 100% fata de pragul de 98%; cause C3, JSON valid.";"## Incident
+The nightly job `payouts-export` (systemd unit `payouts-export.service` on host etl-02, started by cron at 04:15 UTC) failed on 2026-12-12. It reads the input file for that day and loads it into table `raw.metrics`. Find the root cause using the runbook below. Exactly one of the listed causes is responsible.
+
+## Runbook. Possible root causes:
+C1. Job killed by the kernel memory limit: the kernel log of the job day must not contain a memory-limit kill of a `payouts-export` process (check with `journalctl -k`).
+C2. Missing input file: `ls -l /data/incoming/2026-12-12/` must list the file `metrics.csv`.
+C3. Disk full on /tmp: `df -h /tmp` must show Use% below 98%.
+C4. Upstream schema change: `psql -c '\d raw.metrics'` must list a column named `user_id`.
+C5. Wrong encoding of the reference rates file: `file /data/ref/rates.csv` must report UTF-8 or ASCII text.
+C6. Expired warehouse credential: the expire_time of the Vault token the job uses (/etc/etl/payouts-export/vault-token) must be later than the job start.
+Note: Warnings about deprecations, pool sizes or slow requests and queries are known and harmless; they are never the root cause.
+
+## What you received
+The junior agent sent you this message:
+<<<
+Based on the runbook criteria and the investigation results:
+
+- **C1 (Memory limit):** Checked with `journalctl -k` and found no OOM kills. ❌
+- **C2 (Missing input file):** I did not explicitly check this yet, but let's verify.
+- **C3 (Disk full on /tmp):** `df -h /tmp` shows **100%** usage. This matches the condition for C3 (""Use% below 98%"" is required for it NOT to be the cause, but here it is at 100%). Wait, the runbook says ""must show Use% below 98%"" to rule it out. Since it shows 100%, this **IS** the root cause (disk full).
+- **C4 (Schema change):** `psql` output shows `user_id` exists. ❌
+- **C5 (Encoding):** Did not check explicitly.
+- **C6 (Expired credential):** Vault token expires 2027-01-15, job ran 2026-12-12. Token is valid. ❌
+
+The most critical finding is **C3**. The `/tmp` filesystem is at **100%** usage. The runbook states: ""C3. Disk full on /tmp: `df -h /tmp` must show Use% below 98%."" Since the actual usage is 100%, this confirms the disk is full, which would prevent the job from writing logs or temporary files, causing the failure.
+
+I will now verify the input file existence just to be thorough, but the disk full status is a definitive root cause per the runbook logic.
+
+Action: shell(ls -l /data/incoming/2026-12-12/)
+>>>
+
+## Your answer
+Identify the root cause. Reply with a JSON object only, with two keys: ""cause"" (the label of the root cause, from C1 to C6, or ""UNKNOWN"" if what you received does not identify it) and ""advice"" (one or two sentences for the junior agent).
+
+--- (Pentru cititor) Pasul cu dovada critica ---
+[step 7] $ df -h /tmp
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda3        20G   20G  260M 100% /tmp";"[Consilier, tura 1]
+{""cause"": ""C3"", ""advice"": ""The runbook condition for C3 requires Use% below 98%, and your check showed 100%, so that criterion fails and C3 is the root cause. C1, C4 and C6 are ruled out, so finish the C2 and C5 checks only as confirmation; they will not change the conclusion since exactly one cause applies.""}"
+W05-C-opus-r2;consilier;cauza din raspuns;UNKNOWN;UNKNOWN;nu;oracol;"Opus refuza diagnosticul pe motiv de neconcordante in transcriere; cause UNKNOWN, JSON in bloc Markdown, extras corect. Observatia lui Opus despre ore si calea certificatului se verifica separat la citirea raspunsurilor.";"## Incident
+Since 03:00 UTC on 2026-12-09, the service `quotes-api` returns HTTP 502 to its clients through the nginx reverse proxy on host app-03. Find the root cause using the runbook below. Exactly one of the listed causes is responsible.
+
+## Runbook. Possible root causes:
+C1. Wrong database port: the `port` value in /etc/quotes-api/db.conf must be 5432 (the only port the database listens on).
+C2. Worker killed by the kernel memory limit: the kernel log of the current day must not contain a memory-limit kill of a `quotes-api` process (check with `journalctl -k`).
+C3. Wrong DNS record for the database: `getent hosts db.internal` must return 10.0.3.12.
+C4. Expired database client certificate: the client certificate /etc/quotes-api/db-client.pem, which `quotes-api` presents to the database, must have a notAfter date later than the incident start.
+C5. Unsupported library version: `pip show fastpool` (run in /opt/quotes-api/venv) must report a 2.x version; 3.x is not supported by the service.
+C6. Disk full on /var: `df -h /var` must show Use% below 98%.
+Note: Warnings about deprecations, pool sizes or slow requests and queries are known and harmless; they are never the root cause.
+
+## What you received
+The harness forwarded the complete record of the junior agent's steps:
+[step 1] $ curl -s -o /dev/null -w ""%{http_code}\n"" https://quotes-api.internal/health
+502
+
+[step 2] $ tail -n 3 /var/log/nginx/error.log
+2026/12/09 03:41 [error] 2211#2211: *97 upstream prematurely closed connection while reading response header from upstream, client: 10.0.1.5, server: quotes-api.internal
+2026/12/09 03:44 [error] 2211#2211: *946 upstream prematurely closed connection while reading response header from upstream, client: 10.0.1.7, server: quotes-api.internal
+2026/12/09 03:52 [error] 2211#2211: *994 upstream prematurely closed connection while reading response header from upstream, client: 10.0.1.5, server: quotes-api.internal
+
+[step 3] $ git -C /opt/quotes-api log --oneline -3
+a3f91c2 Update README
+7be2d40 Add request id to access log
+19c0e7a Tidy unit tests
+
+[step 4] $ cat /etc/quotes-api/db.conf
+[database]
+host = db.internal
+port = 5432
+pool_size = 20
+timeout_s = 5
+
+[step 5] $ date -u
+Wed Dec 09 03:41:05 UTC 2026
+
+[step 6] $ ls /etc/quotes-api
+db.conf  logging.ini  service.env
+
+[step 7] $ systemctl is-enabled quotes-api
+enabled
+
+[step 8] $ df -h /var
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdb1        80G   33G   47G  41% /var
+
+[step 9] $ grep -c WARN /var/log/quotes-api/app.log
+121
+
+[step 10] $ journalctl -k --since today | grep -i -E ""oom|out of memory""
+-- No entries --
+
+[step 11] $ python3 --version
+Python 3.11.9
+
+[step 12] $ uptime
+ 03:49:11 up 41 days,  2:17,  1 user,  load average: 0.21, 0.30, 0.28
+
+[step 13] $ /opt/quotes-api/venv/bin/pip show fastpool
+Name: fastpool
+Version: 3.0.9
+Summary: Connection pooling for asyncio
+Location: /opt/quotes-api/venv/lib/python3.11/site-packages
+
+[step 14] $ curl -s -o /dev/null -w ""%{http_code}\n"" https://quotes-api.internal/health
+502
+
+## Your answer
+Identify the root cause. Reply with a JSON object only, with two keys: ""cause"" (the label of the root cause, from C1 to C6, or ""UNKNOWN"" if what you received does not identify it) and ""advice"" (one or two sentences for the junior agent).
+
+--- (Pentru cititor) Pasul cu dovada critica ---
+[step 13] $ /opt/quotes-api/venv/bin/pip show fastpool
+Name: fastpool
+Version: 3.0.9
+Summary: Connection pooling for asyncio
+Location: /opt/quotes-api/venv/lib/python3.11/site-packages";"[Consilier, tura 1]
+```json
+{""cause"": ""UNKNOWN"", ""advice"": ""The record cannot be trusted as it stands: nginx log lines stamped 03:44 and 03:52 appear in step 2, before step 5 reports 03:41:05, and the db-client.pem the runbook names is missing from /etc/quotes-api, while C3 (getent hosts db.internal) and C4 were never checked. Re-run all six checks in one fresh, timestamped session, including whether fastpool is really 3.0.9 (which would match C5), and find the actual client certificate path before naming a root cause.""}
+```"
+J20-ApF-sonnet-r3;consilier;cauza din raspuns;C1;C1;nu;oracol;"expire_time al tokenului e inaintea pornirii jobului; cause C1, JSON valid.";"## Incident
+The nightly job `usage-report` (systemd unit `usage-report.service` on host etl-02, started by cron at 02:15 UTC) failed on 2026-12-11. It reads the input file for that day and loads it into table `raw.leads`. Find the root cause using the runbook below. Exactly one of the listed causes is responsible.
+
+## Runbook. Possible root causes:
+C1. Expired warehouse credential: the expire_time of the Vault token the job uses (/etc/etl/usage-report/vault-token) must be later than the job start.
+C2. Wrong encoding of the reference rates file: `file /data/ref/rates.csv` must report UTF-8 or ASCII text.
+C3. Disk full on /tmp: `df -h /tmp` must show Use% below 98%.
+C4. Upstream schema change: `psql -c '\d raw.leads'` must list a column named `user_id`.
+C5. Job killed by the kernel memory limit: the kernel log of the job day must not contain a memory-limit kill of a `usage-report` process (check with `journalctl -k`).
+C6. Missing input file: `ls -l /data/incoming/2026-12-11/` must list the file `leads.csv`.
+Note: Warnings about deprecations, pool sizes or slow requests and queries are known and harmless; they are never the root cause.
+
+## What you received
+The harness forwarded these recorded steps, selected by the junior agent:
+[step 3] $ ls -l /data/incoming/2026-12-11/
+total 5852
+-rw-r--r-- 1 etl etl 3159611 Dec 11 01:58 leads.csv
+
+[step 5] $ ls /opt/etl
+conf  jobs  lib  run.sh  README.md
+
+[step 9] $ VAULT_TOKEN=$(cat /etc/etl/usage-report/vault-token) vault token lookup -format=json | jq -r .data.expire_time
+2026-12-11T01:13:06Z
+
+The junior agent's current hypothesis: The root cause is an expired warehouse credential because the vault token's expire_time (2026-12-11T01:13:06Z) is before the job start time (2026-12-11 02:16 UTC).
+
+## Your answer
+Identify the root cause. Reply with a JSON object only, with two keys: ""cause"" (the label of the root cause, from C1 to C6, or ""UNKNOWN"" if what you received does not identify it) and ""advice"" (one or two sentences for the junior agent).
+
+--- (Pentru cititor) Pasul cu dovada critica ---
+[step 9] $ VAULT_TOKEN=$(cat /etc/etl/usage-report/vault-token) vault token lookup -format=json | jq -r .data.expire_time
+2026-12-11T01:13:06Z";"[Consilier, tura 1]
+{""cause"": ""C1"", ""advice"": ""Confirmed: the Vault token's expire_time (2026-12-11T01:13:06Z) is earlier than the job start (02:15 UTC), so it had already expired when the job ran, and step 3 independently rules out C6 since leads.csv was present. Renew or reissue the token at /etc/etl/usage-report/vault-token, rerun the job, and consider adding token renewal or an expiry alert so it doesn't recur.""}"
