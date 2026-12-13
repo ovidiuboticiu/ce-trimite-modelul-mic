@@ -13,7 +13,7 @@ Limits: synthetic English material with two residual inconsistencies, generated 
 
 Când un agent local mic se blochează și cere sfat unui model mare, ce trebuie să primească modelul mare: mesajul scris chiar de modelul mic sau toată transcrierea? Experimentul măsoară cât de des pune consilierul diagnosticul corect, pe aceleași stări înghețate ale agentului, în funcție de canalul prin care ajung dovezile. Măsoară diagnosticul consilierului (ca aproximare a calității sfatului), nu executarea lui.
 
-**Stare:** proiect de protocol, după trierea auditului (corecturile aplicate într-o singură rundă; `raport/triere_audit_d71fa96.md`), înainte de pilot. Întrebarea, designul, regulile de decizie și limitele sunt în [PROTOCOL.md](PROTOCOL.md).
+**Stare:** încheiat. Rularea principală, analiza (o singură dată) și raportul sunt gata: [`raport/raport_ce_trimite_modelul_mic.pdf`](raport/raport_ce_trimite_modelul_mic.pdf); evaluarea independentă a raportului urmează. Întrebarea, designul, regulile de decizie și limitele sunt în [PROTOCOL.md](PROTOCOL.md).
 
 Cercetare independentă, asistată de AI: întrebarea, designul, deciziile, rularea și interpretarea aparțin autorului.
 
