@@ -138,6 +138,24 @@ def d_si_ap():
     return rez
 
 
+# 4b. Selectiile fara obiect valid: lista "steps" e totusi lizibila? (regula stricta a ramas cea oficiala, 7.5)
+def selectii_invalide():
+    rez = {}
+    for m in ("4B", "9B"):
+        c = collections.Counter()
+        for x in jsonl("data/executor_principal.jsonl"):
+            if x["stare"] != "VALIDA" or x["model"] != m or x["sarcina"] != "selectie" or x["evaluare"]["obiect_gasit"]:
+                continue
+            c["fara obiect valid"] += 1
+            s = re.search(r'"steps"\s*:\s*\[([\d,\s]*)\]', x["rezultat"]["raspuns"])
+            if s:
+                pasi = [int(v) for v in re.findall(r"\d+", s.group(1))][:3]
+                c["lista steps lizibila"] += 1
+                c["lista contine pasul critic"] += CAZ[x["caz"]]["critic"]["nr"] in pasi
+        rez[m] = dict(c)
+    return rez
+
+
 # 5. Sensibilitate post-hoc: fara cele 12 cazuri OOM.
 def _v(s):
     a, b = s.split("/")
@@ -165,7 +183,7 @@ def sensibilitate():
 
 
 def main():
-    rez = {"neconcordante_W": neconcordante(), "abtineri_A": abtineri_A(), "oom": oom(), "d_si_ap": d_si_ap(),
+    rez = {"neconcordante_W": neconcordante(), "abtineri_A": abtineri_A(), "oom": oom(), "d_si_ap": d_si_ap(), "selectii_invalide": selectii_invalide(),
            "sensibilitate_fara_OOM": sensibilitate()}
     (ROOT / "raport/citire_raspunsuri.json").write_text(json.dumps(rez, ensure_ascii=False, indent=1) + "\n",
                                                          encoding="utf-8")

@@ -80,6 +80,7 @@ Opus refuză diagnosticul în 10 rulări C spunând că transcrierea se contrazi
 | Sonnet/ApS (curatorul Sonnet) | 215 / 215 | 0 / 1 | — |
 
 - La Ap, consilierul e corect **ori de câte ori** primește pasul critic. Toată pierderea vine din selecțiile fără obiect valid (regula strictă pentru JSON, decizia autorului din 7.5) și din câteva selecții care ratează pasul critic.
+- **Selecțiile fără obiect valid nu sunt selecții proaste, ci JSON stricat.** În toate cele 46 de selecții 4B fără obiect valid, lista `"steps"` se poate citi, iar în 43 dintre ele conține pasul critic. La 9B: 69 lizibile, 68 cu pasul critic. Greșeala tipică e ghilimelele lipsă la începutul ipotezei (W17-r1-selectie-4B: pașii 9, 11 și 7, corecți, dar obiectul invalid). Regula strictă, păstrată de autor înainte de date (7.5), le-a trimis consilierului ca „niciun pas”. Ap măsoară deci, în mare parte, disciplina de format a lui 4B, nu alegerea pașilor.
 - ApF (aceiași pași, plus ipoteza lui 4B) dă exact aceleași 165 de rulări corecte: ipoteza atașată nu schimbă nimic.
 - La D, consilierul a cerut mereu 3 pași într-o singură cerere (2 ture). E corect în toate cele 151 de rulări în care pașii ceruți includ dovada critică și în niciuna dintre celelalte (T2, nota de sub tabel). Limita lui D e alegerea pașilor din index, nu interpretarea lor.
 
@@ -93,6 +94,6 @@ Opus refuză diagnosticul în 10 rulări C spunând că transcrierea se contrazi
 ## 7. Ce rămâne pentru raport
 
 - Verdictul principal A − C e robust la toate cele trei citiri de mai sus: abțineri, nu erori; fără OOM; neconcordanțele lovesc C, nu A.
-- Ap − A trebuie raportat cu sensibilitatea fără OOM: efectul e real pe material, dar concentrat pe o familie de cauze cu o formulare ambiguă.
+- Ap − A trebuie raportat cu sensibilitatea fără OOM: efectul e real pe material, dar concentrat pe o familie de cauze cu o formulare ambiguă. Iar pierderea lui Ap față de C vine aproape toată din formatul JSON, nu din alegerea pașilor.
 - Opus − Sonnet la C nu se interpretează.
 - Lecții noi: verificarea automată a coerenței materialului (fișiere listate față de fișiere citite, ceas monoton, formularea dovezii față de criteriul din runbook), rulată după orice corectură a materialului, nu doar la generare.
