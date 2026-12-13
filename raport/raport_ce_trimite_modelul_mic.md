@@ -125,6 +125,8 @@ Toate textele sunt în engleză, în `scripts/prompturi.py`, și sunt reproduse 
 
 **Reperele strategiilor naive** (`rezultate/repere_naive.md`) aplică mecanic runbook-ul pe ce primește fiecare condiție, cu ghicire sau cu abținere:
 
+\Needspace{10\baselineskip}
+
 | Reperul | Cu ghicire | Cu abținere |
 |---|---|---|
 | Z (nimic) | 16,7% | 0% |
@@ -219,6 +221,8 @@ Datele pilotului au fost sigilate înainte de corectură și nu intră în anali
 
 ### 5.4 Fluxul rulărilor
 
+\Needspace{12\baselineskip}
+
 | Etapa | Planificate | Valide | Invalide la prima încercare (reluate valide) | Excluse | Durata |
 |---|---|---|---|---|---|
 | Executor 4B | 432 | 432 | 0 | 0 | 3,3 h |
@@ -251,6 +255,8 @@ Citirea răspunsurilor după analiză (`raport/citire_raspunsuri.md`) a fost fă
 | Timpul de așteptare al unui apel local a crescut de la 600 la 1.800 s (`lmstudio.py`); manifest nou, repetiție refăcută, tag `v1.1-inghetat` | La înghețare, limita mesajului a crescut la 3.600 de tokeni, dar timpul de așteptare a rămas cel vechi. Un mesaj 9B a depășit 600 s, iar LM Studio a continuat generarea și apoi a cedat (două erori HTTP 400) | 12 dec. 2026, după 6 rulări 9B | Cele 3 rulări invalide au fost reluate o dată, cu același seed, și au ieșit valide. Rulările 4B nu au fost atinse (cel mai lung apel: 278 s). Nicio rulare exclusă. |
 
 **Neconcordanță protocol–implementare, prezentă la înghețare** (semnalată de evaluarea independentă). Protocolul (3.4) cere eticheta „scrisă exact (majusculă, fără spații)”. Codul înghețat al oracolului (`scripts/oracol.py`, identic la ambele taguri) compară eticheta după eliminarea spațiilor de la capete și fără diferențe de majuscule; schema exactă se raportează separat. Recitirea strictă a tuturor celor 2.824 de răspunsuri a dat **zero diferențe** de scor. Codul, tagurile și datele au rămas neschimbate.
+
+\clearpage
 
 ## 6. Rezultate
 
@@ -297,6 +303,8 @@ Ramurile verdictelor opuse sunt în 7.5.
 
 **Comparațiile descriptive (T3, fără verdict):**
 
+\Needspace{16\baselineskip}
+
 | Comparația | Diferența (pp) | IC 95% |
 |---|---|---|
 | A − E (mesajul față de dovada singură) | −37,5 | [−46,3; −29,2] |
@@ -334,7 +342,9 @@ Ramurile verdictelor opuse sunt în 7.5.
    Exemplu (Anexa D): la W17, 4B transmite corect versiunea nesuportată a bibliotecii, iar Sonnet se abține și cere verificarea unei cauze sărite și ieșirile brute. Opus acceptă același mesaj.
 3. **Cauzele OOM.** Runbook-ul cere „o ucidere la limita de memorie”, dar linia din material e formularea unei ucideri OOM globale („Out of memory: Killed process”). Pe cele 12 cazuri OOM (36 de rulări), au fost corecte 2 rulări Sonnet/A, 9 Opus/A, 11 Sonnet/D, 26 Sonnet/Ap, 33 Sonnet/C și 36 Opus/C. 80% din avantajul net Ap − A (24 din 30 de diagnostice) și 40% din diferența netă C − A (31 din 77) sunt în aceste cazuri. Fără ele (60 de cazuri):
 
-   | Comparația | Pe toate cele 72 de cazuri (T1) | Fără cele 12 cazuri OOM (post-hoc) |
+   \Needspace{8\baselineskip}
+
+| Comparația | Pe toate cele 72 de cazuri (T1) | Fără cele 12 cazuri OOM (post-hoc) |
    |---|---|---|
    | A − C | −35,6 [−44,0; −27,3] | −25,6 [−32,8; −18,9] |
    | D − C | −28,2 [−37,0; −19,9] | −21,7 [−30,6; −13,3] |
@@ -459,6 +469,8 @@ Modelele testate (Qwen3.5, Claude Sonnet 5.5 și Opus 5.5) sunt instrumente de m
 ## 10. Concluzie
 
 **FAPT** (T1, T2): pe cele 72 de incidente sintetice, Sonnet a pus diagnosticul corect în 62,5% din rulările A și în 98,1% din rulările C; A − C = −35,6 pp (IC 95% [−44,0; −27,3]). Verdictul preînregistrat favorizează transcrierea, la fel ca în comparația secundară cu indexul cu cereri (D). Nicio etichetă C1–C6 nu a fost greșită; ratările au fost abțineri sau, o dată, un răspuns fără format. **INFERENȚĂ:** markerul dovezii, prezent în 96,3% din mesajele 4B, arată că absența lui nu e explicația dominantă. **IPOTEZĂ:** fidelitatea, verificările lipsă, contextul și forma dovezii contribuie la diferență; mecanismul nu a fost izolat. Ap − A a îndeplinit regula secundară nominală, dar avantajul net e concentrat în cazurile OOM, iar analiza post-hoc fără ele e neconcludentă. **INCERTITUDINE:** recuperarea pașilor din JSON invalid și corectarea materialului ar putea schimba rezultatele secundare; nu au fost testate. Rezultatele privesc diagnosticul pe acest material generat și configurațiile testate, nu calitatea sfatului sau succesul unui agent real.
+
+\Needspace{12\baselineskip}
 
 ## Bibliografie
 
