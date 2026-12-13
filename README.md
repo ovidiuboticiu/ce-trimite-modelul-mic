@@ -7,13 +7,15 @@
 - Steps chosen by 4B vs its message: +13.9 pp (95% CI +4.2 to +23.6), **selected steps better** (nominal secondary; the interval does not establish an effect of at least 10 pp). Post hoc, 80% of this advantage lies in the memory-kill cases, and most Ap misses occurred when the selection JSON could not be parsed.
 - No valid final C1–C6 label was wrong: 843 misses were abstentions and one a malformed abstention. A predefined evidence marker was detected in 96.3% of 4B messages; it does not measure semantic fidelity, and the mechanism of the abstentions was not isolated.
 
+**In practice:** in a similar setup, send the advisor the raw command outputs, not the small model's summary; if the history is too long, send a few relevant steps, still raw.
+
 Limits: synthetic English material with two residual inconsistencies, generated transcripts, one small-model family, two Claude advisors. Report: [`raport/raport_ce_trimite_modelul_mic.pdf`](raport/raport_ce_trimite_modelul_mic.pdf). *Status: completed.*
 
 ---
 
 Când un agent local mic se blochează și cere sfat unui model mare, ce trebuie să primească modelul mare: mesajul scris chiar de modelul mic sau toată transcrierea? Experimentul măsoară cât de des pune consilierul diagnosticul corect, pe aceleași stări înghețate ale agentului, în funcție de canalul prin care ajung dovezile. Măsoară diagnosticul consilierului (ca aproximare a calității sfatului), nu executarea lui.
 
-**Stare:** încheiat. Rularea principală, analiza (o singură dată) și raportul sunt gata: [`raport/raport_ce_trimite_modelul_mic.pdf`](raport/raport_ce_trimite_modelul_mic.pdf); raportul a fost revizuit o singură dată după evaluarea independentă (`raport/evaluare_independenta_chatgpt.md`, `raport/triere_evaluare_independenta.md`). Întrebarea, designul, regulile de decizie și limitele sunt în [PROTOCOL.md](PROTOCOL.md).
+**Stare:** încheiat. Rularea principală, analiza (o singură dată) și raportul sunt gata: [`raport/raport_ce_trimite_modelul_mic.pdf`](raport/raport_ce_trimite_modelul_mic.pdf); raportul a fost revizuit o singură dată după evaluarea independentă (`raport/evaluare_independenta_chatgpt.md`, `raport/triere_evaluare_independenta.md`). După revizie, Rezumatul și Abstractul au fost reformulate pe înțelesul cititorului care citește doar prima pagină (13 dec. 2026), fără schimbarea cifrelor, a verdictelor sau a limitelor. Întrebarea, designul, regulile de decizie și limitele sunt în [PROTOCOL.md](PROTOCOL.md).
 
 Cercetare independentă, asistată de AI: întrebarea, designul, deciziile, rularea și interpretarea aparțin autorului.
 
