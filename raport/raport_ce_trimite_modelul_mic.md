@@ -362,6 +362,16 @@ Niciun răspuns al consilierului n-a fost tăiat la limita de tokeni și niciunu
 - **FAPT** (T2, 6.4): pe acest material cu runbook explicit, diagnosticul a fost strâns asociat cu primirea pasului brut decisiv. În D, toate cele 151 de rulări care l-au primit au fost corecte, iar cele 65 fără el, nu; la Ap, 165/165 cu obiect valid și pas critic. Asocierea nu e o comparație între brațe randomizate.
 - **FAPT** (T3, descriptiv): A9 − A = −2,3 pp [−9,7; +5,1], fără verdict de echivalență. Opus a avut mai multe diagnostice corecte pe A (+11,6 pp) și un decalaj A − C mai mic (−20,8 pp), dar Opus diferă și prin regimul de raționament, iar interacțiunea model × canal nu a fost testată.
 
+**Ce aduce nou experimentul.** Partea confirmată, că istoricul complet duce la mai multe diagnostice corecte decât mesajul modelului mic, era rezultatul anticipat: îl preziseseră auditorul ideii și protocolul, iar Chu și Shen [5] găsiseră o pierdere asemănătoare la selecția făcută de model. Experimentul o confirmă, nu o descoperă. Ce e propriu, în lucrările găsite de căutarea noastră țintită, sunt:
+
+- *comparația însăși:* aceleași stări înghețate, același consilier, iar canalul variază (mesaj, istoric complet, pași aleși, cereri din index);
+- *forma eșecului:* ipoteza de pornire („Weak-Executor Consultation Blind Spot”: modelul mic omite dovada) nu s-a confirmat ca explicație principală. Markerul dovezii apărea în 96,3% din mesaje, iar consilierii n-au dat nicio etichetă greșită: ratările au fost abțineri. Mecanismul exact n-a fost izolat (7.1, 7.3);
+- *distanța:* contrar predicției din protocol, deficitul mesajului a fost același la toate distanțele până la dovadă (6.4, descriptiv);
+- *judecata față de format:* în 43 din 46 de selecții 4B fără obiect valid, lista de pași conținea pasul decisiv (6.4, exploratoriu);
+- *mărimea executorului:* mesajele lui 9B n-au fost mai bune decât ale lui 4B (T3, descriptiv).
+
+Doar primul rând de verdicte (6.2, 6.3) e confirmatoriu; celelalte sunt descriptive sau exploratorii și ar trebui confirmate pe material nou.
+
 ### 7.2 Ce nu arată rezultatele
 
 - Nu arată că modelul mic „ascunde” dovada; markerul era prezent aproape mereu.

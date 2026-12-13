@@ -1107,6 +1107,40 @@ exemplu, Sonnet/A 0,83 USD, Sonnet/C 1,09 USD, Sonnet/D 1,44 USD, Opus/C
   nu a fost testată.
 \end{itemize}
 
+\textbf{Ce aduce nou experimentul.} Partea confirmată, că istoricul
+complet duce la mai multe diagnostice corecte decât mesajul modelului
+mic, era rezultatul anticipat: îl preziseseră auditorul ideii și
+protocolul, iar Chu și Shen {[}5{]} găsiseră o pierdere asemănătoare la
+selecția făcută de model. Experimentul o confirmă, nu o descoperă. Ce e
+propriu, în lucrările găsite de căutarea noastră țintită, sunt:
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{comparația însăși:} aceleași stări înghețate, același consilier,
+  iar canalul variază (mesaj, istoric complet, pași aleși, cereri din
+  index);
+\item
+  \emph{forma eșecului:} ipoteza de pornire („Weak-Executor Consultation
+  Blind Spot'': modelul mic omite dovada) nu s-a confirmat ca explicație
+  principală. Markerul dovezii apărea în 96,3\% din mesaje, iar
+  consilierii n-au dat nicio etichetă greșită: ratările au fost
+  abțineri. Mecanismul exact n-a fost izolat (7.1, 7.3);
+\item
+  \emph{distanța:} contrar predicției din protocol, deficitul mesajului
+  a fost același la toate distanțele până la dovadă (6.4, descriptiv);
+\item
+  \emph{judecata față de format:} în 43 din 46 de selecții 4B fără
+  obiect valid, lista de pași conținea pasul decisiv (6.4,
+  exploratoriu);
+\item
+  \emph{mărimea executorului:} mesajele lui 9B n-au fost mai bune decât
+  ale lui 4B (T3, descriptiv).
+\end{itemize}
+
+Doar primul rând de verdicte (6.2, 6.3) e confirmatoriu; celelalte sunt
+descriptive sau exploratorii și ar trebui confirmate pe material nou.
+
 \hypertarget{ce-nu-aratux103-rezultatele}{%
 \subsection{7.2 Ce nu arată
 rezultatele}\label{ce-nu-aratux103-rezultatele}}
