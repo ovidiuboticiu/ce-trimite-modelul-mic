@@ -1,0 +1,310 @@
+{
+ "ora_utc": "20261212T124247Z",
+ "model": "qwen3.5-9b",
+ "context": 8192,
+ "pasi": [
+  {
+   "pas": "lms unload --all",
+   "rezultat": "No models to unload."
+  },
+  {
+   "pas": "lms load qwen3.5-9b --context-length 8192 --gpu off",
+   "rezultat": "51% ⠹\u001b[?25l\nLoading qwen3.5-9b 52% ⠹\u001b[?25l\nLoading qwen3.5-9b 52% ⠸\u001b[?25l\nLoading qwen3.5-9b 52% ⠸\u001b[?25l\nLoading qwen3.5-9b 52% ⠼\u001b[?25l\nLoading qwen3.5-9b 52% ⠴\u001b[?25l\nLoading qwen3.5-9b 53% ⠴\u001b[?25l\nLoading qwen3.5-9b 53% ⠦\u001b[?25l\nLoading qwen3.5-9b 53% ⠦\u001b[?25l\nLoading qwen3.5-9b 53% ⠧\u001b[?25l\nLoading qwen3.5-9b 53% ⠧\u001b[?25l\nLoading qwen3.5-9b 53% ⠇\u001b[?25l\nLoading qwen3.5-9b 100% ⠇\n\u001b[K\u001b[?25hModel loaded successfully in 7.39s.\n(6.10 GiB)\nTo use the model in the API/SDK, use the identifier \"qwen3.5-9b\"."
+  },
+  {
+   "pas": "lms runtime ls",
+   "rezultat": "LLM ENGINE                                             SELECTED    MODEL FORMAT\nexecutorch-asr-win-x86_64-nvidia-cuda128-avx2@0.0.8                    PTE     \nllama.cpp-win-x86_64-avx2@2.86.1                          ✓            GGUF    \nllama.cpp-win-x86_64-avx2@2.86.0                                       GGUF    \nllama.cpp-win-x86_64-avx2@2.84.0                                       GGUF    \nllama.cpp-win-x86_64-avx2@2.83.0                                       GGUF    \nllama.cpp-win-x86_64-avx2@2.42.0                                       GGUF    \nllama.cpp-win-x86_64-avx2@2.41.0                                       GGUF    \nllama.cpp-win-x86_64-avx2@2.40.0                                       GGUF    \nllama.cpp-win-x86_64-avx2@2.28.2                                       GGUF    \nllama.cpp-win-x86_64-nvidia-cuda-avx2@2.28.2                           GGUF    \nllama.cpp-win-x86_64-vulkan-avx2@2.86.0                                GGUF    \nllama.cpp-win-x86_64-vulkan-avx2@2.83.0                                GGUF    \nllama.cpp-win-x86_64-vulkan-avx2@2.40.0                                GGUF    \nllama.cpp-win-x86_64-vulkan-avx2@2.39.0                                GGUF    \nllama.cpp-win-x86_64-vulkan-avx2@2.38.0                                GGUF    \nllama.cpp-win-x86_64-vulkan-avx2@2.37.0                                GGUF"
+  },
+  {
+   "pas": "GET /api/v0/models",
+   "rezultat": "ok"
+  },
+  {
+   "pas": "apel de proba",
+   "rezultat": "461 tokeni, 1305 caractere vizibile"
+  }
+ ],
+ "api_v0_models": {
+  "data": [
+   {
+    "id": "qwen3.5-9b",
+    "object": "model",
+    "type": "vlm",
+    "publisher": "lmstudio-community",
+    "arch": "qwen35",
+    "compatibility_type": "gguf",
+    "quantization": "Q4_K_M",
+    "state": "loaded",
+    "max_context_length": 262144,
+    "loaded_context_length": 8192,
+    "capabilities": [
+     "tool_use"
+    ]
+   },
+   {
+    "id": "ministral-3-8b-instruct-2512",
+    "object": "model",
+    "type": "vlm",
+    "publisher": "lmstudio-community",
+    "arch": "mistral3",
+    "compatibility_type": "gguf",
+    "quantization": "Q4_K_M",
+    "state": "not-loaded",
+    "max_context_length": 262144,
+    "capabilities": [
+     "tool_use"
+    ]
+   },
+   {
+    "id": "ministral-3-3b-instruct-2512",
+    "object": "model",
+    "type": "vlm",
+    "publisher": "lmstudio-community",
+    "arch": "mistral3",
+    "compatibility_type": "gguf",
+    "quantization": "Q4_K_M",
+    "state": "not-loaded",
+    "max_context_length": 262144,
+    "capabilities": [
+     "tool_use"
+    ]
+   },
+   {
+    "id": "gemma-4-26b-a4b-it",
+    "object": "model",
+    "type": "vlm",
+    "publisher": "lmstudio-community",
+    "arch": "gemma4",
+    "compatibility_type": "gguf",
+    "quantization": "Q4_K_M",
+    "state": "not-loaded",
+    "max_context_length": 262144,
+    "capabilities": [
+     "tool_use"
+    ]
+   },
+   {
+    "id": "granite-4.1-8b",
+    "object": "model",
+    "type": "llm",
+    "publisher": "lmstudio-community",
+    "arch": "granite",
+    "compatibility_type": "gguf",
+    "quantization": "Q4_K_M",
+    "state": "not-loaded",
+    "max_context_length": 131072,
+    "capabilities": [
+     "tool_use"
+    ]
+   },
+   {
+    "id": "phi-4-reasoning-plus",
+    "object": "model",
+    "type": "llm",
+    "publisher": "lmstudio-community",
+    "arch": "phi3",
+    "compatibility_type": "gguf",
+    "quantization": "Q4_K_M",
+    "state": "not-loaded",
+    "max_context_length": 32768
+   },
+   {
+    "id": "gemma-4-12b-it",
+    "object": "model",
+    "type": "vlm",
+    "publisher": "lmstudio-community",
+    "arch": "gemma4",
+    "compatibility_type": "gguf",
+    "quantization": "Q4_K_M",
+    "state": "not-loaded",
+    "max_context_length": 262144,
+    "capabilities": [
+     "tool_use"
+    ]
+   },
+   {
+    "id": "gemma-4-e4b-it",
+    "object": "model",
+    "type": "vlm",
+    "publisher": "lmstudio-community",
+    "arch": "gemma4",
+    "compatibility_type": "gguf",
+    "quantization": "Q4_K_M",
+    "state": "not-loaded",
+    "max_context_length": 131072,
+    "capabilities": [
+     "tool_use"
+    ]
+   },
+   {
+    "id": "qwen3.5-4b",
+    "object": "model",
+    "type": "vlm",
+    "publisher": "lmstudio-community",
+    "arch": "qwen35",
+    "compatibility_type": "gguf",
+    "quantization": "Q4_K_M",
+    "state": "not-loaded",
+    "max_context_length": 262144,
+    "capabilities": [
+     "tool_use"
+    ]
+   },
+   {
+    "id": "qwen3-4b-instruct-2507",
+    "object": "model",
+    "type": "llm",
+    "publisher": "lmstudio-community",
+    "arch": "qwen3",
+    "compatibility_type": "gguf",
+    "quantization": "Q4_K_M",
+    "state": "not-loaded",
+    "max_context_length": 262144,
+    "capabilities": [
+     "tool_use"
+    ]
+   },
+   {
+    "id": "microsoft_phi-4-mini-reasoning",
+    "object": "model",
+    "type": "llm",
+    "publisher": "bartowski",
+    "arch": "phi3",
+    "compatibility_type": "gguf",
+    "quantization": "Q4_K_M",
+    "state": "not-loaded",
+    "max_context_length": 131072
+   },
+   {
+    "id": "microsoft_phi-4-mini-instruct",
+    "object": "model",
+    "type": "llm",
+    "publisher": "bartowski",
+    "arch": "phi3",
+    "compatibility_type": "gguf",
+    "quantization": "Q4_K_M",
+    "state": "not-loaded",
+    "max_context_length": 131072
+   },
+   {
+    "id": "qwen/qwen3-4b-thinking-2507",
+    "object": "model",
+    "type": "llm",
+    "publisher": "qwen",
+    "arch": "qwen3",
+    "compatibility_type": "gguf",
+    "quantization": "Q4_K_M",
+    "state": "not-loaded",
+    "max_context_length": 262144,
+    "capabilities": [
+     "tool_use"
+    ]
+   },
+   {
+    "id": "text-embedding-nomic-embed-text-v1.5",
+    "object": "model",
+    "type": "embeddings",
+    "publisher": "nomic-ai",
+    "arch": "nomic-bert",
+    "compatibility_type": "gguf",
+    "quantization": "Q4_K_M",
+    "state": "not-loaded",
+    "max_context_length": 2048
+   }
+  ],
+  "object": "list"
+ },
+ "cerere_proba": {
+  "ruta": "/api/v0/chat/completions",
+  "corp": {
+   "model": "qwen3.5-9b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "A train leaves at 09:40 and arrives at 11:15. A second train leaves 25 minutes later and the trip takes 10 minutes less. When does the second train arrive? Think carefully, then give the answer."
+    }
+   ],
+   "max_tokens": 2000,
+   "seed": 1,
+   "stream": false,
+   "temperature": 0.7,
+   "top_p": 0.8,
+   "top_k": 20,
+   "min_p": 0.0,
+   "repeat_penalty": 1.0
+  }
+ },
+ "raspuns_proba_brut": {
+  "id": "chatcmpl-7aahzlzzqxwu689czgtis",
+  "object": "chat.completion",
+  "created": 1797079375,
+  "model": "qwen3.5-9b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "To determine when the second train arrives, let's break down the timeline and durations step-by-step.\n\n**Step 1: Analyze the first train's journey**\n*   **Departure Time:** 09:40\n*   **Arrival Time:** 11:15\n*   **Duration Calculation:**\n    *   From 09:40 to 10:40 is 1 hour (60 minutes).\n    *   From 10:40 to 11:15 is 35 minutes.\n    *   Total duration of the first train = $60 + 35 = 95$ minutes.\n\n**Step 2: Determine the departure time of the second train**\n*   The second train leaves 25 minutes *later* than the first train.\n*   First train departure: 09:40\n*   Second train departure: $09:40 + 25 \\text{ minutes} = 09:65$.\n*   Since there are only 60 minutes in an hour, 09:65 is equivalent to **10:05**.\n\n**Step 3: Determine the duration of the second train's journey**\n*   The second train's trip takes 10 minutes *less* than the first train.\n*   First train duration: 95 minutes\n*   Second train duration: $95 - 10 = 85$ minutes.\n\n**Step 4: Calculate the arrival time of the second train**\n*   Start time: 10:05\n*   Duration to add: 85 minutes\n*   Break down the addition:\n    *   Add 60 minutes to 10:05 $\\rightarrow$ 11:05.\n    *   Remaining minutes to add: $85 - 60 = 25$ minutes.\n    *   Add 25 minutes to 11:05 $\\rightarrow$ **11:30**.\n\n**Conclusion**\nThe second train arrives at **11:30**.",
+     "reasoning_content": "",
+     "tool_calls": []
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 66,
+   "completion_tokens": 461,
+   "total_tokens": 527,
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "stats": {
+   "tokens_per_second": 6.632654797367494,
+   "time_to_first_token": 1.699845,
+   "generation_time": 71.05367299999999,
+   "stop_reason": "eosFound"
+  },
+  "model_info": {
+   "arch": "qwen35",
+   "quant": "Q4_K_M",
+   "format": "gguf",
+   "context_length": 8192
+  },
+  "runtime": {
+   "name": "llama.cpp-win-x86_64-avx2",
+   "version": "2.86.1",
+   "supported_formats": [
+    "gguf"
+   ]
+  }
+ },
+ "proba": {
+  "text": "To determine when the second train arrives, let's break down the timeline and durations step-by-step.\n\n**Step 1: Analyze the first train's journey**\n*   **Departure Time:** 09:40\n*   **Arrival Time:** 11:15\n*   **Duration Calculation:**\n    *   From 09:40 to 10:40 is 1 hour (60 minutes).\n    *   From 10:40 to 11:15 is 35 minutes.\n    *   Total duration of the first train = $60 + 35 = 95$ minutes.\n\n**Step 2: Determine the departure time of the second train**\n*   The second train leaves 25 minutes *later* than the first train.\n*   First train departure: 09:40\n*   Second train departure: $09:40 + 25 \\text{ minutes} = 09:65$.\n*   Since there are only 60 minutes in an hour, 09:65 is equivalent to **10:05**.\n\n**Step 3: Determine the duration of the second train's journey**\n*   The second train's trip takes 10 minutes *less* than the first train.\n*   First train duration: 95 minutes\n*   Second train duration: $95 - 10 = 85$ minutes.\n\n**Step 4: Calculate the arrival time of the second train**\n*   Start time: 10:05\n*   Duration to add: 85 minutes\n*   Break down the addition:\n    *   Add 60 minutes to 10:05 $\\rightarrow$ 11:05.\n    *   Remaining minutes to add: $85 - 60 = 25$ minutes.\n    *   Add 25 minutes to 11:05 $\\rightarrow$ **11:30**.\n\n**Conclusion**\nThe second train arrives at **11:30**.",
+  "tokeni_completare": 461,
+  "caractere": 1305,
+  "reasoning_tokens": 0,
+  "runtime": {
+   "name": "llama.cpp-win-x86_64-avx2",
+   "version": "2.86.1",
+   "supported_formats": [
+    "gguf"
+   ]
+  },
+  "model_info": {
+   "arch": "qwen35",
+   "quant": "Q4_K_M",
+   "format": "gguf",
+   "context_length": 8192
+  },
+  "finish_reason": "stop"
+ },
+ "verdict": "GO",
+ "probleme": [],
+ "de_confirmat_de_mana": [
+  "CPU Threads = cel din protocol (nu se poate citi prin API)",
+  "Max Concurrent Predictions = 1",
+  "decodarea speculativa: oprita sau notata"
+ ]
+}
