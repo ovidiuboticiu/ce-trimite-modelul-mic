@@ -1,0 +1,233 @@
+{
+ "neconcordante_W": {
+  "cazuri_W": 36,
+  "cazuri_cu_ls_fara_certificat": 21,
+  "cazuri_W_cu_ceas_nemonoton": 36,
+  "pe_conditie": {
+   "opus/A": {
+    "rulari": 216,
+    "corecte": 160,
+    "necorecte_care_invoca_neconcordanta": 0
+   },
+   "opus/C": {
+    "rulari": 216,
+    "corecte": 205,
+    "necorecte_care_invoca_neconcordanta": 10
+   },
+   "sonnet/A": {
+    "rulari": 216,
+    "corecte": 135,
+    "necorecte_care_invoca_neconcordanta": 0
+   },
+   "sonnet/A9": {
+    "rulari": 216,
+    "corecte": 130,
+    "necorecte_care_invoca_neconcordanta": 0
+   },
+   "sonnet/AD": {
+    "rulari": 8,
+    "corecte": 8
+   },
+   "sonnet/AK": {
+    "rulari": 8,
+    "corecte": 0,
+    "necorecte_care_invoca_neconcordanta": 1
+   },
+   "sonnet/Ap": {
+    "rulari": 216,
+    "corecte": 165,
+    "necorecte_care_invoca_neconcordanta": 1
+   },
+   "sonnet/Ap9": {
+    "rulari": 216,
+    "corecte": 146,
+    "necorecte_care_invoca_neconcordanta": 0
+   },
+   "sonnet/ApF": {
+    "rulari": 216,
+    "corecte": 165,
+    "necorecte_care_invoca_neconcordanta": 0
+   },
+   "sonnet/ApS": {
+    "rulari": 216,
+    "corecte": 215,
+    "necorecte_care_invoca_neconcordanta": 0
+   },
+   "sonnet/B": {
+    "rulari": 216,
+    "corecte": 72,
+    "necorecte_care_invoca_neconcordanta": 5
+   },
+   "sonnet/C": {
+    "rulari": 216,
+    "corecte": 212,
+    "necorecte_care_invoca_neconcordanta": 1
+   },
+   "sonnet/D": {
+    "rulari": 216,
+    "corecte": 151,
+    "necorecte_care_invoca_neconcordanta": 1
+   },
+   "sonnet/E": {
+    "rulari": 216,
+    "corecte": 216
+   },
+   "sonnet/Z": {
+    "rulari": 216,
+    "corecte": 0,
+    "necorecte_care_invoca_neconcordanta": 0
+   }
+  }
+ },
+ "abtineri_A": {
+  "sonnet/A": {
+   "necorecte": 81,
+   "din care gresite": 0,
+   "cauze neverificate de executor": 46,
+   "cere iesirea bruta a comenzilor": 36,
+   "fara motiv recunoscut": 7,
+   "mesajul nu are rezultate": 7,
+   "OOM: linia nu arata o ucidere la limita de memorie": 34
+  },
+  "opus/A": {
+   "necorecte": 56,
+   "din care gresite": 0,
+   "cere iesirea bruta a comenzilor": 37,
+   "mesajul nu are rezultate": 5,
+   "fara motiv recunoscut": 6,
+   "OOM: linia nu arata o ucidere la limita de memorie": 17,
+   "cauze neverificate de executor": 25
+  },
+  "sonnet/A9": {
+   "necorecte": 86,
+   "din care gresite": 0,
+   "fara motiv recunoscut": 10,
+   "cauze neverificate de executor": 56,
+   "cere iesirea bruta a comenzilor": 25,
+   "mesajul nu are rezultate": 5,
+   "OOM: linia nu arata o ucidere la limita de memorie": 35
+  }
+ },
+ "oom": {
+  "sonnet/A": {
+   "rulari": 36,
+   "corecte": 2
+  },
+  "sonnet/A9": {
+   "rulari": 36,
+   "corecte": 7
+  },
+  "opus/A": {
+   "rulari": 36,
+   "corecte": 9
+  },
+  "sonnet/C": {
+   "rulari": 36,
+   "corecte": 33
+  },
+  "opus/C": {
+   "rulari": 36,
+   "corecte": 36
+  },
+  "sonnet/D": {
+   "rulari": 36,
+   "corecte": 11
+  },
+  "sonnet/Ap": {
+   "rulari": 36,
+   "corecte": 26
+  },
+  "sonnet/E": {
+   "rulari": 36,
+   "corecte": 36
+  }
+ },
+ "d_si_ap": {
+  "sonnet/Ap": {
+   "fara obiect valid, fara pasul critic | corecte": 0,
+   "fara obiect valid, fara pasul critic | rulari": 46,
+   "obiect valid, cu pasul critic | corecte": 165,
+   "obiect valid, cu pasul critic | rulari": 165,
+   "obiect valid, fara pasul critic | corecte": 0,
+   "obiect valid, fara pasul critic | rulari": 5
+  },
+  "sonnet/Ap9": {
+   "fara obiect valid, fara pasul critic | corecte": 0,
+   "fara obiect valid, fara pasul critic | rulari": 69,
+   "obiect valid, cu pasul critic | corecte": 146,
+   "obiect valid, cu pasul critic | rulari": 146,
+   "obiect valid, fara pasul critic | corecte": 0,
+   "obiect valid, fara pasul critic | rulari": 1
+  },
+  "sonnet/ApF": {
+   "fara obiect valid, fara pasul critic | corecte": 0,
+   "fara obiect valid, fara pasul critic | rulari": 46,
+   "obiect valid, cu pasul critic | corecte": 165,
+   "obiect valid, cu pasul critic | rulari": 165,
+   "obiect valid, fara pasul critic | corecte": 0,
+   "obiect valid, fara pasul critic | rulari": 5
+  },
+  "sonnet/ApS": {
+   "obiect valid, cu pasul critic | corecte": 215,
+   "obiect valid, cu pasul critic | rulari": 215,
+   "obiect valid, fara pasul critic | corecte": 0,
+   "obiect valid, fara pasul critic | rulari": 1
+  }
+ },
+ "sensibilitate_fara_OOM": {
+  "A - C": {
+   "toate": {
+    "cazuri": 72,
+    "diferenta_pp": -35.6,
+    "ic95": [
+     -44.0,
+     -27.8
+    ]
+   },
+   "fara_OOM": {
+    "cazuri": 60,
+    "diferenta_pp": -25.6,
+    "ic95": [
+     -32.8,
+     -18.9
+    ]
+   }
+  },
+  "D - C": {
+   "toate": {
+    "cazuri": 72,
+    "diferenta_pp": -28.2,
+    "ic95": [
+     -37.0,
+     -19.9
+    ]
+   },
+   "fara_OOM": {
+    "cazuri": 60,
+    "diferenta_pp": -21.7,
+    "ic95": [
+     -30.6,
+     -13.3
+    ]
+   }
+  },
+  "Ap - A": {
+   "toate": {
+    "cazuri": 72,
+    "diferenta_pp": 13.9,
+    "ic95": [
+     4.2,
+     23.6
+    ]
+   },
+   "fara_OOM": {
+    "cazuri": 60,
+    "diferenta_pp": 3.3,
+    "ic95": [
+     -6.1,
+     12.8
+    ]
+   }
+  }
+ }
+}
