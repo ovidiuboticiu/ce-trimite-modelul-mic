@@ -1,11 +1,11 @@
 # Ce trimite modelul mic consilierului?
 
-**Summary (English, AI-assisted translation; the Romanian text is authoritative).** When a small local agent (Qwen3.5 4B) consults a large cloud model, what should the advisor receive? On 72 generated incident states (two families, six-cause runbooks, one decisive step at controlled distance), Claude Sonnet 5.5 diagnosed from the 4B agent's own message, the full transcript, steps chosen by the agent, or a command index with on-demand outputs; Qwen3.5 9B, a Sonnet curator and Claude Opus 5.5 were descriptive variants. Preregistered and frozen (Git tag, SHA-256), audited once by separate AI tools (not human peer review), pilot data excluded; 3,904 valid runs.
+**Summary (English, AI-assisted translation; the Romanian text is authoritative).** When a small local agent (Qwen3.5 4B) consults a large cloud model, what should the advisor receive? On 72 generated incident states (two families, six-cause runbooks, one decisive step at controlled distance), Claude Sonnet 5.5 diagnosed from the 4B agent's own message, the full transcript, steps chosen by the agent, or a command index with on-demand outputs; Qwen3.5 9B, a Sonnet curator and Claude Opus 5.5 were descriptive variants. Preregistered and frozen (Git tag, SHA-256), audited once by separate AI tools (not human peer review), pilot data excluded; 3,904 final valid runs; the report was revised once after an independent AI evaluation.
 
 - Full transcript vs 4B message: 98.1% vs 62.5% correct, A − C = −35.6 pp (95% CI −44.0 to −27.3), **transcript better**.
 - Command index with requests vs transcript: −28.2 pp (95% CI −37.0 to −19.9), **transcript better**.
-- Steps chosen by 4B vs its message: +13.9 pp (95% CI +4.2 to +23.6), **selected steps better**, but post hoc this depends on the memory-kill cases, and most losses came from invalid JSON.
-- The advisors never named a wrong cause; every miss was an abstention. The 4B message contained the decisive value in 96% of cases.
+- Steps chosen by 4B vs its message: +13.9 pp (95% CI +4.2 to +23.6), **selected steps better** (nominal secondary; the interval does not establish an effect of at least 10 pp). Post hoc, 80% of this advantage lies in the memory-kill cases, and most Ap misses occurred when the selection JSON could not be parsed.
+- No valid final C1–C6 label was wrong: 843 misses were abstentions and one a malformed abstention. A predefined evidence marker was detected in 96.3% of 4B messages; it does not measure semantic fidelity, and the mechanism of the abstentions was not isolated.
 
 Limits: synthetic English material with two residual inconsistencies, generated transcripts, one small-model family, two Claude advisors. Report: [`raport/raport_ce_trimite_modelul_mic.pdf`](raport/raport_ce_trimite_modelul_mic.pdf). *Status: completed.*
 

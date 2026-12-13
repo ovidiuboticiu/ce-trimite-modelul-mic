@@ -78,29 +78,33 @@ sau lungă de final. Executorii au fost Qwen3.5 4B și 9B (LM Studio, pe
 procesor), iar consilierii Claude Sonnet 5.5 și, descriptiv, Claude Opus
 5.5. Măsura a fost diagnosticul corect al consilierului, scorat prin
 cod. Comparația principală, A − C, a pus mesajul compus de 4B față de
-transcrierea completă. Au urmat două comparații secundare: D − C (listă
-de comenzi și cereri) și Ap − A (pașii aleși de 4B). Bootstrapul a fost
-stratificat pe caz, cu prag de relevanță ±10 puncte procentuale (pp).
-Protocolul a fost auditat, pilotat și înghețat; s-au obținut 3.904
-rulări valide, niciuna invalidă definitiv.
+transcrierea completă. Au urmat două comparații secundare nominale, fără
+ajustare pentru comparații multiple: D − C (listă de comenzi și cereri)
+și Ap − A (pașii aleși de 4B). Bootstrapul a fost stratificat pe caz, cu
+prag de relevanță ±10 puncte procentuale (pp). Protocolul a fost
+auditat, pilotat și înghețat. S-au obținut 3.904 rulări finale valide;
+trei încercări locale invalide au fost reluate cu succes.
 
 \textbf{Rezultate.} Sonnet a pus diagnosticul corect în 62,5\% din
 rulări cu mesajul lui 4B și în 98,1\% cu transcrierea. A − C = −35,6 pp
 (IC 95\% {[}−44,0; −27,3{]}): \textbf{transcrierea e mai bună}. D − C =
 −28,2 pp ({[}−37,0; −19,9{]}): \textbf{transcrierea e mai bună}. Ap − A
 = +13,9 pp ({[}+4,2; +23,6{]}): \textbf{pașii aleși sunt mai buni decât
-mesajul}. Consilierii n-au dat niciun diagnostic greșit în cele 2.824 de
-rulări; orice ratare a fost o abținere. Opus a redus diferența (A − C =
-−20,8 pp), dar n-a eliminat-o.
+mesajul}, după regula preînregistrată; intervalul nu demonstrează un
+efect de cel puțin 10 pp.~În cele 2.824 de rulări ale consilierilor,
+nicio etichetă C1--C6 nu a fost greșită: ratările au fost 843 de
+abțineri și un răspuns fără format, cu sens de abținere. Descriptiv,
+decalajul A − C a fost mai mic la Opus (−20,8 pp).
 
-\textbf{Concluzie.} Pe acest material, mesajul compus de modelul mic l-a
-lăsat pe consilier fără destule dovezi în aproximativ o treime din
-cazuri. Mesajul conținea de obicei valoarea dovezii (96,3\%), dar
-consilierul a cerut adesea ieșirile brute sau verificarea altor cauze
-înainte să diagnosticheze. Verdictul principal rezistă la citirile
-exploratorii. Avantajul lui Ap vine însă mai ales din cauzele de tip
-OOM, unde materialul are o formulare ambiguă, iar pierderea lui Ap vine
-aproape toată din JSON-ul stricat al lui 4B.
+\textbf{Concluzie.} Pe acest material sintetic, sub o instrucțiune care
+permite abținerea, transcrierea completă a dus mai des la diagnosticul
+corect decât mesajul compus de 4B: 37,5\% din rulările Sonnet/A au fost
+necorecte. Markerul predefinit al dovezii a fost detectat în 96,3\% din
+mesaje, dar el nu măsoară fidelitatea semantică. Citirea exploratorie
+sugerează că verificările lipsă, contextul și prezentarea dovezii
+contribuie la ratări; mecanismul n-a fost izolat. Fără cele 12 cazuri
+OOM (post-hoc), A − C rămâne clar negativă, iar Ap − A devine
+neconcludentă. Majoritatea ratărilor Ap apar la JSON neparsabil.
 
 \textbf{Cuvinte-cheie:} agenți locali; modele de limbaj mici; consilier;
 transmiterea contextului; diagnostic; preînregistrare; bootstrap
@@ -114,9 +118,9 @@ stratificat.
 \section{Abstract}\label{abstract}}
 
 \textbf{Background.} Small local agents can ask a large cloud model for
-advice. Existing systems either forward the whole trajectory or let the
-small model write the request, but the information channel itself has
-not been compared on the same agent states.
+advice. Systems either forward the whole trajectory or let the small
+model write the request; in the literature found by our targeted search,
+these channels were not compared on the same frozen agent states.
 
 \textbf{Question.} When a small local agent (Qwen3.5 4B), stopped in a
 frozen state, consults a large model (Claude Sonnet 5.5), how often does
@@ -124,35 +128,38 @@ the advisor name the correct root cause if it receives the message
 composed by the small model, compared with the complete transcript?
 
 \textbf{Design.} 72 generated fictional incidents (two families), each
-with a six-cause runbook and a 14-step transcript containing exactly one
-decisive step at a controlled distance. Thirteen advisor conditions
-included the 4B message (A), the full transcript (C), up to three steps
-chosen by 4B (Ap), a command index with on-demand step outputs (D), and
-reference conditions; Qwen3.5 9B, a Sonnet curator and Claude Opus 5.5
-were descriptive variants. The measure was the advisor's diagnosis,
-scored deterministically. Paired differences used a case-level
-stratified bootstrap with a symmetric ±10 pp threshold. The protocol was
+with a six-cause runbook and a 14-step transcript with one decisive step
+at a controlled distance. Conditions included the 4B message (A), the
+full transcript (C), up to three steps chosen by 4B (Ap), a command
+index with on-demand outputs (D) and reference conditions; Qwen3.5 9B, a
+Sonnet curator and Claude Opus 5.5 were descriptive. The measure was the
+advisor's diagnosis, scored deterministically, with a case-level
+stratified bootstrap and a symmetric ±10 pp threshold. The protocol was
 audited once by separate AI tools (not human peer review), piloted
 (pilot data excluded) and frozen by Git tag and SHA-256 manifest; one
 post-freeze deviation (a local timeout) is reported.
 
-\textbf{Results.} All 3,904 main runs were valid. Sonnet was correct in
+\textbf{Results.} All 3,904 final main runs were valid (three local
+attempts failed and were retried successfully). Sonnet was correct in
 62.5\% of runs with the 4B message and 98.1\% with the full transcript:
-A − C = −35.6 pp (95\% CI −44.0 to −27.3), \textbf{transcript better}. D
-− C = −28.2 pp (95\% CI −37.0 to −19.9), \textbf{transcript better}. Ap
-− A = +13.9 pp (95\% CI +4.2 to +23.6), \textbf{selected steps better}.
-No advisor run named a wrong cause; every miss was an abstention. Opus
-narrowed but did not close the gap (A − C = −20.8 pp). Post hoc,
-excluding the 12 memory-kill cases (ambiguous evidence wording) left A −
-C at −25.6 pp but made Ap − A inconclusive; most Ap losses came from
-invalid JSON, not from step choice.
+A − C = −35.6 pp (95\% CI −44.0 to −27.3), \textbf{transcript better}.
+The nominal secondary comparisons (no multiplicity adjustment) gave D −
+C = −28.2 pp (95\% CI −37.0 to −19.9), \textbf{transcript better}, and
+Ap − A = +13.9 pp (95\% CI +4.2 to +23.6), \textbf{selected steps
+better}; this interval does not establish an effect of at least 10
+pp.~No valid final C1--C6 label was wrong: 843 misses were abstentions
+and one was a malformed abstention. Descriptively, Opus narrowed the gap
+(A − C = −20.8 pp). Post hoc, excluding the 12 memory-kill cases left A
+− C at −25.6 pp and made Ap − A inconclusive; most Ap misses occurred
+when the selection JSON could not be parsed.
 
-\textbf{Conclusion.} On this synthetic material, the small model's own
-message usually contained the decisive value (96.3\%), but the advisor
-often asked for raw outputs or for unchecked causes and declined to
-diagnose. Forwarding raw evidence worked better. Results are limited to
-two Qwen3.5 sizes, two Claude advisors, English, and generated
-transcripts.
+\textbf{Conclusion.} On this synthetic material, full transcripts
+yielded more correct diagnoses than free-form messages from the 4B
+model. A predefined evidence marker was detected in 96.3\% of messages,
+but it is not a semantic fidelity measure; exploratory readings suggest
+several explanations for the abstentions, and the mechanism was not
+isolated. Results are limited to the tested configurations, English,
+generated trajectories and the diagnosis metric.
 
 \textbf{Keywords:} small language models; local agents; advisor models;
 context handoff; diagnosis; preregistration; stratified bootstrap.
@@ -255,11 +262,12 @@ o revizuire sistematică, completată de o a doua opinie independentă
   controlului, eliminarea istoricului poate crește succesul.
 \end{itemize}
 
-\textbf{Golul acoperit.} Niciuna dintre aceste lucrări nu compară, pe
-aceleași stări înghețate și cu același consilier, mesajul compus de
-executorul mic, transcrierea completă, pașii aleși și un consilier care
-cere singur dovezi deja înregistrate. Niciuna nu măsoară separat
-diagnosticul consilierului și omisiunea dovezii în mesajul executorului.
+\textbf{Golul acoperit.} În lucrările identificate de căutare, niciuna
+nu compară, pe aceleași stări înghețate și cu același consilier, mesajul
+compus de executorul mic, transcrierea completă, pașii aleși și un
+consilier care cere singur dovezi deja înregistrate. Niciuna nu măsoară
+separat diagnosticul consilierului și omisiunea dovezii în mesajul
+executorului.
 
 \hypertarget{metodux103}{%
 \section{4. Metodă}\label{metodux103}}
@@ -366,10 +374,12 @@ răspuns permis}, iar oracolul o numără ca diagnostic necorect.
 \subsection{4.5 Măsuri și oracol}\label{mux103suri-ux219i-oracol}}
 
 \textbf{Măsura principală.} Diagnosticul e corect dacă ultimul obiect
-JSON cu cheia \texttt{cause} din răspunsul final are exact eticheta
-cauzei reale. Categoriile sunt corect, greșit, abținere și fără format.
-Scorarea e deterministă (\texttt{scripts/oracol.py}), fără evaluator
-LLM.
+JSON cu cheia \texttt{cause} din răspunsul final are eticheta cauzei
+reale. Protocolul cerea eticheta scrisă exact; codul înghețat o compară
+fără spațiile de la capete și fără diferențe de majuscule, cu efect zero
+asupra scorurilor (5.7). Categoriile sunt corect, greșit, abținere și
+fără format. Scorarea e deterministă (\texttt{scripts/oracol.py}), fără
+evaluator LLM.
 
 \textbf{Măsurile descriptive ale executorilor:}
 
@@ -505,13 +515,19 @@ analiză de sensibilitate; nu s-a pierdut niciuna.
 \subsection{4.8 Volumul și verdictele
 accesibile}\label{volumul-ux219i-verdictele-accesibile}}
 
-Simularea dinainte (\texttt{rezultate/simulare\_volum.md}, 200 de seturi
-pe celulă) a pus C la 95\% și a variat diferența reală X − C. La −20 pp,
-verdictul „mai slab'' a apărut în 100\% din seturi. La −10 pp, în 59\%,
-iar în rest neconcludent sau echivalent. La 0, verdictul „practic
-echivalente'' a apărut în 98\% din seturi. Ap − A, cu ambele condiții
-departe de plafon, era de așteptat să rămână neconcludentă la efecte de
-ordinul a 10 pp.~Limita a fost declarată dinainte.
+Simularea dinainte (\texttt{rezultate/simulare\_volum.md}) a folosit
+aceeași funcție de bootstrap și aceleași reguli. Fiecare caz avea o
+probabilitate proprie de diagnostic corect, logit-normală (abatere
+standard 1,0 pe scara logit), corelată între condiții (0,5), calibrată
+la media marginală a scenariului. Au urmat 3 repetări binomiale pe caz,
+200 de seturi pe celulă și sensibilitate la abaterea standard (0,5--1,5)
+și la corelație (0,2--0,8). Simularea a pus C la 95\% și a variat
+diferența reală X − C. La −20 pp, verdictul „mai slab'' a apărut în
+100\% din seturi. La −10 pp, în 59\%, iar în rest neconcludent sau
+echivalent. La 0, verdictul „practic echivalente'' a apărut în 98\% din
+seturi. Ap − A, cu ambele condiții departe de plafon, era de așteptat să
+rămână neconcludentă la efecte de ordinul a 10 pp.~Limita a fost
+declarată dinainte.
 
 \hypertarget{desfux103ux219urare-ux219i-integritate}{%
 \section{5. Desfășurare și
@@ -549,10 +565,10 @@ pentru interpretare își au locul în raport:
 \item
   reperele cu abținere: 4.5;
 \item
-  diagnosticul nu e sfatul: 8.2;
+  diagnosticul nu e sfatul: 7.2 și 8;
 \item
   traiectoriile generate și runbook-ul care face dovada ușor de
-  recunoscut: 8.3 și 8;
+  recunoscut: 7.3 și 8;
 \item
   indexul din D: 4.5 și 7.3;
 \item
@@ -605,9 +621,24 @@ analiză.
 
 \textbf{Mini-pilotul} (aceleași 12 cazuri, material corectat) n-a dat
 semnale de validitate: E 36/36; C 35/36 la Sonnet și 36/36 la Opus; Z
-0/36. Doar 9B a dat 13 selecții cu JSON invalid. Autorul a păstrat
-regula strictă fixată înainte de date: un obiect invalid înseamnă niciun
-pas trimis.
+0/36. Față de pilot, avertismentul automat de schimbare mare (≥ 20 pp) a
+apărut la Ap și ApF (+50 pp, după instrucțiunea corectată), la Ap9 (−28
+pp) și la A9 (−22 pp). Autorul a păstrat corectura. 9B a dat 13 selecții
+cu JSON invalid, iar autorul a păstrat regula strictă fixată înainte de
+date: un obiect invalid înseamnă niciun pas trimis. Limita mesajului a
+crescut de la 1.800 la 3.600 de tokeni, după regula preînregistrată a
+dublului celui mai lung răspuns (4.4); a fost un reglaj permis înainte
+de înghețare, nu o a doua corectură a materialului.
+
+\textbf{Incident de configurare în mini-pilot (4B).} Panoul LM Studio al
+instanței încărcate la prima cerere arăta „Enable Thinking'' activ (și
+temperatura 0,8, „Truncate Middle''). Autorul l-a oprit după 25 de
+rulări. Verificarea fiecărui apel (câmpurile de raționament,
+\texttt{\textless{}think\textgreater{}}, tokenii de raționament și
+raportul tokeni/caractere) n-a găsit raționament în niciun apel.
+Eșantionarea trimisă a fost cea din protocol, iar promptul plus limita
+încăpeau în context. De la mini-pilotul 9B, modelul a fost încărcat de
+mână, cu unealta de pregătire (4.6).
 
 \hypertarget{uxeengheux21barea}{%
 \subsection{5.3 Înghețarea}\label{uxeengheux21barea}}
@@ -656,9 +687,11 @@ Curator Sonnet & 216 & 216 & 0 & 0 & 0,1 h \\
 Consilier Sonnet + Opus & 2.824 & 2.824 & 0 & 0 & 1,9 h \\
 \end{longtable}
 
-Rulările invalide definitiv: 0 în fiecare etapă (T7), deci niciun
-rezultat nu e „afectat de infrastructură''. Planul consilierului a
-inclus AD și AK pentru cele 8 mesaje A fără marker (8 cazuri). Durata
+Rularea principală a avut 5 sesiuni, cu un timp total de calcul de
+aproximativ 12,7 ore (executori ≈ 10,7 h, curator ≈ 0,1 h, consilier ≈
+1,9 h). Rulările invalide definitiv: 0 în fiecare etapă (T7), deci
+niciun rezultat nu e „afectat de infrastructură''. Planul consilierului
+a inclus AD și AK pentru cele 8 mesaje A fără marker (8 cazuri). Durata
 medie pe apel a fost 37,0 s (4B, mesaj), 88,2 s (9B, mesaj), 17,5 s (4B,
 selecție) și 32,4 s (9B, selecție). Costul API al fazei principale a
 fost 15,68 USD (T9; plafonul: 60 USD). Pilotul a costat 2,64 USD, iar
@@ -673,7 +706,12 @@ Analiza oficială a fost rulată o singură dată, pe 13 decembrie 2026
 de pe laptop, cu acordul autorului. Reproducerea,
 \texttt{python\ scripts/analiza.py\ -\/-reproducere}, într-un dosar nou,
 a dat fișiere identice octet cu octet: \texttt{tabele\_raport.md},
-\texttt{scoruri\_pe\_caz.csv} și \texttt{analiza.json}.
+\texttt{scoruri\_pe\_caz.csv} și \texttt{analiza.json}. A fost un
+control de reproductibilitate în același mediu, nu o certificare
+independentă. Evaluarea independentă a raportului (ChatGPT) a recalculat
+separat toate scorurile pe caz din răspunsurile brute, cu zero
+diferențe, și a repetat bootstrapul cu alt generator, cu intervale
+aproape identice.
 
 \hypertarget{validarea-umanux103}{%
 \subsection{5.6 Validarea umană}\label{validarea-umanux103}}
@@ -685,11 +723,19 @@ fost făcută de modele:
 \tightlist
 \item
   \textbf{ChatGPT a citit orb} un eșantion stratificat de 60 de rânduri
-  ale rulării principale (24 ale executorilor, 36 ale consilierului;
-  \texttt{rezultate/principal/fisa\_oarba.csv});
+  ale rulării principale: 12 mesaje, 12 selecții și 36 de răspunsuri ale
+  consilierului (\texttt{rezultate/principal/fisa\_oarba.csv});
 \item
   \textbf{acordul cu oracolul} a fost 12/12 pentru dovada transmisă în
-  mesaje și 35/36 pentru cauza din răspuns;
+  mesaje, ca acord binar: 6 da/da și 6 nu/nu. Cititorul a marcat 6
+  mesaje fidele, 5 cu dovada absentă și unul cu dovada denaturată
+  (J25-r1-mesaj-9B). Pentru cauza din răspuns, acordul a fost 35/36.
+  Toate cele 36 de sfaturi au fost marcate compatibile cu cauza din
+  răspuns, adică compatibile, nu neapărat eficace;
+\item
+  eșantionul a fost stratificat pe verdict, deci \textbf{nu permite
+  estimarea} proporției de mesaje fidele sau de sfaturi compatibile în
+  toate rulările;
 \item
   \textbf{singurul dezacord} (J36-A-sonnet-r2) e un răspuns cu sensul
   „UNKNOWN'', dar cu JSON invalid, încadrat de oracol „fără format''.
@@ -697,7 +743,7 @@ fost făcută de modele:
   scorul nu se schimbă;
 \item
   \textbf{Claude a arbitrat} dezacordul și a recitit 20 de acorduri
-  alese la întâmplare, toate corecte.
+  alese la întâmplare; toate 21 de decizii au fost „oracol''.
 \end{itemize}
 
 Citirea răspunsurilor după analiză
@@ -737,6 +783,15 @@ invalide au fost reluate o dată, cu același seed, și au ieșit valide.
 Rulările 4B nu au fost atinse (cel mai lung apel: 278 s). Nicio rulare
 exclusă. \\
 \end{longtable}
+
+\textbf{Neconcordanță protocol--implementare, prezentă la înghețare}
+(semnalată de evaluarea independentă). Protocolul (3.4) cere eticheta
+„scrisă exact (majusculă, fără spații)''. Codul înghețat al oracolului
+(\texttt{scripts/oracol.py}, identic la ambele taguri) compară eticheta
+după eliminarea spațiilor de la capete și fără diferențe de majuscule;
+schema exactă se raportează separat. Recitirea strictă a tuturor celor
+2.824 de răspunsuri a dat \textbf{zero diferențe} de scor. Codul,
+tagurile și datele au rămas neschimbate.
 
 \hypertarget{rezultate}{%
 \section{6. Rezultate}\label{rezultate}}
@@ -811,17 +866,24 @@ Opus / C & 94,9\% & {[}90,3; 98,6{]} & 90,3\% & 100,0\% & 94,4\% & 205 /
 
 Fiecare condiție are 216 rulări valide (72 de cazuri × 3), cu excepția
 lui AD și AK (8). Niciun răspuns tăiat, niciun refuz. Schema exactă a
-fost respectată în toate rulările, cu excepția uneia (Sonnet/A).
+obiectului extras (doar \texttt{cause} și \texttt{advice}, eticheta
+exactă) a fost respectată în toate rulările, cu excepția uneia
+(Sonnet/A). Măsura privește obiectul extras, nu cerința ca întregul
+răspuns să fie doar JSON: unele răspunsuri Opus sunt în blocuri
+Markdown.
 
 \hypertarget{comparaux21bia-principalux103}{%
 \subsection{6.2 Comparația
 principală}\label{comparaux21bia-principalux103}}
 
 \textbf{A − C (Sonnet) = −35,6 pp, IC 95\% {[}−44,0; −27,3{]}, 72 de
-perechi, 0 pierdute.} Intervalul e strict sub 0 și estimarea e ≤ −10 pp,
-deci verdictul preînregistrat e \textbf{transcrierea completă e mai
-bună} decât mesajul compus de 4B. Diferența e nenulă și depășește pragul
-de relevanță practică pe tot intervalul.
+perechi, 0 pierdute.} Pe caz, A a avut un scor mai bun decât C în 0
+cazuri, egal în 28 și mai slab în 44 (perechi discordante numărate după
+analiză, din \texttt{scoruri\_pe\_caz.csv}, în
+\texttt{raport/citire\_raspunsuri.json}). Intervalul e strict sub 0 și
+estimarea e ≤ −10 pp, deci verdictul preînregistrat e
+\textbf{transcrierea completă e mai bună} decât mesajul compus de 4B.
+Intervalul e în întregime sub −10 pp.
 
 \emph{Ce ar fi produs verdictul opus:} un interval strict între −10 și
 +10 pp ar fi dat „practic echivalente''; un interval strict peste 0, cu
@@ -831,22 +893,25 @@ estimarea ≥ +10 pp, ar fi dat „mesajul compus e mai bun''.
 \subsection{6.3 Comparațiile
 secundare}\label{comparaux21biile-secundare}}
 
+Ambele comparații sunt nominale, fără ajustare pentru comparații
+multiple; 72 de perechi fiecare, 0 pierdute.
+
 \begin{itemize}
 \tightlist
 \item
   \textbf{D − C = −28,2 pp, IC 95\% {[}−37,0; −19,9{]}:}
-  \textbf{transcrierea e mai bună} decât indexul cu cereri.
-  \emph{Verdictul opus} ar fi cerut un interval peste 0 cu estimarea ≥
-  +10 pp; „echivalente'' ar fi cerut un interval strict în ±10 pp.
+  \textbf{transcrierea e mai bună} decât indexul cu cereri. Pe caz: D
+  mai bun în 1, egal în 42, mai slab în 29.
 \item
   \textbf{Ap − A = +13,9 pp, IC 95\% {[}+4,2; +23,6{]}:} \textbf{pașii
-  aleși de 4B sunt mai buni} decât mesajul lui 4B. Intervalul e strict
-  peste 0 și estimarea e ≥ +10 pp, dar limita inferioară (+4,2) arată că
-  diferența sigură e mai mică decât pragul. \emph{Verdictul opus}
-  („mesajul e mai bun'') ar fi cerut un interval strict sub 0 cu
-  estimarea ≤ −10 pp; un interval care atinge zero ar fi dat
-  „neconcludent''.
+  aleși de 4B sunt mai buni} decât mesajul lui 4B, după regula
+  preînregistrată: intervalul e strict peste 0 și estimarea e ≥ +10
+  pp.~Intervalul include însă valori sub prag, deci relevanța practică
+  de 10 pp rămâne incertă. Pe caz: Ap mai bun în 31, egal în 25, mai
+  slab în 16.
 \end{itemize}
+
+Ramurile verdictelor opuse sunt în 7.5.
 
 \hypertarget{analize-descriptive}{%
 \subsection{6.4 Analize descriptive}\label{analize-descriptive}}
@@ -876,23 +941,33 @@ C: Opus − Sonnet & −3,2 & {[}−8,3; +1,9{]} \\
 
 \textbf{Executorii (T5).} Markerul literal al dovezii a apărut în 96,3\%
 din mesajele 4B ({[}93,5; 98,6{]}) și în 98,1\% din mesajele 9B. Pasul
-critic s-a aflat în selecția validă în 76,4\% (4B), 67,6\% (9B) și
-99,5\% (Sonnet) din cazuri. Cel mai lung mesaj 4B a avut 2.828 de
-tokeni; 4 mesaje 9B au atins limita de 3.600.
+critic s-a aflat într-o selecție cu obiect valid în 76,4\% (4B), 67,6\%
+(9B) și 99,5\% (Sonnet) din cele 216 selecții ale fiecăruia. Cel mai
+lung mesaj 4B a avut 2.828 de tokeni; 4 mesaje 9B au atins limita de
+3.600.
 
 \textbf{Intervenția (T4).} Cele 8 mesaje A fără marker au dat 0
 diagnostice corecte. Cu pasul decisiv atașat (AD), au dat 8/8; cu un pas
 de control (AK), 0/8.
 
 \textbf{D.} Consilierul a cerut în toate rulările 3 pași distincți
-într-o singură cerere (2 ture). A primit dovada decisivă în 151 din 216
-rulări și a fost corect exact în acelea; fără dovadă, 0 corecte.
+într-o singură cerere (2 ture). A primit pasul decisiv în 151 din 216
+rulări și a fost corect în toate acestea; în cele 65 fără el, în
+niciuna.
+
+\textbf{Distanța.} Descriptiv, deficitul A față de C apare la toate
+distanțele: A are 61,1\%, 62,5\% și 63,9\% (scurtă, medie, lungă), iar C
+are 100\%, 95,8\% și 98,6\%. Nu apare tiparul anticipat în protocol (A
+aproape de C când dovada e recentă). Diferențele între distanțe nu au
+fost testate confirmatoriu.
 
 \textbf{Citirea răspunsurilor (exploratorie, decisă după vederea
 datelor).} Cifrele vin din \texttt{raport/citire\_raspunsuri.py} și
-\texttt{raport/citire\_raspunsuri.json}. Numărătorile pe motive se fac
-cu expresii regulate, verificate pe exemple. Intervalele post-hoc sunt
-orientative.
+\texttt{raport/citire\_raspunsuri.json}. Numărătorile pe motive sunt
+potriviri de expresii regulate, nu explicații validate semantic:
+categoriile se suprapun și au fals pozitive. Versiunea folosită aici e a
+doua (corectată după evaluarea independentă); prima e păstrată, datată,
+în repo. Intervalele post-hoc sunt orientative.
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -901,21 +976,26 @@ orientative.
   consilierului nu există niciun diagnostic greșit (T2). Orice ratare e
   o abținere sau, o dată, un răspuns fără format.
 \item
-  \textbf{De ce se abține consilierul la A.} În cele 81 de rulări
-  Sonnet/A necorecte, consilierul invocă:
+  \textbf{Ce invocă consilierul la A.} În cele 81 de rulări Sonnet/A
+  necorecte, expresiile se potrivesc cu:
 
   \begin{itemize}
   \tightlist
   \item
     cauze neverificate de executor, în 46;
   \item
-    lipsa ieșirii brute a comenzilor, în 36;
+    cererea ieșirilor brute ale comenzilor, în 27;
   \item
-    la cauzele OOM, că linia citată nu arată o ucidere la limita de
-    memorie, în 34;
+    la cauzele OOM, contestarea tipului de ucidere (globală față de
+    limita de memorie), în 23;
   \item
-    un mesaj fără rezultate, în 7.
+    un mesaj fără rezultate, în 7;
+  \item
+    niciuna dintre categorii, în 13.
   \end{itemize}
+
+  Unele abțineri semnalează și contradicții în mesajul executorului (de
+  exemplu, calcule de timp incompatibile), nu doar forma lui.
 
   Exemplu (Anexa D): la W17, 4B transmite corect versiunea nesuportată a
   bibliotecii, iar Sonnet se abține și cere verificarea unei cauze
@@ -925,8 +1005,9 @@ orientative.
   memorie'', dar linia din material e formularea unei ucideri OOM
   globale („Out of memory: Killed process''). Pe cele 12 cazuri OOM (36
   de rulări), au fost corecte 2 rulări Sonnet/A, 9 Opus/A, 11 Sonnet/D,
-  26 Sonnet/Ap, 33 Sonnet/C și 36 Opus/C. Fără aceste cazuri (60 de
-  cazuri):
+  26 Sonnet/Ap, 33 Sonnet/C și 36 Opus/C. 80\% din avantajul net Ap − A
+  (24 din 30 de diagnostice) și 40\% din diferența netă C − A (31 din
+  77) sunt în aceste cazuri. Fără ele (60 de cazuri):
 
   \begin{longtable}[]{@{}
     >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
@@ -952,26 +1033,33 @@ orientative.
   \textbf{Selecțiile fără obiect valid.} Toate cele 46 de selecții 4B
   fără obiect valid au o listă \texttt{"steps"} lizibilă, iar 43 dintre
   ele conțin pasul critic. La 9B: 69 lizibile, 68 cu pasul critic.
-  Greșeala tipică e ghilimelele lipsă la începutul ipotezei. Cu un
-  obiect valid și pasul critic inclus, consilierul a fost corect în
-  165/165 (Ap), 146/146 (Ap9) și 215/215 (ApS). Ipoteza atașată (ApF)
+  Greșeala tipică e ghilimelele lipsă la începutul ipotezei. Din cele 51
+  de ratări Ap, 46 sunt în selecții fără obiect. Cu un obiect valid și
+  pasul critic inclus, consilierul a fost corect în 165/165 (Ap),
+  146/146 (Ap9) și 215/215 (ApS); cu obiect valid fără pasul critic, în
+  0/5 (Ap). Un parser tolerant ar putea recupera pașii pierduți, dar
+  efectul asupra diagnosticului n-a fost măsurat. Ipoteza atașată (ApF)
   n-a schimbat nicio rulare.
 \item
-  \textbf{Neconcordanțele materialului W.} Două defecte au intrat la
-  corectura de după pilot și nu au fost prinse de mini-pilot:
+  \textbf{Neconcordanțele materialului.} Două defecte nu au fost prinse
+  de verificatorul automat sau de mini-pilot:
 
   \begin{itemize}
   \tightlist
   \item
     în 21 din 36 de cazuri W, pasul
     \texttt{ls\ /etc/\textless{}serviciu\textgreater{}} nu listează
-    certificatul pe care runbook-ul și pasul \texttt{openssl} îl citesc;
+    certificatul cerut de runbook; în 14 dintre ele, transcrierea
+    conține și o citire \texttt{openssl} reușită a acelui fișier;
   \item
-    orele din pașii de zgomot nu sunt monotone.
+    ora curentă (\texttt{uptime}, \texttt{date\ -u}, ultima linie nginx)
+    scade în ordinea pașilor în 29 din 36 de cazuri W și în 10 din 36 de
+    cazuri J (de exemplu J23: 02:54 la pasul 3, 02:35 la pasul 10).
   \end{itemize}
 
-  Opus invocă aceste contradicții în 10 din cele 11 abțineri C, Sonnet
-  în 1 din 4. În celelalte condiții, aproape deloc.
+  Expresiile care detectează invocarea acestor contradicții se potrivesc
+  cu 10 din cele 11 abțineri Opus/C și cu 1 din 4 la Sonnet/C; în
+  celelalte condiții, aproape deloc.
 \end{enumerate}
 
 \hypertarget{probleme-de-execuux21bie}{%
@@ -998,22 +1086,35 @@ exemplu, Sonnet/A 0,83 USD, Sonnet/C 1,09 USD, Sonnet/D 1,44 USD, Opus/C
   cu o diferență de −35,6 pp, peste pragul de relevanță pe tot
   intervalul.
 \item
-  \textbf{FAPT} (T2, T5): mesajele lui 4B conțineau aproape mereu
-  valoarea dovezii (96,3\%), iar consilierii n-au dat niciun diagnostic
-  greșit.
+  \textbf{FAPT} (T5, T2): markerul predefinit al dovezii a fost detectat
+  în 208 din 216 mesaje 4B (96,3\%); nicio etichetă C1--C6 a
+  consilierilor n-a fost greșită (843 de abțineri și un răspuns fără
+  format).
 \item
-  \textbf{INFERENȚĂ}, din faptele de mai sus și din motivele invocate în
-  abțineri (6.4, punctul 2): problema canalului compus n-a fost, în
-  principal, omisiunea dovezii. A fost forma ei. Dovada ajungea ca
-  afirmație a executorului, adesea cu alte cauze lăsate neverificate,
-  iar consilierul a refuzat să diagnosticheze pe baza ei. Canalele care
-  transmit ieșirile brute (C, E, AD, Ap cu obiect valid) au funcționat
-  aproape perfect ori de câte ori conțineau pasul decisiv.
+  \textbf{INFERENȚĂ}, din faptele de mai sus: lipsa markerului explică
+  doar o mică parte a ratărilor A (8 din 81). Celelalte 73 apar în
+  mesaje cu marker, dar markerul nu măsoară fidelitatea semantică.
 \item
-  \textbf{FAPT} (T3): un executor mai mare (9B) n-a produs mesaje mai
-  bune (A9 − A = −2,3 pp, interval în ±10 pp). Un consilier mai puternic
-  (Opus) a acceptat mai des mesajele (+11,6 pp la A), dar diferența față
-  de transcriere a rămas (−20,8 pp).
+  \textbf{IPOTEZĂ}, din motivele invocate în abțineri (6.4, punctul 2;
+  potriviri de expresii, exploratorii): fidelitatea, contextul,
+  verificările lipsă și prezentarea dovezii (afirmație față de ieșire
+  brută) contribuie la diferență. A și C diferă însă prin autor,
+  conținut, formă și lungime, iar contribuțiile nu au fost izolate. Ar
+  infirma-o un experiment în care același conținut, verificat semantic,
+  e trimis o dată ca parafrază fidelă și o dată ca ieșire brută, fără
+  diferență de scor.
+\item
+  \textbf{FAPT} (T2, 6.4): pe acest material cu runbook explicit,
+  diagnosticul a fost strâns asociat cu primirea pasului brut decisiv.
+  În D, toate cele 151 de rulări care l-au primit au fost corecte, iar
+  cele 65 fără el, nu; la Ap, 165/165 cu obiect valid și pas critic.
+  Asocierea nu e o comparație între brațe randomizate.
+\item
+  \textbf{FAPT} (T3, descriptiv): A9 − A = −2,3 pp {[}−9,7; +5,1{]},
+  fără verdict de echivalență. Opus a avut mai multe diagnostice corecte
+  pe A (+11,6 pp) și un decalaj A − C mai mic (−20,8 pp), dar Opus
+  diferă și prin regimul de raționament, iar interacțiunea model × canal
+  nu a fost testată.
 \end{itemize}
 
 \hypertarget{ce-nu-aratux103-rezultatele}{%
@@ -1037,8 +1138,11 @@ rezultatele}\label{ce-nu-aratux103-rezultatele}}
   modele mici sau în română.
 \item
   Ap − A nu arată că selecția de pași e un canal mai bun în general.
-  Avantajul ei depinde de cauzele OOM, iar pierderea ei vine din
-  formatul JSON (7.3).
+  80\% din avantajul net e în cazurile OOM, iar majoritatea ratărilor Ap
+  apar la JSON neparsabil (7.3).
+\item
+  Nu arată că un consilier fără ratări de etichetă dă sfaturi corecte:
+  sfatul nu a fost măsurat.
 \end{itemize}
 
 \hypertarget{explicaux21bii-alternative}{%
@@ -1048,18 +1152,24 @@ alternative}\label{explicaux21bii-alternative}}
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Formularea dovezii OOM.} Linia din material nu se potrivește
-  literal cu criteriul runbook-ului. Fără cele 12 cazuri OOM, A − C
-  scade la −25,6 pp, dar rămâne clar sub prag. Ap − A devine însă
-  neconcludentă (+3,3 pp {[}−6,1; +12,8{]}). \textbf{INFERENȚĂ:}
-  verdictul principal nu depinde de această ambiguitate; verdictul
-  secundar Ap − A da.
+  \textbf{Formularea dovezii OOM.} Runbook-ul cere o ucidere la limita
+  de memorie, iar linia din material are formularea unei ucideri OOM
+  globale. 80\% din avantajul net Ap − A e concentrat în aceste cazuri.
+  Fără ele, A − C = −25,6 pp și rămâne sub −10 pp pe tot intervalul
+  post-hoc, iar Ap − A devine neconcludentă (+3,3 pp {[}−6,1; +12,8{]}).
+  \textbf{IPOTEZĂ:} ambiguitatea runbook--jurnal explică această
+  concentrare. Pot exista și alte particularități ale cauzelor OOM; doar
+  un material corectat și rulat din nou ar testa-o. Excluderea e
+  post-hoc și nu echivalează cu o rerulare.
 \item
-  \textbf{Neconcordanțele materialului W.} Lovesc condițiile care văd
-  toată transcrierea, deci coboară C, mai ales la Opus.
-  \textbf{INFERENȚĂ:} A − C e mai degrabă subestimat decât umflat.
-  Diferența Opus − Sonnet la C (−3,2 pp) e probabil un artefact al
-  acestor neconcordanțe, nu o slăbiciune a lui Opus.
+  \textbf{Neconcordanțele materialului} (certificatul nelistat, ceasul
+  care scade). Unele abțineri C, mai ales la Opus, le invocă.
+  \textbf{INCERTITUDINE:} dacă ar coborî doar scorul C, avantajul
+  observat al lui C ar fi conservator; efectul lor asupra lui A și
+  efectul total nu sunt identificate, fiindcă nu există un braț cu
+  material reparat. Diferența Opus − Sonnet la C (−3,2 pp {[}−8,3;
+  +1,9{]}) poate fi influențată de aceste defecte, dar nu i se poate
+  atribui cauza.
 \item
   \textbf{Instrucțiunea permite abținerea.} Un consilier forțat să
   aleagă ar fi ghicit uneori corect din mesaj. Diferența ar putea fi mai
@@ -1068,8 +1178,9 @@ alternative}\label{explicaux21bii-alternative}}
 \item
   \textbf{Disciplina de format a lui 4B.} Regula strictă pentru JSON,
   păstrată de autor înainte de date, a trimis ca „niciun pas'' 43 de
-  selecții 4B care conțineau pasul critic. Ap măsoară deci și formatul,
-  nu doar alegerea pașilor.
+  selecții 4B a căror listă lizibilă conținea pasul critic. Ap măsoară
+  deci și formatul, nu doar alegerea pașilor; efectul unui parser
+  tolerant nu a fost măsurat.
 \item
   \textbf{Indexul din D} arată comenzile, iar comenzile runbook-ului se
   recunosc. Reperul naiv „3 verificări recunoscute la întâmplare''
@@ -1077,8 +1188,8 @@ alternative}\label{explicaux21bii-alternative}}
   + cereri'', nu interactivitatea în sine.
 \item
   \textbf{Runbook-ul face dovada ușor de recunoscut,} odată văzută (E =
-  100\%). Experimentul măsoară transmiterea dovezii, nu interpretarea
-  ei.
+  100\%, reper cu interval degenerat). Experimentul compară politici
+  întregi de transmitere și nu separă transmiterea de interpretare.
 \item
   \textbf{Regimul de raționament diferit} al lui Opus (raționament
   adaptiv) față de Sonnet (fără raționament înainte de răspuns) face din
@@ -1094,48 +1205,61 @@ sarcini de diagnostic asemănătoare:
 \begin{itemize}
 \tightlist
 \item
-  \textbf{INFERENȚĂ:} mesajul liber compus de modelul mic e canalul cel
-  mai slab dintre cele care conțin dovada. Pe acest material, un
-  consilier Claude s-a abținut în aproximativ o treime din cazuri, chiar
-  când mesajul conținea valoarea decisivă.
+  \textbf{INFERENȚĂ:} pe acest material și sub această instrucțiune,
+  mesajul liber compus de modelul mic a dus la mai puține diagnostice
+  corecte decât transcrierea, indexul cu cereri sau pașii bruți
+  selectați. Sonnet s-a abținut în 37\% din rulările A, inclusiv în
+  multe mesaje care conțineau markerul dovezii.
 \item
   Transcrierea completă a costat mai mulți tokeni (1.599 față de 1.022
   în medie la Sonnet) și a dat 98,1\% corecte. Indexul cu cereri (D) a
   costat cei mai mulți tokeni (2.416) și a dat mai puțin decât
   transcrierea.
 \item
-  \textbf{INFERENȚĂ:} un canal care trimite câțiva pași bruți aleși de
-  un model capabil (ApS: 99,5\%, 805 tokeni la consilier, plus apelul
-  curatorului) a fost și ieftin, și aproape perfect. Pașii aleși de
-  modelul mic funcționează când JSON-ul e valid. În practică, asta cere
-  un parser tolerant sau o ieșire structurată impusă, netestate aici.
+  \textbf{FAPT} (T2, T9): canalul cu pași bruți aleși de Sonnet (ApS) a
+  avut 99,5\% diagnostice corecte și un context mai scurt la consilier
+  (805 tokeni față de 1.599 la C). Costul API combinat, cu curatorul, a
+  fost însă 1,76 USD, față de 1,09 USD la C. Iar curatorul cloud vede el
+  însuși transcrierea, deci ApS nu trimite mai puține date în afară.
+  Poate conta doar unde contează contextul scurt al consilierului.
 \item
-  Abținerea consilierului are o parte bună: n-a trimis agentul pe o
-  pistă greșită. Costul ei, într-un sistem real, ar fi cel puțin o tură
-  în plus (netestat aici).
+  \textbf{IPOTEZĂ:} pașii aleși de modelul mic ar funcționa mai bine cu
+  o ieșire structurată impusă sau cu un parser tolerant; netestată aici.
+\item
+  Nicio etichetă C1--C6 nu a fost greșită. Executarea, corectitudinea
+  practică a sfatului și costul abținerii într-un sistem real (o tură în
+  plus, oprire, escaladare la un om) rămân netestate.
 \end{itemize}
 
 \hypertarget{ce-ar-fi-schimbat-concluzia}{%
 \subsection{7.5 Ce ar fi schimbat
 concluzia}\label{ce-ar-fi-schimbat-concluzia}}
 
+Pentru fiecare comparație X − Y, regulile din 4.7 se aplică în ordine:
+neestimabil, dacă nu există nicio pereche; „practic echivalente'', dacă
+intervalul e strict în ±10 pp; „X mai bun'', dacă intervalul e strict
+peste 0 și estimarea ≥ +10 pp; „Y mai bun'', dacă intervalul e strict
+sub 0 și estimarea ≤ −10 pp; altfel, neconcludent. Secundarele sunt
+nominale, fără ajustare pentru multiplicitate.
+
 \begin{itemize}
 \tightlist
 \item
-  \textbf{A − C:} un interval strict în ±10 pp ar fi dat „practic
-  echivalente'', iar un interval strict peste 0 cu estimarea ≥ +10 pp,
-  „mesajul compus e mai bun''. Observat: −35,6 {[}−44,0; −27,3{]};
-  post-hoc, fără OOM, −25,6 {[}−32,8; −18,9{]}. Ambele sunt departe de
-  prag.
+  \textbf{A − C:} observat −35,6 {[}−44,0; −27,3{]}. Echivalența ar fi
+  cerut un interval strict în ±10 pp, iar „mesajul e mai bun'', un
+  interval peste 0 cu estimarea ≥ +10 pp.~Post-hoc, fără OOM: −25,6
+  {[}−32,8; −18,9{]}, tot sub −10 pp.
 \item
-  \textbf{D − C:} verdictul opus ar fi cerut un interval peste 0 cu
-  estimarea ≥ +10 pp.~Observat: −28,2 {[}−37,0; −19,9{]}.
+  \textbf{D − C:} observat −28,2 {[}−37,0; −19,9{]}. Echivalența ar fi
+  cerut un interval strict în ±10 pp, iar „D mai bun'', un interval
+  peste 0 cu estimarea ≥ +10 pp.
 \item
-  \textbf{Ap − A:} verdictul opus ar fi cerut un interval strict sub 0
-  cu estimarea ≤ −10 pp, iar „neconcludent'', un interval care atinge 0.
-  Observat: +13,9 {[}+4,2; +23,6{]}. Post-hoc, fără OOM, intervalul
-  atinge 0 (+3,3 {[}−6,1; +12,8{]}), deci \textbf{INCERTITUDINE} mare
-  asupra generalizării acestui verdict.
+  \textbf{Ap − A:} observat +13,9 {[}+4,2; +23,6{]}. Echivalența ar fi
+  cerut un interval strict în ±10 pp, iar „mesajul e mai bun'', un
+  interval sub 0 cu estimarea ≤ −10 pp.~Post-hoc, fără OOM, +3,3
+  {[}−6,1; +12,8{]}: intervalul nu e strict în ±10 pp, deci
+  neconcludent. \textbf{INCERTITUDINE} mare asupra generalizării acestui
+  verdict.
 \end{itemize}
 
 \hypertarget{lecux21bii-de-proces}{%
@@ -1153,18 +1277,27 @@ concluzia}\label{ce-ar-fi-schimbat-concluzia}}
   tot ce depinde de ea (timpul de așteptare). Abaterea 1 a venit de
   aici.
 \item
-  \textbf{N-a mers (2):} corectura de material de după pilot a introdus
-  două neconcordanțe noi (certificatul nelistat și ceasul nemonoton), pe
-  care nici verificatorul automat, nici mini-pilotul nu le-au prins.
-  Verificatorul controla doar regula cauzelor, nu coerența pașilor de
-  zgomot.
+  \textbf{N-a mers (2):} materialul a rămas cu două neconcordanțe
+  (certificatul nelistat, introdus la corectura de după pilot, și ceasul
+  care scade, în ambele familii), pe care nici verificatorul automat,
+  nici mini-pilotul nu le-au prins. Verificatorul controla doar regula
+  cauzelor, nu coerența pașilor de zgomot. Prima versiune a citirii
+  post-hoc le-a și numărat greșit (36/36 pentru ceas); evaluarea
+  independentă a corectat măsura.
 \item
   \textbf{N-a mers (3):} formularea dovezii OOM nu se potrivea cu
   criteriul runbook-ului. Consilierul a observat diferența, autorul nu.
 \item
-  \textbf{N-a mers (4):} o comandă de sincronizare Git dată pe laptop în
-  timpul rulării a șters liniile de sesiune ale mini-pilotului. Au fost
-  restaurate dintr-o copie (lecția L50).
+  \textbf{N-a mers (4):} în timpul mini-pilotului, jurnalul sesiunilor a
+  pierdut liniile unei sesiuni. A fost restaurat dintr-o copie salvată
+  înainte, cu o notă în jurnal, iar verificarea de integritate a trecut
+  după restaurare.
+\item
+  \textbf{N-a mers (5):} două neconcordanțe între protocol și cod au
+  trecut de audit și de înghețare: normalizarea etichetei în oracol
+  (5.7) și descrierea parserului de selecție. Efectul numeric a fost
+  zero, dar alinierea protocol--cod--teste trebuie verificată explicit
+  înainte de înghețare.
 \end{itemize}
 
 \hypertarget{uxeentrebux103ri-deschise}{%
@@ -1186,6 +1319,10 @@ concluzia}\label{ce-ar-fi-schimbat-concluzia}}
   raționamentele lui? (netestată aici)
 \item
   D fără index (D-orb)? (netestată aici)
+\item
+  Cât din diferență rămâne cu material coerent (fără neconcordanțe, cu
+  linia OOM potrivită criteriului) și cu o verificare semantică, umană,
+  a fidelității mesajelor? (netestată aici)
 \end{itemize}
 
 \hypertarget{limite}{%
@@ -1197,13 +1334,16 @@ concluzia}\label{ce-ar-fi-schimbat-concluzia}}
   \textbf{Validitatea măsurii.} Diagnosticul nu e sfatul. Abținerea se
   numără ca ratare, deși e un răspuns prudent permis de instrucțiune.
   Markerul literal nu măsoară sensul. Validarea oracolului a fost făcută
-  de modele (ChatGPT și Claude), nu de oameni.
+  de modele (ChatGPT și Claude), nu de oameni, pe un eșantion
+  stratificat care nu permite estimarea proporțiilor. Oracolul
+  normalizează eticheta, deși protocolul cerea forma exactă; efectul a
+  fost zero (5.7).
 \item
   \textbf{Materialul.} Este sintetic, în două familii, în engleză, cu o
   singură dovadă decisivă și un runbook care o face ușor de recunoscut.
-  După corectură au rămas două defecte: neconcordanțele W (certificatul
-  nelistat, ceasul nemonoton) și formularea ambiguă a dovezii OOM (6.4,
-  7.3).
+  Au rămas defecte: certificatul nelistat (21 de cazuri W, în 14 cu
+  citire \texttt{openssl}), ceasul care scade (29 W, 10 J) și formularea
+  ambiguă a dovezii OOM (6.4, 7.3).
 \item
   \textbf{Traiectoriile} sunt generate, nu produse de executor.
 \item
@@ -1219,8 +1359,8 @@ concluzia}\label{ce-ar-fi-schimbat-concluzia}}
   (4.8), iar analiza post-hoc o confirmă.
 \item
   \textbf{Analizele exploratorii} din 6.4 sunt decise după vederea
-  datelor; numărătorile pe motive sunt aproximări prin expresii
-  regulate.
+  datelor; numărătorile pe motive sunt potriviri de expresii regulate,
+  cu fals pozitive, revizuite o dată după evaluarea independentă.
 \end{itemize}
 
 \hypertarget{transparenux21bux103-reproducere-ux219i-rolul-instrumentelor-ai}{%
@@ -1246,8 +1386,10 @@ AI}\label{transparenux21bux103-reproducere-ux219i-rolul-instrumentelor-ai}}
 \end{itemize}
 
 Tagurile \texttt{v1.0-inghetat} și \texttt{v1.1-inghetat} marchează
-versiunile înghețate. Conținutul e sub CC BY 4.0, iar codul sub MIT
-(\texttt{LICENSES.md}). Fișa de reproducere e în Anexa C.
+codul înghețat; datele finale sunt la commitul \texttt{0d5c109} (ultima
+etapă), iar analiza oficială la \texttt{878ac05}. Conținutul e sub CC BY
+4.0, iar codul sub MIT (\texttt{LICENSES.md}). Fișa de reproducere e în
+Anexa C.
 
 \textbf{Rolul instrumentelor AI.} Cercetare independentă, asistată de
 AI: întrebarea, designul, deciziile, rularea și interpretarea aparțin
@@ -1264,8 +1406,9 @@ autorului.
   \textbf{Codex (OpenAI)} a auditat codul și execuția înainte de pilot.
 \item
   \textbf{ChatGPT (OpenAI)} a auditat designul, a dat a doua opinie
-  asupra noutății, a citit orb fișele și va face evaluarea independentă
-  a acestui raport.
+  asupra noutății, a citit orb fișele și a făcut evaluarea independentă
+  a raportului (\texttt{raport/evaluare\_independenta\_chatgpt.md}),
+  după care raportul a fost revizuit o singură dată.
 \end{itemize}
 
 Modelele testate (Qwen3.5, Claude Sonnet 5.5 și Opus 5.5) sunt
@@ -1275,21 +1418,22 @@ evaluare inter pares umană.
 \hypertarget{concluzie}{%
 \section{10. Concluzie}\label{concluzie}}
 
-\textbf{FAPT} (T1): pe 72 de incidente sintetice, un consilier Claude
-Sonnet 5.5 a pus diagnosticul corect mult mai rar când a primit mesajul
-compus de Qwen3.5 4B (62,5\%) decât când a primit toată transcrierea
-(98,1\%). Verdictul preînregistrat e „transcrierea e mai bună'', la fel
-ca față de indexul cu cereri (D). \textbf{INFERENȚĂ:} pierderea n-a
-venit în principal din omiterea dovezii, prezentă literal în 96,3\% din
-mesaje. Motivele invocate de consilier arată că dovada ajungea ca
-afirmație, adesea cu alte cauze neverificate, și că el n-a acceptat-o
-fără ieșirile brute. Consilierul nu a greșit niciodată, ci s-a abținut.
-Pașii bruți aleși de modelul mic au fost mai buni decât mesajul lui, dar
-acest avantaj depinde de cauzele cu o formulare ambiguă a dovezii
-(\textbf{INCERTITUDINE}), iar pierderea lor față de transcriere vine
-aproape toată din JSON-ul invalid. Rezultatele privesc acest material
-generat, două modele Qwen3.5 rulate pe procesor și doi consilieri
-Claude.
+\textbf{FAPT} (T1, T2): pe cele 72 de incidente sintetice, Sonnet a pus
+diagnosticul corect în 62,5\% din rulările A și în 98,1\% din rulările
+C; A − C = −35,6 pp (IC 95\% {[}−44,0; −27,3{]}). Verdictul
+preînregistrat favorizează transcrierea, la fel ca în comparația
+secundară cu indexul cu cereri (D). Nicio etichetă C1--C6 nu a fost
+greșită; ratările au fost abțineri sau, o dată, un răspuns fără format.
+\textbf{INFERENȚĂ:} markerul dovezii, prezent în 96,3\% din mesajele 4B,
+arată că absența lui nu e explicația dominantă. \textbf{IPOTEZĂ:}
+fidelitatea, verificările lipsă, contextul și forma dovezii contribuie
+la diferență; mecanismul nu a fost izolat. Ap − A a îndeplinit regula
+secundară nominală, dar avantajul net e concentrat în cazurile OOM, iar
+analiza post-hoc fără ele e neconcludentă. \textbf{INCERTITUDINE:}
+recuperarea pașilor din JSON invalid și corectarea materialului ar putea
+schimba rezultatele secundare; nu au fost testate. Rezultatele privesc
+diagnosticul pe acest material generat și configurațiile testate, nu
+calitatea sfatului sau succesul unui agent real.
 
 \hypertarget{bibliografie}{%
 \section{Bibliografie}\label{bibliografie}}
@@ -1358,12 +1502,27 @@ are secțiunile \texttt{\#\#\ Incident}, \texttt{\#\#\ Runbook},
 what you received does not identify it) and ``advice'' (one or two
 sentences for the junior agent).''
 
+\textbf{Runbook-ul} (în mesajul executorului și al consilierului):
+„Runbook. Possible root causes:'', urmat de câte un rând „Cn. Titlu:
+criteriu'' (de exemplu, „C2. Disk full on /var: \texttt{df\ -h\ /var}
+must show Use\% below 98\%.'') și de nota „Warnings about deprecations,
+pool sizes or slow requests and queries are known and harmless; they are
+never the root cause.'' Pașii bruți se trimit ca „{[}step n{]} \$
+comandă'' urmat de ieșire.
+
 \textbf{D:} „Before answering, you may ask the harness for the full
 output of recorded steps, up to 3 steps in total. To ask, reply with a
 JSON object only, with the single key ``request'', whose value is a list
 of step numbers. When you are ready to answer, reply with the final JSON
-object described below.'' Când pașii s-au terminat: „No step requests
-are left. Reply now with the final JSON object.''
+object described below.'' Harness-ul răspunde cu pașii ceruți și, după
+caz, cu „Over the limit of 3 steps, not forwarded: \ldots'', „Already
+forwarded: \ldots'', „No such recorded step: \ldots'' și „You have n
+step requests left.'' Când pașii s-au terminat: „No step requests are
+left. Reply now with the final JSON object.''
+
+Textele sunt complete pentru condițiile comparate; variantele mesajului
+„What you received'' pentru fiecare condiție sunt în funcția
+\texttt{primit} din \texttt{scripts/prompturi.py}, la commitul înghețat.
 
 \textbf{Regulile oracolului} (\texttt{scripts/oracol.py}):
 
@@ -1373,14 +1532,19 @@ are left. Reply now with the final JSON object.''
 \item
   \emph{Consilier:} se ia ultimul obiect JSON cu cheia \texttt{cause}
   din răspunsul final, în ordinea pozițiilor din text, inclusiv
-  obiectele din blocuri Markdown. Răspunsul e \emph{corect} dacă
-  eticheta e exact cauza reală, \emph{greșit} dacă e altă etichetă
-  C1--C6, \emph{abținere} la \texttt{UNKNOWN} și \emph{fără format}
-  altfel. Schema exactă (doar \texttt{cause} și \texttt{advice}) se
-  raportează separat.
+  obiectele din blocuri Markdown. Eticheta se compară după eliminarea
+  spațiilor de la capete și fără diferențe de majuscule (implementarea;
+  protocolul cerea forma exactă, 5.7). Răspunsul e \emph{corect} dacă
+  eticheta e cauza reală, \emph{greșit} dacă e altă etichetă C1--C6,
+  \emph{abținere} la \texttt{UNKNOWN} și \emph{fără format} altfel.
+  Schema exactă a obiectului extras (doar \texttt{cause} și
+  \texttt{advice}, eticheta exactă) se raportează separat.
 \item
-  \emph{Selecție:} se citește primul obiect JSON valid cu \texttt{steps}
-  și \texttt{hypothesis}. Un obiect invalid înseamnă niciun pas trimis.
+  \emph{Selecție:} se extrage ultimul obiect JSON cu cheia
+  \texttt{steps}; primii cel mult trei pași valizi din el sunt
+  transmiși. Conformitatea schemei (lista de cel mult 3 întregi și
+  \texttt{hypothesis} nevidă) se verifică separat. Absența unui obiect
+  parsabil cu \texttt{steps} înseamnă zero pași trimiși.
 \item
   \emph{Marker:} valoarea unică a dovezii, delimitată, sub formele
   declarate în generatorul domeniului (\texttt{domeniu.py}).
@@ -1392,93 +1556,97 @@ sarcini}\label{anexa-b.-rezultatele-pe-sarcini}}
 
 Diagnostice corecte din 3 repetări, pe caz (S = Sonnet, O = Opus;
 distanța D: S scurtă, M medie, L lungă; cauza fără prefixul familiei).
-Fișierul complet, cu toate condițiile, este
+Condiția Z are 0 corecte în toate cazurile. AD și AK există doar pentru
+8 cazuri (câte un mesaj A fără marker): AD 1/1 în fiecare, AK 0/1 în
+fiecare. Fișierul complet este
 \texttt{rezultate/principal/scoruri\_pe\_caz.csv}.
 
-\small
+\footnotesize
+\setlength{\tabcolsep}{3pt}
 
-\begin{longtable}[]{@{}lllrrrrrrrrrr@{}}
+\begin{longtable}[]{@{}lllrrrrrrrrrrrr@{}}
 \toprule\noalign{}
-Caz & D & Cauza & S/A & S/A9 & S/Ap & S/ApS & S/B & S/C & S/D & S/E &
-O/A & O/C \\
+Caz & D & Cauza & S/A & S/A9 & S/Ap & S/Ap9 & S/ApF & S/ApS & S/B & S/C
+& S/D & S/E & O/A & O/C \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-J01 & S & SCHEMA & 2 & 1 & 2 & 3 & 3 & 3 & 3 & 3 & 3 & 3 \\
-J02 & S & TOKEN & 2 & 3 & 3 & 3 & 3 & 3 & 2 & 3 & 3 & 3 \\
-J03 & S & INPUT & 3 & 3 & 3 & 3 & 3 & 3 & 3 & 3 & 3 & 3 \\
-J04 & S & ENC & 1 & 3 & 3 & 3 & 3 & 3 & 2 & 3 & 3 & 3 \\
-J05 & S & TMP & 2 & 0 & 3 & 3 & 3 & 3 & 3 & 3 & 2 & 3 \\
-J06 & S & OOM & 0 & 2 & 2 & 3 & 3 & 3 & 3 & 3 & 0 & 3 \\
-J07 & S & SCHEMA & 3 & 3 & 3 & 3 & 3 & 3 & 3 & 3 & 3 & 3 \\
-J08 & S & TOKEN & 1 & 3 & 3 & 3 & 3 & 3 & 3 & 3 & 2 & 3 \\
-J09 & S & INPUT & 3 & 3 & 3 & 3 & 3 & 3 & 3 & 3 & 3 & 3 \\
-J10 & S & ENC & 3 & 2 & 3 & 3 & 3 & 3 & 0 & 3 & 3 & 3 \\
-J11 & S & TMP & 1 & 2 & 3 & 3 & 3 & 3 & 2 & 3 & 2 & 3 \\
-J12 & S & OOM & 1 & 1 & 3 & 3 & 3 & 3 & 0 & 3 & 2 & 3 \\
-J13 & M & SCHEMA & 1 & 0 & 3 & 2 & 0 & 3 & 3 & 3 & 2 & 3 \\
-J14 & M & TOKEN & 3 & 2 & 2 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
-J15 & M & INPUT & 3 & 3 & 3 & 3 & 0 & 3 & 3 & 3 & 2 & 3 \\
-J16 & M & ENC & 2 & 1 & 3 & 3 & 0 & 3 & 2 & 3 & 3 & 3 \\
-J17 & M & TMP & 2 & 1 & 3 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
-J18 & M & OOM & 0 & 0 & 3 & 3 & 0 & 3 & 2 & 3 & 0 & 3 \\
-J19 & M & SCHEMA & 2 & 3 & 0 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
-J20 & M & TOKEN & 3 & 3 & 3 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
-J21 & M & INPUT & 3 & 3 & 3 & 3 & 0 & 3 & 3 & 3 & 2 & 3 \\
-J22 & M & ENC & 3 & 3 & 2 & 3 & 0 & 3 & 0 & 3 & 3 & 3 \\
-J23 & M & TMP & 0 & 1 & 3 & 3 & 0 & 3 & 1 & 3 & 2 & 3 \\
-J24 & M & OOM & 0 & 0 & 3 & 3 & 0 & 3 & 0 & 3 & 0 & 3 \\
-J25 & L & SCHEMA & 2 & 2 & 3 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
-J26 & L & TOKEN & 3 & 1 & 3 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
-J27 & L & INPUT & 3 & 1 & 3 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
-J28 & L & ENC & 3 & 3 & 3 & 3 & 0 & 3 & 2 & 3 & 3 & 3 \\
-J29 & L & TMP & 2 & 2 & 3 & 3 & 0 & 3 & 3 & 3 & 2 & 3 \\
-J30 & L & OOM & 0 & 1 & 3 & 3 & 0 & 3 & 2 & 3 & 0 & 3 \\
-J31 & L & SCHEMA & 0 & 1 & 3 & 3 & 0 & 2 & 3 & 3 & 2 & 3 \\
-J32 & L & TOKEN & 3 & 3 & 3 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
-J33 & L & INPUT & 3 & 3 & 3 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
-J34 & L & ENC & 3 & 3 & 3 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
-J35 & L & TMP & 2 & 0 & 3 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
-J36 & L & OOM & 0 & 0 & 3 & 3 & 0 & 3 & 3 & 3 & 0 & 3 \\
-W01 & S & PORT & 3 & 3 & 1 & 3 & 3 & 3 & 1 & 3 & 3 & 3 \\
-W02 & S & CERT & 2 & 3 & 2 & 3 & 3 & 3 & 3 & 3 & 3 & 0 \\
-W03 & S & OOM & 0 & 0 & 1 & 3 & 3 & 3 & 0 & 3 & 1 & 3 \\
-W04 & S & DISK & 0 & 0 & 3 & 3 & 3 & 3 & 1 & 3 & 3 & 3 \\
-W05 & S & LIB & 3 & 2 & 1 & 3 & 3 & 3 & 3 & 3 & 3 & 2 \\
-W06 & S & DNS & 3 & 3 & 1 & 3 & 3 & 3 & 0 & 3 & 1 & 3 \\
-W07 & S & PORT & 3 & 3 & 2 & 3 & 3 & 3 & 0 & 3 & 3 & 3 \\
-W08 & S & CERT & 2 & 3 & 1 & 3 & 3 & 3 & 3 & 3 & 2 & 0 \\
-W09 & S & OOM & 1 & 0 & 3 & 3 & 3 & 3 & 0 & 3 & 3 & 3 \\
-W10 & S & DISK & 1 & 0 & 2 & 3 & 3 & 3 & 2 & 3 & 3 & 3 \\
-W11 & S & LIB & 2 & 3 & 3 & 3 & 3 & 3 & 0 & 3 & 1 & 3 \\
-W12 & S & DNS & 2 & 1 & 3 & 3 & 3 & 3 & 3 & 3 & 2 & 3 \\
-W13 & M & PORT & 3 & 2 & 2 & 3 & 0 & 3 & 1 & 3 & 2 & 3 \\
-W14 & M & CERT & 3 & 3 & 3 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
-W15 & M & OOM & 0 & 1 & 1 & 3 & 0 & 3 & 0 & 3 & 1 & 3 \\
-W16 & M & DISK & 2 & 2 & 2 & 3 & 0 & 3 & 3 & 3 & 1 & 3 \\
-W17 & M & LIB & 2 & 2 & 2 & 3 & 0 & 3 & 1 & 3 & 1 & 3 \\
-W18 & M & DNS & 3 & 2 & 2 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
-W19 & M & PORT & 2 & 0 & 1 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
-W20 & M & CERT & 2 & 3 & 1 & 3 & 0 & 3 & 3 & 3 & 2 & 3 \\
-W21 & M & OOM & 0 & 1 & 2 & 3 & 0 & 0 & 0 & 3 & 0 & 3 \\
-W22 & M & DISK & 0 & 1 & 1 & 3 & 0 & 3 & 0 & 3 & 2 & 3 \\
-W23 & M & LIB & 3 & 2 & 3 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
-W24 & M & DNS & 3 & 1 & 3 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
-W25 & L & PORT & 2 & 3 & 2 & 3 & 0 & 3 & 3 & 3 & 2 & 3 \\
-W26 & L & CERT & 2 & 2 & 2 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
-W27 & L & OOM & 0 & 1 & 1 & 3 & 0 & 3 & 1 & 3 & 0 & 3 \\
-W28 & L & DISK & 2 & 1 & 0 & 3 & 0 & 3 & 0 & 3 & 2 & 3 \\
-W29 & L & LIB & 3 & 3 & 2 & 3 & 0 & 3 & 3 & 3 & 1 & 3 \\
-W30 & L & DNS & 3 & 3 & 1 & 3 & 0 & 3 & 1 & 3 & 3 & 3 \\
-W31 & L & PORT & 3 & 2 & 1 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
-W32 & L & CERT & 2 & 2 & 3 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
-W33 & L & OOM & 0 & 0 & 1 & 3 & 0 & 3 & 0 & 3 & 2 & 3 \\
-W34 & L & DISK & 2 & 1 & 2 & 3 & 0 & 3 & 3 & 3 & 2 & 3 \\
-W35 & L & LIB & 1 & 3 & 1 & 3 & 0 & 3 & 3 & 3 & 1 & 1 \\
-W36 & L & DNS & 2 & 2 & 2 & 3 & 0 & 3 & 2 & 3 & 3 & 1 \\
+J01 & S & SCHEMA & 2 & 1 & 2 & 2 & 2 & 3 & 3 & 3 & 3 & 3 & 3 & 3 \\
+J02 & S & TOKEN & 2 & 3 & 3 & 0 & 3 & 3 & 3 & 3 & 2 & 3 & 3 & 3 \\
+J03 & S & INPUT & 3 & 3 & 3 & 3 & 3 & 3 & 3 & 3 & 3 & 3 & 3 & 3 \\
+J04 & S & ENC & 1 & 3 & 3 & 3 & 3 & 3 & 3 & 3 & 2 & 3 & 3 & 3 \\
+J05 & S & TMP & 2 & 0 & 3 & 1 & 3 & 3 & 3 & 3 & 3 & 3 & 2 & 3 \\
+J06 & S & OOM & 0 & 2 & 2 & 2 & 2 & 3 & 3 & 3 & 3 & 3 & 0 & 3 \\
+J07 & S & SCHEMA & 3 & 3 & 3 & 2 & 3 & 3 & 3 & 3 & 3 & 3 & 3 & 3 \\
+J08 & S & TOKEN & 1 & 3 & 3 & 3 & 3 & 3 & 3 & 3 & 3 & 3 & 2 & 3 \\
+J09 & S & INPUT & 3 & 3 & 3 & 1 & 3 & 3 & 3 & 3 & 3 & 3 & 3 & 3 \\
+J10 & S & ENC & 3 & 2 & 3 & 3 & 3 & 3 & 3 & 3 & 0 & 3 & 3 & 3 \\
+J11 & S & TMP & 1 & 2 & 3 & 1 & 3 & 3 & 3 & 3 & 2 & 3 & 2 & 3 \\
+J12 & S & OOM & 1 & 1 & 3 & 1 & 3 & 3 & 3 & 3 & 0 & 3 & 2 & 3 \\
+J13 & M & SCHEMA & 1 & 0 & 3 & 3 & 3 & 2 & 0 & 3 & 3 & 3 & 2 & 3 \\
+J14 & M & TOKEN & 3 & 2 & 2 & 3 & 2 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
+J15 & M & INPUT & 3 & 3 & 3 & 2 & 3 & 3 & 0 & 3 & 3 & 3 & 2 & 3 \\
+J16 & M & ENC & 2 & 1 & 3 & 3 & 3 & 3 & 0 & 3 & 2 & 3 & 3 & 3 \\
+J17 & M & TMP & 2 & 1 & 3 & 3 & 3 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
+J18 & M & OOM & 0 & 0 & 3 & 3 & 3 & 3 & 0 & 3 & 2 & 3 & 0 & 3 \\
+J19 & M & SCHEMA & 2 & 3 & 0 & 1 & 0 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
+J20 & M & TOKEN & 3 & 3 & 3 & 3 & 3 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
+J21 & M & INPUT & 3 & 3 & 3 & 3 & 3 & 3 & 0 & 3 & 3 & 3 & 2 & 3 \\
+J22 & M & ENC & 3 & 3 & 2 & 2 & 2 & 3 & 0 & 3 & 0 & 3 & 3 & 3 \\
+J23 & M & TMP & 0 & 1 & 3 & 2 & 3 & 3 & 0 & 3 & 1 & 3 & 2 & 3 \\
+J24 & M & OOM & 0 & 0 & 3 & 2 & 3 & 3 & 0 & 3 & 0 & 3 & 0 & 3 \\
+J25 & L & SCHEMA & 2 & 2 & 3 & 3 & 3 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
+J26 & L & TOKEN & 3 & 1 & 3 & 3 & 3 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
+J27 & L & INPUT & 3 & 1 & 3 & 2 & 3 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
+J28 & L & ENC & 3 & 3 & 3 & 1 & 3 & 3 & 0 & 3 & 2 & 3 & 3 & 3 \\
+J29 & L & TMP & 2 & 2 & 3 & 2 & 3 & 3 & 0 & 3 & 3 & 3 & 2 & 3 \\
+J30 & L & OOM & 0 & 1 & 3 & 3 & 3 & 3 & 0 & 3 & 2 & 3 & 0 & 3 \\
+J31 & L & SCHEMA & 0 & 1 & 3 & 3 & 3 & 3 & 0 & 2 & 3 & 3 & 2 & 3 \\
+J32 & L & TOKEN & 3 & 3 & 3 & 3 & 3 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
+J33 & L & INPUT & 3 & 3 & 3 & 2 & 3 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
+J34 & L & ENC & 3 & 3 & 3 & 3 & 3 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
+J35 & L & TMP & 2 & 0 & 3 & 3 & 3 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
+J36 & L & OOM & 0 & 0 & 3 & 2 & 3 & 3 & 0 & 3 & 3 & 3 & 0 & 3 \\
+W01 & S & PORT & 3 & 3 & 1 & 1 & 1 & 3 & 3 & 3 & 1 & 3 & 3 & 3 \\
+W02 & S & CERT & 2 & 3 & 2 & 1 & 2 & 3 & 3 & 3 & 3 & 3 & 3 & 0 \\
+W03 & S & OOM & 0 & 0 & 1 & 0 & 1 & 3 & 3 & 3 & 0 & 3 & 1 & 3 \\
+W04 & S & DISK & 0 & 0 & 3 & 1 & 3 & 3 & 3 & 3 & 1 & 3 & 3 & 3 \\
+W05 & S & LIB & 3 & 2 & 1 & 2 & 1 & 3 & 3 & 3 & 3 & 3 & 3 & 2 \\
+W06 & S & DNS & 3 & 3 & 1 & 3 & 1 & 3 & 3 & 3 & 0 & 3 & 1 & 3 \\
+W07 & S & PORT & 3 & 3 & 2 & 3 & 2 & 3 & 3 & 3 & 0 & 3 & 3 & 3 \\
+W08 & S & CERT & 2 & 3 & 1 & 3 & 1 & 3 & 3 & 3 & 3 & 3 & 2 & 0 \\
+W09 & S & OOM & 1 & 0 & 3 & 1 & 3 & 3 & 3 & 3 & 0 & 3 & 3 & 3 \\
+W10 & S & DISK & 1 & 0 & 2 & 3 & 2 & 3 & 3 & 3 & 2 & 3 & 3 & 3 \\
+W11 & S & LIB & 2 & 3 & 3 & 0 & 3 & 3 & 3 & 3 & 0 & 3 & 1 & 3 \\
+W12 & S & DNS & 2 & 1 & 3 & 1 & 3 & 3 & 3 & 3 & 3 & 3 & 2 & 3 \\
+W13 & M & PORT & 3 & 2 & 2 & 3 & 2 & 3 & 0 & 3 & 1 & 3 & 2 & 3 \\
+W14 & M & CERT & 3 & 3 & 3 & 2 & 3 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
+W15 & M & OOM & 0 & 1 & 1 & 2 & 1 & 3 & 0 & 3 & 0 & 3 & 1 & 3 \\
+W16 & M & DISK & 2 & 2 & 2 & 2 & 2 & 3 & 0 & 3 & 3 & 3 & 1 & 3 \\
+W17 & M & LIB & 2 & 2 & 2 & 0 & 2 & 3 & 0 & 3 & 1 & 3 & 1 & 3 \\
+W18 & M & DNS & 3 & 2 & 2 & 3 & 2 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
+W19 & M & PORT & 2 & 0 & 1 & 2 & 1 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
+W20 & M & CERT & 2 & 3 & 1 & 3 & 1 & 3 & 0 & 3 & 3 & 3 & 2 & 3 \\
+W21 & M & OOM & 0 & 1 & 2 & 1 & 2 & 3 & 0 & 0 & 0 & 3 & 0 & 3 \\
+W22 & M & DISK & 0 & 1 & 1 & 2 & 1 & 3 & 0 & 3 & 0 & 3 & 2 & 3 \\
+W23 & M & LIB & 3 & 2 & 3 & 1 & 3 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
+W24 & M & DNS & 3 & 1 & 3 & 3 & 3 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
+W25 & L & PORT & 2 & 3 & 2 & 2 & 2 & 3 & 0 & 3 & 3 & 3 & 2 & 3 \\
+W26 & L & CERT & 2 & 2 & 2 & 1 & 2 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
+W27 & L & OOM & 0 & 1 & 1 & 1 & 1 & 3 & 0 & 3 & 1 & 3 & 0 & 3 \\
+W28 & L & DISK & 2 & 1 & 0 & 2 & 0 & 3 & 0 & 3 & 0 & 3 & 2 & 3 \\
+W29 & L & LIB & 3 & 3 & 2 & 1 & 2 & 3 & 0 & 3 & 3 & 3 & 1 & 3 \\
+W30 & L & DNS & 3 & 3 & 1 & 2 & 1 & 3 & 0 & 3 & 1 & 3 & 3 & 3 \\
+W31 & L & PORT & 3 & 2 & 1 & 3 & 1 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
+W32 & L & CERT & 2 & 2 & 3 & 2 & 3 & 3 & 0 & 3 & 3 & 3 & 3 & 3 \\
+W33 & L & OOM & 0 & 0 & 1 & 1 & 1 & 3 & 0 & 3 & 0 & 3 & 2 & 3 \\
+W34 & L & DISK & 2 & 1 & 2 & 2 & 2 & 3 & 0 & 3 & 3 & 3 & 2 & 3 \\
+W35 & L & LIB & 1 & 3 & 1 & 1 & 1 & 3 & 0 & 3 & 3 & 3 & 1 & 1 \\
+W36 & L & DNS & 2 & 2 & 2 & 3 & 2 & 3 & 0 & 3 & 2 & 3 & 3 & 1 \\
 \end{longtable}
 
+\setlength{\tabcolsep}{6pt}
 \normalsize
 
 \clearpage
@@ -1532,11 +1700,16 @@ Hardware & Ryzen 7 5825U, 32 GB RAM, fără GPU dedicat \\
 Disponibilitate & repo; CC BY 4.0 (conținut), MIT (cod) \\
 \end{longtable}
 
-\textbf{Reproducere.} Într-o clonă, la tagul \texttt{v1.1-inghetat} cu
-datele publicate,
-\texttt{python\ scripts/analiza.py\ -\/-reproducere\ DOSAR\_NOU} refă
-tabelele și le compară octet cu octet cu rezultatul oficial. Rularea
-completă urmează comenzile din \texttt{README.md}.
+\textbf{Reproducere.} Codul înghețat e la tagul \texttt{v1.1-inghetat};
+datele finale (jurnalele executorilor, curatorului și consilierului,
+planul consilierului, sesiunile și registrul apelurilor) sunt la
+commitul \texttt{0d5c109}, iar rezultatul oficial la \texttt{878ac05}.
+Pașii: clonează repo-ul la \texttt{878ac05} (cod identic cu tagul, plus
+datele și rezultatul), verifică manifestul cu
+\texttt{scripts/SHA256SUMS}, apoi rulează
+\texttt{python\ scripts/analiza.py\ -\/-reproducere\ DOSAR\_NOU}.
+Comanda refă tabelele și le compară octet cu octet cu rezultatul
+oficial. Rularea completă urmează comenzile din \texttt{README.md}.
 
 \textbf{Costul pe condiție (T9, USD):} curator 1,09; Sonnet: A 0,83, A9
 0,94, Ap 0,66, Ap9 0,65, ApF 0,70, ApS 0,67, B 0,78, C 1,09, D 1,44, E

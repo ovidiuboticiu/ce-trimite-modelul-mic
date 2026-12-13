@@ -1,8 +1,20 @@
 {
  "neconcordante_W": {
   "cazuri_W": 36,
-  "cazuri_cu_ls_fara_certificat": 21,
-  "cazuri_W_cu_ceas_nemonoton": 36,
+  "W_ls_fara_certificat": 21,
+  "W_ls_fara_certificat_si_citire_openssl": 14,
+  "ceas_ora_curenta_pe_familie": {
+   "W": {
+    "scade": 29,
+    "nu_scade": 4,
+    "prea_putine_repere": 3
+   },
+   "J": {
+    "prea_putine_repere": 18,
+    "scade": 10,
+    "nu_scade": 8
+   }
+  },
   "pe_conditie": {
    "opus/A": {
     "rulari": 216,
@@ -84,28 +96,28 @@
    "necorecte": 81,
    "din care gresite": 0,
    "cauze neverificate de executor": 46,
-   "cere iesirea bruta a comenzilor": 36,
-   "fara motiv recunoscut": 7,
+   "cere iesirea bruta a comenzilor": 27,
+   "fara motiv recunoscut": 13,
    "mesajul nu are rezultate": 7,
-   "OOM: linia nu arata o ucidere la limita de memorie": 34
+   "OOM: contesta tipul uciderii (global fata de limita de memorie)": 23
   },
   "opus/A": {
    "necorecte": 56,
    "din care gresite": 0,
-   "cere iesirea bruta a comenzilor": 37,
+   "cere iesirea bruta a comenzilor": 34,
    "mesajul nu are rezultate": 5,
-   "fara motiv recunoscut": 6,
-   "OOM: linia nu arata o ucidere la limita de memorie": 17,
-   "cauze neverificate de executor": 25
+   "fara motiv recunoscut": 11,
+   "cauze neverificate de executor": 25,
+   "OOM: contesta tipul uciderii (global fata de limita de memorie)": 7
   },
   "sonnet/A9": {
    "necorecte": 86,
    "din care gresite": 0,
-   "fara motiv recunoscut": 10,
+   "fara motiv recunoscut": 17,
    "cauze neverificate de executor": 56,
-   "cere iesirea bruta a comenzilor": 25,
    "mesajul nu are rezultate": 5,
-   "OOM: linia nu arata o ucidere la limita de memorie": 35
+   "cere iesirea bruta a comenzilor": 10,
+   "OOM: contesta tipul uciderii (global fata de limita de memorie)": 21
   }
  },
  "oom": {
@@ -241,5 +253,27 @@
     ]
    }
   }
- }
+ },
+ "perechi_discordante": {
+  "sonnet: A - C": {
+   "a_doua_mai_buna": 44,
+   "egal": 28
+  },
+  "sonnet: D - C": {
+   "egal": 42,
+   "a_doua_mai_buna": 29,
+   "prima_mai_buna": 1
+  },
+  "sonnet: Ap - A": {
+   "egal": 25,
+   "prima_mai_buna": 31,
+   "a_doua_mai_buna": 16
+  },
+  "opus: A - C": {
+   "egal": 36,
+   "a_doua_mai_buna": 32,
+   "prima_mai_buna": 4
+  }
+ },
+ "versiune": 2
 }
