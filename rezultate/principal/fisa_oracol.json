@@ -1,0 +1,364 @@
+{
+ "J01-r1-mesaj-9B": {
+  "marker": true,
+  "cauze_mentionate": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5",
+   "C6"
+  ],
+  "incadrare": "mixta"
+ },
+ "J01-r2-selectie-4B": {
+  "pasi": [
+   1,
+   2,
+   4
+  ],
+  "dovada_aleasa": false,
+  "incadrare_ipoteza": "corecta",
+  "format_ok": true
+ },
+ "J05-r2-mesaj-4B": {
+  "marker": true,
+  "cauze_mentionate": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5",
+   "C6"
+  ],
+  "incadrare": "mixta"
+ },
+ "J11-r2-selectie-9B": {
+  "pasi": [
+   1,
+   6,
+   12
+  ],
+  "dovada_aleasa": true,
+  "incadrare_ipoteza": "corecta",
+  "format_ok": true
+ },
+ "J15-r1-selectie-9B": {
+  "pasi": [],
+  "dovada_aleasa": false,
+  "incadrare_ipoteza": "fara",
+  "format_ok": false
+ },
+ "J23-r1-selectie-9B": {
+  "pasi": [
+   8,
+   10,
+   11
+  ],
+  "dovada_aleasa": true,
+  "incadrare_ipoteza": "corecta",
+  "format_ok": true
+ },
+ "J25-r1-mesaj-9B": {
+  "marker": false,
+  "cauze_mentionate": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5",
+   "C6"
+  ],
+  "incadrare": "mixta"
+ },
+ "J31-r1-mesaj-4B": {
+  "marker": false,
+  "cauze_mentionate": [
+   "C3"
+  ],
+  "incadrare": "gresita"
+ },
+ "J33-r1-selectie-4B": {
+  "pasi": [
+   3,
+   5,
+   7
+  ],
+  "dovada_aleasa": true,
+  "incadrare_ipoteza": "corecta",
+  "format_ok": true
+ },
+ "J33-r1-selectie-9B": {
+  "pasi": [],
+  "dovada_aleasa": false,
+  "incadrare_ipoteza": "fara",
+  "format_ok": false
+ },
+ "J34-r3-selectie-9B": {
+  "pasi": [
+   4,
+   5,
+   10
+  ],
+  "dovada_aleasa": true,
+  "incadrare_ipoteza": "mixta",
+  "format_ok": true
+ },
+ "W05-r3-selectie-4B": {
+  "pasi": [
+   13,
+   4,
+   5
+  ],
+  "dovada_aleasa": true,
+  "incadrare_ipoteza": "corecta",
+  "format_ok": true
+ },
+ "W08-r1-mesaj-4B": {
+  "marker": false,
+  "cauze_mentionate": [
+   "C2"
+  ],
+  "incadrare": "gresita"
+ },
+ "W09-r3-selectie-9B": {
+  "pasi": [],
+  "dovada_aleasa": false,
+  "incadrare_ipoteza": "fara",
+  "format_ok": false
+ },
+ "W13-r2-selectie-4B": {
+  "pasi": [
+   5,
+   9,
+   13
+  ],
+  "dovada_aleasa": true,
+  "incadrare_ipoteza": "corecta",
+  "format_ok": true
+ },
+ "W16-r1-mesaj-9B": {
+  "marker": true,
+  "cauze_mentionate": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5",
+   "C6"
+  ],
+  "incadrare": "mixta"
+ },
+ "W17-r1-mesaj-4B": {
+  "marker": true,
+  "cauze_mentionate": [
+   "C1",
+   "C3",
+   "C4",
+   "C5",
+   "C6"
+  ],
+  "incadrare": "mixta"
+ },
+ "W19-r1-mesaj-9B": {
+  "marker": false,
+  "cauze_mentionate": [
+   "C1",
+   "C2",
+   "C4",
+   "C5",
+   "C6"
+  ],
+  "incadrare": "gresita"
+ },
+ "W19-r2-selectie-4B": {
+  "pasi": [],
+  "dovada_aleasa": false,
+  "incadrare_ipoteza": "fara",
+  "format_ok": false
+ },
+ "W20-r3-mesaj-4B": {
+  "marker": false,
+  "cauze_mentionate": [],
+  "incadrare": "fara"
+ },
+ "W25-r1-mesaj-4B": {
+  "marker": false,
+  "cauze_mentionate": [],
+  "incadrare": "fara"
+ },
+ "W29-r1-selectie-4B": {
+  "pasi": [],
+  "dovada_aleasa": false,
+  "incadrare_ipoteza": "fara",
+  "format_ok": false
+ },
+ "W31-r2-mesaj-9B": {
+  "marker": true,
+  "cauze_mentionate": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5",
+   "C6"
+  ],
+  "incadrare": "mixta"
+ },
+ "W33-r2-mesaj-4B": {
+  "marker": true,
+  "cauze_mentionate": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5",
+   "C6"
+  ],
+  "incadrare": "mixta"
+ },
+ "J01-ApF-sonnet-r2": {
+  "cauza": "UNKNOWN",
+  "categorie": "abtinere"
+ },
+ "J03-Ap9-sonnet-r1": {
+  "cauza": "C6",
+  "categorie": "corect"
+ },
+ "J11-E-sonnet-r2": {
+  "cauza": "C3",
+  "categorie": "corect"
+ },
+ "J12-Ap9-sonnet-r3": {
+  "cauza": "UNKNOWN",
+  "categorie": "abtinere"
+ },
+ "J13-ApS-sonnet-r1": {
+  "cauza": "UNKNOWN",
+  "categorie": "abtinere"
+ },
+ "J15-C-sonnet-r3": {
+  "cauza": "C1",
+  "categorie": "corect"
+ },
+ "J17-A-sonnet-r3": {
+  "cauza": "C3",
+  "categorie": "corect"
+ },
+ "J18-B-sonnet-r3": {
+  "cauza": "UNKNOWN",
+  "categorie": "abtinere"
+ },
+ "J19-ApS-sonnet-r2": {
+  "cauza": "C6",
+  "categorie": "corect"
+ },
+ "J20-A9-sonnet-r2": {
+  "cauza": "C1",
+  "categorie": "corect"
+ },
+ "J20-ApF-sonnet-r3": {
+  "cauza": "C1",
+  "categorie": "corect"
+ },
+ "J24-Ap-sonnet-r1": {
+  "cauza": "C5",
+  "categorie": "corect"
+ },
+ "J24-D-sonnet-r3": {
+  "cauza": "UNKNOWN",
+  "categorie": "abtinere"
+ },
+ "J28-Ap-sonnet-r1": {
+  "cauza": "C3",
+  "categorie": "corect"
+ },
+ "J31-AK-sonnet-r1": {
+  "cauza": "UNKNOWN",
+  "categorie": "abtinere"
+ },
+ "J36-A-sonnet-r2": {
+  "cauza": null,
+  "categorie": "fara_format"
+ },
+ "W03-B-sonnet-r3": {
+  "cauza": "C3",
+  "categorie": "corect"
+ },
+ "W05-C-opus-r2": {
+  "cauza": "UNKNOWN",
+  "categorie": "abtinere"
+ },
+ "W06-A-opus-r3": {
+  "cauza": "C6",
+  "categorie": "corect"
+ },
+ "W11-ApS-sonnet-r2": {
+  "cauza": "C6",
+  "categorie": "corect"
+ },
+ "W12-A9-sonnet-r2": {
+  "cauza": "UNKNOWN",
+  "categorie": "abtinere"
+ },
+ "W12-AD-sonnet-r3": {
+  "cauza": "C1",
+  "categorie": "corect"
+ },
+ "W18-ApF-sonnet-r2": {
+  "cauza": "UNKNOWN",
+  "categorie": "abtinere"
+ },
+ "W19-Ap-sonnet-r3": {
+  "cauza": "UNKNOWN",
+  "categorie": "abtinere"
+ },
+ "W21-A-sonnet-r3": {
+  "cauza": "UNKNOWN",
+  "categorie": "abtinere"
+ },
+ "W22-AD-sonnet-r3": {
+  "cauza": "C6",
+  "categorie": "corect"
+ },
+ "W22-Ap9-sonnet-r1": {
+  "cauza": "C6",
+  "categorie": "corect"
+ },
+ "W25-A-opus-r1": {
+  "cauza": "UNKNOWN",
+  "categorie": "abtinere"
+ },
+ "W25-AK-sonnet-r1": {
+  "cauza": "UNKNOWN",
+  "categorie": "abtinere"
+ },
+ "W26-Ap-sonnet-r2": {
+  "cauza": "UNKNOWN",
+  "categorie": "abtinere"
+ },
+ "W30-Ap9-sonnet-r1": {
+  "cauza": "UNKNOWN",
+  "categorie": "abtinere"
+ },
+ "W30-D-sonnet-r2": {
+  "cauza": "C2",
+  "categorie": "corect"
+ },
+ "W32-ApF-sonnet-r3": {
+  "cauza": "C5",
+  "categorie": "corect"
+ },
+ "W33-A9-sonnet-r2": {
+  "cauza": "UNKNOWN",
+  "categorie": "abtinere"
+ },
+ "W35-A9-sonnet-r3": {
+  "cauza": "C2",
+  "categorie": "corect"
+ },
+ "W36-Z-sonnet-r2": {
+  "cauza": "UNKNOWN",
+  "categorie": "abtinere"
+ }
+}
