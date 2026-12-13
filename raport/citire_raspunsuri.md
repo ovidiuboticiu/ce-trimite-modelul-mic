@@ -1,4 +1,4 @@
-# Citirea răspunsurilor (rularea principală Q58)
+# Citirea răspunsurilor (rularea principală)
 
 Etapa din PROTOCOL 9, după analiza oficială și validarea oracolului. Totul aici e **descriptiv și post-hoc**, fără verdict. Cifrele vin din `raport/citire_raspunsuri.py` (rezultatul în `raport/citire_raspunsuri.json`), care citește doar datele brute și scorurile pe caz.
 
