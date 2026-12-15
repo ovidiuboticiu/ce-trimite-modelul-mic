@@ -148,6 +148,8 @@ Toate textele sunt în engleză, în `scripts/prompturi.py`, și sunt reproduse 
 | Hardware | laptop Acer Aspire Lite 15, Ryzen 7 5825U, 32 GB RAM, fără GPU dedicat; Windows 11, Python 3.14.6 |
 | Datele rulării | executorii 10–12 decembrie, curatorul 12 decembrie, consilierul 13 decembrie 2026 |
 
+Aceleași două modele locale, rulate tot pe procesor în LM Studio, au fost folosite și în experimentul anterior al autorului [8].
+
 Opus a produs blocuri de raționament în 209 din 216 rulări A și în 213 din 216 rulări C; Sonnet, în niciuna. Consilierii diferă deci și prin regimul de raționament.
 
 ### 4.7 Analiza și regulile de decizie
@@ -484,21 +486,21 @@ Modelele testate (Qwen3.5, Claude Sonnet 5.5 și Opus 5.5) sunt instrumente de m
 
 ## Bibliografie
 
-[1] Sowietzki, P., Holter, S., Metz, Y., Kasper, E., Baur, R., El-Assady, M. *Ask Your Advisor: Learning When to Consult Stronger Models in Agentic Systems* (ARIA). arXiv:2610.13870, octombrie 2026.
+[1] Sowietzki, P., Holter, S., Metz, Y., Kasper, E., Baur, R., El-Assady, M. *Ask Your Advisor: Learning When to Consult Stronger Models in Agentic Systems* (ARIA). arXiv:2610.13870, octombrie 2026. <https://arxiv.org/abs/2610.13870>
 
-[2] Singh, A., Vaddina, V. *Learning When to Ask: Advisor-Aware Post-Training for SLM Agents* (ADAPT). arXiv:2611.27443, noiembrie 2026.
+[2] Singh, A., Vaddina, V. *Learning When to Ask: Advisor-Aware Post-Training for SLM Agents* (ADAPT). arXiv:2611.27443, noiembrie 2026. <https://arxiv.org/abs/2611.27443>
 
-[3] Younesi, A. *Do I Need the Cloud? Uncertainty-Aware Step-Level Handoff for Small Language Model Agents* (StepGate). arXiv:2610.07816, octombrie 2026.
+[3] Younesi, A. *Do I Need the Cloud? Uncertainty-Aware Step-Level Handoff for Small Language Model Agents* (StepGate). arXiv:2610.07816, octombrie 2026. <https://arxiv.org/abs/2610.07816>
 
-[4] Sharma, A., John, S. E., Senthil Kumar, K., Vijayababu, S. *State Compression in Two-Agent LLM Relays: A Closed-World Study of Constraint Preservation.* arXiv:2607.18265, 2026.
+[4] Sharma, A., John, S. E., Senthil Kumar, K., Vijayababu, S. *State Compression in Two-Agent LLM Relays: A Closed-World Study of Constraint Preservation.* arXiv:2607.18265, 2026. <https://arxiv.org/abs/2607.18265>
 
-[5] Chu, Y.-Y., Shen, X. *What Must LLM Agents Communicate? From Information Loss to Communication Failures.* arXiv:2611.33318, noiembrie 2026.
+[5] Chu, Y.-Y., Shen, X. *What Must LLM Agents Communicate? From Information Loss to Communication Failures.* arXiv:2611.33318, noiembrie 2026. <https://arxiv.org/abs/2611.33318>
 
-[6] Kon, P. T. J., Pradeep, A., Chen, A., Ellis, A. P., Hunt, W., Wang, Z., Yang, J., Thompson, S. *SWE-Protégé: Learning to Selectively Collaborate With an Expert Unlocks Small Language Models as Software Engineering Agents.* arXiv:2602.22124, februarie 2026.
+[6] Kon, P. T. J., Pradeep, A., Chen, A., Ellis, A. P., Hunt, W., Wang, Z., Yang, J., Thompson, S. *SWE-Protégé: Learning to Selectively Collaborate With an Expert Unlocks Small Language Models as Software Engineering Agents.* arXiv:2602.22124, februarie 2026. <https://arxiv.org/abs/2602.22124>
 
-[7] Ganz, R., Shpigel Nacson, M., Kalyanpur, A., Litman, R. *The Handoff Tax: Continuing Non-Native Trajectories in LLM Agents.* arXiv:2608.24358, august 2026.
+[7] Ganz, R., Shpigel Nacson, M., Kalyanpur, A., Litman, R. *The Handoff Tax: Continuing Non-Native Trajectories in LLM Agents.* arXiv:2608.24358, august 2026. <https://arxiv.org/abs/2608.24358>
 
-[8] Boticiu, O. *Caută un agent AI local în memoria lui dacă îi pui în prompt lista notițelor?* Raport tehnic, repo `ovidiuboticiu/cuprinsul-memoriei`, decembrie 2026.
+[8] Boticiu, O. *Caută un agent AI local în memoria lui dacă îi pui în prompt lista notițelor?* Raport tehnic, decembrie 2026. <https://github.com/ovidiuboticiu/cuprinsul-memoriei>
 
 \clearpage
 
