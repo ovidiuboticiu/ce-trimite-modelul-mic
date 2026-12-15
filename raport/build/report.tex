@@ -103,10 +103,11 @@ text scris de el, nu ca rezultat brut al comenzii.
 rezultatele brute ale comenzilor, nu rezumatul scris de modelul mic.
 Dacă istoricul e prea lung, trimite doar câțiva pași relevanți, tot
 bruți. Pașii aleși de un model capabil au dat 99,5\%; cei aleși de
-modelul mic au mers când răspunsul lui avea formatul corect, iar de cele
-mai multe ori l-a stricat. Pe acest material, un mesaj slab n-a dus la
-un diagnostic greșit, ci la lipsa unui diagnostic; calitatea sfatului
-n-a fost măsurată. Rezultatul vine din incidente generate artificial, în
+modelul mic au mers când răspunsul lui avea formatul corect; formatul a
+fost stricat în 46 din 216 cazuri, iar acolo au apărut aproape toate
+ratările (46 din 51). Pe acest material, un mesaj slab n-a dus la un
+diagnostic greșit, ci la lipsa unui diagnostic; calitatea sfatului n-a
+fost măsurată. Rezultatul vine din incidente generate artificial, în
 engleză, cu două modele Qwen și doi consilieri Claude; pe probleme reale
 trebuie verificat.
 
@@ -154,10 +155,11 @@ cases, but inside its own text, not as raw command output.
 command outputs, not the small model's summary; if the history is too
 long, send a few relevant steps, still raw. Steps chosen by a capable
 model reached 99.5\%; those chosen by the small model worked when its
-reply was well formatted, which it often was not. Here a weak message
-led to no diagnosis rather than a wrong one; advice quality was not
-measured. Results come from generated incidents in English, with two
-Qwen models and two Claude advisors, and need checking on real problems.
+reply was well formatted; the format broke in 46 of 216 cases, which
+account for almost all misses (46 of 51). Here a weak message led to no
+diagnosis rather than a wrong one; advice quality was not measured.
+Results come from generated incidents in English, with two Qwen models
+and two Claude advisors, and need checking on real problems.
 
 \textbf{Keywords:} small language models; local agents; advisor models;
 context handoff; diagnosis; preregistration; stratified bootstrap.
