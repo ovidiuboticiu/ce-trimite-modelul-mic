@@ -66,7 +66,7 @@ Lucrările apropiate au fost găsite la NoveltyGate, o căutare țintită, nu o 
 
 - **ARIA** [1] studiază *când* trebuie consultat un model mai puternic. Consilierul primește specificația și toată traiectoria, fără variante ale canalului.
 - **ADAPT** [2] antrenează un model de 8B să ceară sfat și să-l urmeze. Modelul mic scrie o cerere scurtă, dar consilierul citește oricum traiectoria.
-- **StepGate** [3] trimite intenționat un pachet minim, ca alegere de design, comparat cu rutarea, nu cu alte canale.
+- **StepGate** [3] trimite intenționat un pachet minim, ca alegere de design. Contextul complet apare doar ca reper superior, iar comparațiile principale sunt între politici de rutare, cu același pachet, nu între canale.
 - **State Compression in Two-Agent LLM Relays** [4] arată că forma predării contează pentru un model mic care primește. Acolo e invers: modelul mic primește, nu trimite.
 - **Chu și Shen** [5] compară trei moduri de comunicare între agenți: fapte selectate de model (66–69%), colectare deterministă (74%) și schimb întrebare–răspuns (100%). Același model e însă de ambele părți, iar sarcina e sintetică.
 - **SWE-Protégé** [6] (executor 7B, experți Claude) nu găsește un avantaj clar al istoricului complet față de ultimele mesaje, pe rezolvarea sarcinii.
@@ -211,7 +211,7 @@ Citirea oarbă a fișei pilotului (ChatGPT, 392 de rânduri) a avut acord cu ora
 
 Datele pilotului au fost sigilate înainte de corectură și nu intră în analiză.
 
-**Mini-pilotul** (aceleași 12 cazuri, material corectat) n-a dat semnale de validitate: E 36/36; C 35/36 la Sonnet și 36/36 la Opus; Z 0/36. Față de pilot, avertismentul automat de schimbare mare (≥ 20 pp) a apărut la Ap și ApF (+50 pp, după instrucțiunea corectată), la Ap9 (−28 pp) și la A9 (−22 pp). Autorul a păstrat corectura. 9B a dat 13 selecții cu JSON invalid, iar autorul a păstrat regula strictă fixată înainte de date: un obiect invalid înseamnă niciun pas trimis. Limita mesajului a crescut de la 1.800 la 3.600 de tokeni, după regula preînregistrată a dublului celui mai lung răspuns (4.4); a fost un reglaj permis înainte de înghețare, nu o a doua corectură a materialului.
+**Mini-pilotul** (aceleași 12 cazuri, material corectat) n-a dat semnale de validitate: E 36/36; C 35/36 la Sonnet și 36/36 la Opus; Z 0/36. Față de pilot, avertismentul automat de schimbare mare (≥ 20 pp) a apărut la Ap și ApF (+50 pp, după instrucțiunea corectată), la Ap9 (−28 pp) și la A9 (−22 pp). Autorul a păstrat corectura. 9B a dat 13 selecții cu JSON invalid, iar autorul a păstrat regula strictă fixată înainte de date: un obiect invalid înseamnă niciun pas trimis. Limita mesajului a crescut de la 1.800 la 3.600 de tokeni, după regula preînregistrată a dublului celui mai lung răspuns (4.6); a fost un reglaj permis înainte de înghețare, nu o a doua corectură a materialului.
 
 **Incident de configurare în mini-pilot (4B).** Panoul LM Studio al instanței încărcate la prima cerere arăta „Enable Thinking” activ (și temperatura 0,8, „Truncate Middle”). Autorul l-a oprit după 25 de rulări. Verificarea fiecărui apel (câmpurile de raționament, `<think>`, tokenii de raționament și raportul tokeni/caractere) n-a găsit raționament în niciun apel. Eșantionarea trimisă a fost cea din protocol, iar promptul plus limita încăpeau în context. De la mini-pilotul 9B, modelul a fost încărcat de mână, cu unealta de pregătire (4.6).
 
@@ -484,19 +484,19 @@ Modelele testate (Qwen3.5, Claude Sonnet 5.5 și Opus 5.5) sunt instrumente de m
 
 ## Bibliografie
 
-[1] *Ask Your Advisor: Learning When to Consult Stronger Models in Agentic Systems* (ARIA). arXiv:2610.13870, 2026.
+[1] Sowietzki, P., Holter, S., Metz, Y., Kasper, E., Baur, R., El-Assady, M. *Ask Your Advisor: Learning When to Consult Stronger Models in Agentic Systems* (ARIA). arXiv:2610.13870, octombrie 2026.
 
-[2] *Learning When to Ask: Advisor-Aware Post-Training for SLM Agents* (ADAPT). arXiv:2611.27443, 2026.
+[2] Singh, A., Vaddina, V. *Learning When to Ask: Advisor-Aware Post-Training for SLM Agents* (ADAPT). arXiv:2611.27443, noiembrie 2026.
 
-[3] *Do I Need the Cloud? Uncertainty-Aware Step-Level Handoff for SLM Agents* (StepGate). arXiv:2610.07816, 2026.
+[3] Younesi, A. *Do I Need the Cloud? Uncertainty-Aware Step-Level Handoff for Small Language Model Agents* (StepGate). arXiv:2610.07816, octombrie 2026.
 
-[4] *State Compression in Two-Agent LLM Relays.* arXiv:2607.18265, 2026.
+[4] Sharma, A., John, S. E., Senthil Kumar, K., Vijayababu, S. *State Compression in Two-Agent LLM Relays: A Closed-World Study of Constraint Preservation.* arXiv:2607.18265, 2026.
 
-[5] Chu și Shen. *What Must LLM Agents Communicate?* arXiv:2611.33318, 2026.
+[5] Chu, Y.-Y., Shen, X. *What Must LLM Agents Communicate? From Information Loss to Communication Failures.* arXiv:2611.33318, noiembrie 2026.
 
-[6] *SWE-Protégé.* arXiv:2602.22124, 2026.
+[6] Kon, P. T. J., Pradeep, A., Chen, A., Ellis, A. P., Hunt, W., Wang, Z., Yang, J., Thompson, S. *SWE-Protégé: Learning to Selectively Collaborate With an Expert Unlocks Small Language Models as Software Engineering Agents.* arXiv:2602.22124, februarie 2026.
 
-[7] *The Handoff Tax.* arXiv:2608.24358, 2026.
+[7] Ganz, R., Shpigel Nacson, M., Kalyanpur, A., Litman, R. *The Handoff Tax: Continuing Non-Native Trajectories in LLM Agents.* arXiv:2608.24358, august 2026.
 
 [8] Boticiu, O. *Caută un agent AI local în memoria lui dacă îi pui în prompt lista notițelor?* Raport tehnic, repo `ovidiuboticiu/cuprinsul-memoriei`, decembrie 2026.
 
