@@ -29,7 +29,7 @@ Cercetare independentă, asistată de AI: întrebarea, designul, deciziile, rula
 - `scripts/`: codul (Python 3.10+, biblioteca standard; `keyring` doar pentru cheia API din Windows Credential Manager);
 - `teste/`: testele automate, cu modele simulate;
 - `data/`: cazurile, planurile și, după rulare, jurnalele;
-- `rezultate/`: reperele strategiilor naive, simularea volumului, rapoartele pilotului, repetiția generală și analiza;
+- `rezultate/`: reperele strategiilor naive, simularea volumului, rapoartele pilotului, rezultatul repetiției generale și analiza;
 - `raport/`: scheletul raportului (scris înainte de rulare) și, la final, raportul.
 
 ## Procesul
@@ -41,7 +41,7 @@ Ordinea etapelor e fixă:
 3. corecturile aprobate;
 4. pilot;
 5. o singură corectură (→ mini-pilot);
-6. repetiția generală;
+6. repetiția generală (o parcurgere completă a experimentului cu modele simulate, înainte de înghețare);
 7. înghețare (tag `v1.0-inghetat`; după abaterea din PROTOCOL 8, `v1.1-inghetat`);
 8. rularea principală;
 9. analiza, rulată o singură dată;
@@ -67,10 +67,10 @@ python -m venv .venv
 .venv\Scripts\python.exe -m pip install keyring
 .venv\Scripts\python.exe -m unittest discover -s teste -v
 
-# Înainte de pilot: fișierele GGUF și șabloanele lor de chat (L39)
+# Înainte de pilot: fișierele GGUF și șabloanele lor de chat
 .venv\Scripts\python.exe scripts\modele_gguf.py --dosar D:\LMStudio\Models
 
-# Înainte de fiecare sesiune locală: modelul se încarcă de mână, cu unealta de pregătire (L49), care dă GO/NO-GO:
+# Înainte de fiecare sesiune locală: modelul se încarcă de mână, cu unealta de pregătire, care dă GO/NO-GO:
 .venv\Scripts\python.exe unelte\pregateste_lmstudio.py --model qwen3.5-4b --context 8192 --runtime llama.cpp-win-x86_64-avx2@2.86.1 --cuantizare Q4_K_M
 # (setările salvate ale modelului: 8 fire, „Enable Thinking” oprit; apoi, la GO:)
 .venv\Scripts\python.exe scripts\ruleaza.py --faza pilot --etapa executor --model 4B
